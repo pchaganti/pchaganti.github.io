@@ -1,145 +1,145 @@
 {
-  "last_updated": "2026-11-29T06:14:45.684006-05:00",
+  "last_updated": "2026-11-29T14:42:52.420263-05:00",
   "stories": [
     {
+      "title": "Why I can't sell you a €1 email inbox",
+      "score": 132,
+      "url": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
+      "time": 1795977302.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50690685"
+    },
+    {
+      "title": "TrojanMaxxing: One-shotting VLM backdoors with weight-space programming",
+      "score": 130,
+      "url": "https://arxiv.org/abs/2611.27425",
+      "time": 1795972322.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50689903"
+    },
+    {
+      "title": "If you want failover to work well, use it often",
+      "score": 122,
+      "url": "https://bencane.com/posts/2026-11-25-failover-often/",
+      "time": 1795971774.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50689816"
+    },
+    {
+      "title": "Nearly 2B credentials exposed in a publicly accessible database",
+      "score": 78,
+      "url": "https://www.expressvpn.com/research/2billion-credentials-exposed",
+      "time": 1795973169.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50690043"
+    },
+    {
+      "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+      "score": 514,
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+      "time": 1795949191.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50686688"
+    },
+    {
+      "title": "Borland's DOS compilers, rebuilt from their own binaries",
+      "score": 160,
+      "url": "https://github.com/abedegno/borland-reborn",
+      "time": 1795956699.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50687448"
+    },
+    {
+      "title": "A curated selection of Arc-inspired browsers",
+      "score": 10,
+      "url": "https://arclikes.com",
+      "time": 1795977345.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50690694"
+    },
+    {
+      "title": "Show HN: Flat fee inference limited by speed, not tokens",
+      "score": 10,
+      "url": "https://wideband.dev/app?promo=HACKERNEWS",
+      "time": 1795977317.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50690687"
+    },
+    {
+      "title": "Salesforce: Turning a Freescale Dev Board into a Macintosh",
+      "score": 42,
+      "url": "https://bbenchoff.com/pages/Salesforce.html",
+      "time": 1795969972.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50689469"
+    },
+    {
+      "title": "An exhaustive review of design tool hover areas",
+      "score": 124,
+      "url": "https://tldraw.dev/blog/a-review-of-design-tool-hover-areas",
+      "time": 1795877340.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50678242"
+    },
+    {
+      "title": "\"This message has been on the screen for almost two hours now.\"",
+      "score": 130,
+      "url": "https://unsung.aresluna.org/this-message-has-been-on-the-screen-for-almost-two-hours-now/",
+      "time": 1795892267.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50680841"
+    },
+    {
+      "title": "Nvidia Seeded Pirated Books and Shared Them with Adobe, Authors Allege",
+      "score": 156,
+      "url": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
+      "time": 1795969467.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50689389"
+    },
+    {
+      "title": "Your family should have a shared two-factor authentication code",
+      "score": 254,
+      "url": "https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/",
+      "time": 1795957320.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50687538"
+    },
+    {
+      "title": "The Math Behind Counter-Strike Surfing",
+      "score": 176,
+      "url": "https://healeycodes.com/the-math-behind-counter-strike-surfing",
+      "time": 1795776440.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50665337"
+    },
+    {
+      "title": "Study explains why radiation-triggered failures occur in electronics",
+      "score": 28,
+      "url": "https://news.ncsu.edu/2026/11/why-single-event-burnout-happens/",
+      "time": 1795670049.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50651729"
+    },
+    {
+      "title": "Underrated reasons to be thankful VI",
+      "score": 8,
+      "url": "https://dynomight.net/thanks-6/",
+      "time": 1795975427.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50690404"
+    },
+    {
+      "title": "Marmot, an Alternative Go Compiler",
+      "score": 44,
+      "url": "https://marmot.gaurav.zip/",
+      "time": 1795781884.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50666051"
+    },
+    {
       "title": "FP64 Is All You Want, INT8 Is All You Need, FP4/6/8 Is All You Have",
-      "score": 89,
+      "score": 200,
       "url": "https://arxiv.org/abs/2609.37693",
       "time": 1795935505.0,
       "comments_url": "https://news.ycombinator.com/item?id=50685643"
     },
     {
-      "title": "'Enormous fear': Scientist shares arrest by ICE despite pristine paper trail",
-      "score": 87,
-      "url": "https://www.science.org/content/article/enormous-fear-scientist-shares-arrest-ice-despite-pristine-paper-trail",
-      "time": 1795941703.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50686093"
+      "title": "A portable SCTP userland stack",
+      "score": 26,
+      "url": "https://github.com/sctplab/usrsctp",
+      "time": 1795967501.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50689083"
     },
     {
       "title": "Attention Kmart shoppers – music played over the store PA",
-      "score": 318,
+      "score": 458,
       "url": "https://www.attentionshoppers.net/",
       "time": 1795919063.0,
       "comments_url": "https://news.ycombinator.com/item?id=50684400"
-    },
-    {
-      "title": "Get a Cable Modem Go to Jail (1999)",
-      "score": 17,
-      "url": "http://telecom.csail.mit.edu/judy-sammel.html",
-      "time": 1795941469.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50686078"
-    },
-    {
-      "title": "The M-Vave FM-1 FM Synthesizer and the Success of Open Source",
-      "score": 56,
-      "url": "https://www.hashbangcode.com/article/m-vave-fm-1-fm-synthesizer-and-success-open-source",
-      "time": 1795535032.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50629853"
-    },
-    {
-      "title": "Elephant in the Server Room: >50% of WordPress Sites Run PHP That's EOL by Jan",
-      "score": 147,
-      "url": "https://adamgreenough.net/blog/wordpress-php-versions/",
-      "time": 1795914872.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50683972"
-    },
-    {
-      "title": "Optimizing Rustc's next trait solver",
-      "score": 140,
-      "url": "https://donsz.nl/blog/optimizing-rustcs-next-trait-solver",
-      "time": 1795613038.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50641990"
-    },
-    {
-      "title": "PocketBase has moved off GitHub",
-      "score": 337,
-      "url": "https://github.com/pocketbase/pocketbase/issues/7872",
-      "time": 1795903935.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50682659"
-    },
-    {
-      "title": "Show HN: I made a tiny live replica of SFO",
-      "score": 480,
-      "url": "https://tinysfo.com/",
-      "time": 1795897177.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50681616"
-    },
-    {
-      "title": "Beating Floating Point at Its Own Game: Posit Arithmetic [pdf]",
-      "score": 57,
-      "url": "http://www.johngustafson.net/pdfs/BeatingFloatingPoint.pdf",
-      "time": 1795931008.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50685334"
-    },
-    {
-      "title": "Gmail \"Send as\" ends January 2027",
-      "score": 452,
-      "url": "https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing",
-      "time": 1795896457.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50681509"
-    },
-    {
-      "title": "Vernor Vinge: The curse of the mummy's tomb (1992)",
-      "score": 5,
-      "url": "https://akkartik.name/post/straumli",
-      "time": 1795673298.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50652028"
-    },
-    {
-      "title": "Guitar Hero, but for Hand Bells",
-      "score": 41,
-      "url": "https://dingdonghero.com",
-      "time": 1795637104.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50646798"
-    },
-    {
-      "title": "Silently degrading the model's capabilities is sabotage",
-      "score": 859,
-      "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
-      "time": 1795881354.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50678901"
-    },
-    {
-      "title": "The importance of understanding what the fuck is going on",
-      "score": 424,
-      "url": "https://blog.jsbarretto.com/post/understanding",
-      "time": 1795902096.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50682381"
-    },
-    {
-      "title": "Computer Disease (2020)",
-      "score": 242,
-      "url": "https://blog.adafruit.com/2020/01/13/richard-feynman-on-computer-disease/",
-      "time": 1795885945.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50679708"
-    },
-    {
-      "title": "The Rise of Low Precision Floating Point",
-      "score": 43,
-      "url": "https://arxiv.org/abs/2611.00301",
-      "time": 1795565874.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50636799"
-    },
-    {
-      "title": "Show HN: RK3588 QEMU emulator running unmodified Armbian images",
-      "score": 35,
-      "url": "https://github.com/petabyt/clanker-rkqemu",
-      "time": 1795927941.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50685105"
-    },
-    {
-      "title": "Audible removes download option for purchased audiobooks",
-      "score": 1349,
-      "url": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks",
-      "time": 1795866687.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50676723"
-    },
-    {
-      "title": "Decoding the Sound of Golf Club Tags",
-      "score": 10,
-      "url": "https://ossgolf.com/posts/osstaglab/",
-      "time": 1795632414.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50645860"
     }
   ]
 }
