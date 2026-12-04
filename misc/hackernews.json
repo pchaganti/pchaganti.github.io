@@ -1,145 +1,145 @@
 {
-  "last_updated": "2026-12-03T22:44:00.234696-05:00",
+  "last_updated": "2026-12-04T09:08:33.801047-05:00",
   "stories": [
     {
-      "title": "Qwen4-35B-A3B",
-      "score": 208,
-      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "time": 1796350332.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50755448"
+      "title": "Why Aren't We Working Less?",
+      "score": 93,
+      "url": "https://teodordermendzhiev.com/writing/why-arent-we-working-less/",
+      "time": 1796390518.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50760374"
     },
     {
-      "title": "I quit big tech to build with AI",
-      "score": 196,
-      "url": "https://drawsolve.com/blog/building-with-ai",
-      "time": 1796345748.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50754860"
+      "title": "How I almost found the eMudhra d=4 Private Key",
+      "score": 209,
+      "url": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
+      "time": 1796375731.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50758376"
     },
     {
-      "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
-      "score": 244,
-      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
-      "time": 1796329854.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50751970"
+      "title": "An OS with no threads: The Actor Model",
+      "score": 137,
+      "url": "https://www.timdbg.com/posts/dbgos-actor-model/",
+      "time": 1796376853.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50758542"
+    },
+    {
+      "title": "Keeping HTTPS Connections Safe in Chrome",
+      "score": 363,
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "time": 1796361416.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50756729"
+    },
+    {
+      "title": "Got PQC?",
+      "score": 34,
+      "url": "https://www.gotpqc.com",
+      "time": 1796385020.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50759568"
+    },
+    {
+      "title": "Avoiding embarrassment is getting expensive",
+      "score": 218,
+      "url": "https://tornikeo.com/avoiding-embarrassment/",
+      "time": 1796369358.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50757548"
+    },
+    {
+      "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
+      "score": 45,
+      "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/",
+      "time": 1796391338.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50760520"
     },
     {
       "title": "How far behind are open-weight models?",
-      "score": 564,
+      "score": 727,
       "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
       "time": 1796314977.0,
       "comments_url": "https://news.ycombinator.com/item?id=50748168"
     },
     {
       "title": "Rex is now available to everyone",
-      "score": 711,
+      "score": 950,
       "url": "https://www.superlogical.com/updates/rex-available-to-everyone",
       "time": 1796318453.0,
       "comments_url": "https://news.ycombinator.com/item?id=50749139"
     },
     {
-      "title": "Post-quantum key exchange in Tailscale v1.106",
-      "score": 346,
-      "url": "https://tailscale.com/blog/pqc-key-exchange",
-      "time": 1796322542.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50750276"
+      "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+      "score": 365,
+      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+      "time": 1796329854.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50751970"
+    },
+    {
+      "title": "Memtest86+ v9.10 adds NUMA support for multi-socket servers",
+      "score": 120,
+      "url": "https://github.com/memtest86plus/memtest86plus/releases/tag/v9.10",
+      "time": 1796357826.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50756380"
+    },
+    {
+      "title": "Intellectual Debt After Generative AI",
+      "score": 261,
+      "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+      "time": 1796369084.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50757517"
+    },
+    {
+      "title": "I quit big tech to build with AI",
+      "score": 698,
+      "url": "https://drawsolve.com/blog/building-with-ai",
+      "time": 1796345748.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50754860"
     },
     {
       "title": "Cloudflare will be fully post-quantum in 2027",
-      "score": 782,
+      "score": 881,
       "url": "https://blog.cloudflare.com/project-quantum-leap/",
       "time": 1796300798.0,
       "comments_url": "https://news.ycombinator.com/item?id=50744609"
     },
     {
-      "title": "Laravel for COBOL",
-      "score": 399,
-      "url": "https://github.com/pihedy/laravel-cobol",
-      "time": 1796315864.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50748433"
+      "title": "Post-quantum key exchange in Tailscale v1.106",
+      "score": 468,
+      "url": "https://tailscale.com/blog/pqc-key-exchange",
+      "time": 1796322542.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50750276"
+    },
+    {
+      "title": "Qwen4-35B-A3B",
+      "score": 814,
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "time": 1796350332.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50755448"
     },
     {
       "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
-      "score": 438,
+      "score": 533,
       "url": "https://github.com/MiniMax-AI/MiniMax-M4",
       "time": 1796313154.0,
       "comments_url": "https://news.ycombinator.com/item?id=50747624"
     },
     {
-      "title": "Prelude 9B open European model",
-      "score": 829,
-      "url": "https://openeurollm.eu/blog/prelude-announcement",
-      "time": 1796319171.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50749376"
+      "title": "Plain Text Accounting",
+      "score": 73,
+      "url": "https://plaintextaccounting.org/",
+      "time": 1796358563.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50756452"
     },
     {
-      "title": "macOS 27.3: New \"Accessibility\" Permission Warning",
-      "score": 239,
-      "url": "https://wojciechkulik.pl/blog/macos-27-3-new-accessibility-permission-warning-is-beyond-ridiculous/",
-      "time": 1796334078.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50752861"
+      "title": "Future of Software Is Open Source",
+      "score": 161,
+      "url": "https://bexx.io/post/future-of-software-is-open-source/",
+      "time": 1796366096.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50757204"
     },
     {
-      "title": "How to hard-fork to save most funds in a quantum emergency (2024)",
-      "score": 140,
-      "url": "https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901",
-      "time": 1796328919.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50751763"
-    },
-    {
-      "title": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
-      "score": 186,
-      "url": "https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding",
-      "time": 1796245464.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50736151"
-    },
-    {
-      "title": "Fingerprinting Chess Players by Their Move Timings",
-      "score": 106,
-      "url": "https://healeycodes.com/fingerprinting-chess-players-by-their-move-timings",
-      "time": 1796312453.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50747426"
-    },
-    {
-      "title": "Launching S3 Wormhole",
-      "score": 173,
-      "url": "https://www.daemonology.net/blog/2026-12-02-Launching-S3-Wormhole.html",
-      "time": 1796246108.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50736311"
-    },
-    {
-      "title": "Jensen Huang’s defiant approach during appearance before Senate committee",
-      "score": 130,
-      "url": "https://www.politico.com/news/2026/12/03/jensen-huang-senate-testimony-01192031",
-      "time": 1796339387.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50753804"
-    },
-    {
-      "title": "Personal Finance in Claude",
-      "score": 85,
-      "url": "https://claude.com/resources/articles/introducing-personal-finance-in-claude",
-      "time": 1796343785.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50754549"
-    },
-    {
-      "title": "The post-quantum right answers for December 2026",
-      "score": 18,
-      "url": "https://www.latacora.com/blog/post-quantum-right-answers-december-2026/",
-      "time": 1796344420.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50754649"
-    },
-    {
-      "title": "Flux 3.1 Image",
-      "score": 117,
-      "url": "https://bfl.ai/blog/flux-3-1",
-      "time": 1796322620.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50750293"
-    },
-    {
-      "title": "Honeypots that hack the hacking agent back",
-      "score": 51,
-      "url": "https://github.com/NebuSec/ArtexPot",
-      "time": 1796332834.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50752625"
+      "title": "Laravel for COBOL",
+      "score": 457,
+      "url": "https://github.com/pihedy/laravel-cobol",
+      "time": 1796315864.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50748433"
     }
   ]
 }
