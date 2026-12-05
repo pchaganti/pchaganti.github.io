@@ -1,145 +1,145 @@
 {
-  "last_updated": "2026-12-05T00:18:11.075598-05:00",
+  "last_updated": "2026-12-05T09:55:26.883068-05:00",
   "stories": [
     {
+      "title": "Attention Costs $100k",
+      "score": 506,
+      "url": "https://tornikeo.com/your-attention-costs-100k/",
+      "time": 1796467313.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50772169"
+    },
+    {
+      "title": "OpenSSH: \"switch default key type generated to ECDSA NISTP384\"",
+      "score": 64,
+      "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+      "time": 1796475067.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50772977"
+    },
+    {
+      "title": "Google Play Integrity locks out alternative operating systems",
+      "score": 458,
+      "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+      "time": 1796453059.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50770970"
+    },
+    {
+      "title": "California to require businesses to provide customers with human support",
+      "score": 275,
+      "url": "https://calmatters.digitaldemocracy.org/bills/b-29278",
+      "time": 1796457658.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50771319"
+    },
+    {
       "title": "My OpenAI Dot made a discovery without me asking",
-      "score": 368,
+      "score": 714,
       "url": "https://echo.ls/dots-cwc/",
       "time": 1796430762.0,
       "comments_url": "https://news.ycombinator.com/item?id=50768834"
     },
     {
-      "title": "OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]",
-      "score": 130,
-      "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
-      "time": 1796435773.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50769342"
+      "title": "Why not rewrite ESLint in Rust?",
+      "score": 70,
+      "url": "https://github.com/eslint/eslint/discussions/21626",
+      "time": 1796476795.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50773224"
+    },
+    {
+      "title": "Show HN: Post-quantum secure boot for the ESP32 and Pico 2",
+      "score": 16,
+      "url": "https://github.com/microtun/microtun-boot",
+      "time": 1796475049.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50772972"
+    },
+    {
+      "title": "OpenEMR Electronic Health Record Platform Under Siege",
+      "score": 18,
+      "url": "https://www.vulncheck.com/blog/openemr-under-siege",
+      "time": 1796474241.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50772881"
+    },
+    {
+      "title": "BetterSPICE is a free, open-source SPICE circuit simulator",
+      "score": 179,
+      "url": "https://bspicesim.com/",
+      "time": 1796446369.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50770393"
     },
     {
       "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
-      "score": 828,
+      "score": 951,
       "url": "https://an.dywa.ng/ecc.html",
       "time": 1796400011.0,
       "comments_url": "https://news.ycombinator.com/item?id=50762585"
     },
     {
-      "title": "Tinybrowser: A browser running directly in the browser",
-      "score": 69,
-      "url": "https://tinybrowser.ericc.ch/",
-      "time": 1796435321.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50769304"
-    },
-    {
-      "title": "How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519",
-      "score": 188,
-      "url": "https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys",
-      "time": 1796423331.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50767789"
-    },
-    {
-      "title": "Make Me a Million-Bench: a benchmark where AIs build companies in the real world",
-      "score": 30,
-      "url": "https://andonlabs.com/evals/mmm-bench",
-      "time": 1796432570.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50769052"
-    },
-    {
-      "title": "OpenAI's matrix multiplication paper solved a harder problem in computer science",
-      "score": 127,
-      "url": "https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/",
-      "time": 1796421684.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50767519"
-    },
-    {
-      "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV",
-      "score": 463,
-      "url": "https://cleanyour.tv",
-      "time": 1796399069.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50762368"
-    },
-    {
-      "title": "Into which trinitarian heresy hath ye fallen?",
-      "score": 422,
-      "url": "https://blesswrong.com",
-      "time": 1796406534.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50764235"
-    },
-    {
-      "title": "Claude still falls for old jailbreak exploits",
-      "score": 334,
-      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
-      "time": 1796407399.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50764475"
-    },
-    {
-      "title": "The Demise of Deno",
-      "score": 16,
-      "url": "https://kitsonkelly.com/posts/demise-of-deno",
-      "time": 1796315115.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50748207"
-    },
-    {
-      "title": "Rare books destroyed in truck crash, upending Oakland man's future",
-      "score": 229,
-      "url": "https://oaklandside.org/2026/11/25/pratum-rare-books-big-rig-crash-wuum/",
-      "time": 1796406972.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50764364"
-    },
-    {
-      "title": "Our next chapter: Thunderbird Technologies Corporation",
-      "score": 197,
-      "url": "https://blog.thunderbird.net/2026/12/our-next-chapter-thunderbird-technologies-corporation/",
-      "time": 1796407971.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50764602"
-    },
-    {
-      "title": "Boris and Tibo: Silicon Valley Embraces the Franchise Player",
-      "score": 22,
-      "url": "https://www.dbreunig.com/2026/12/02/silicon-valley-embraces-the-franchise-player.html",
-      "time": 1796259483.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50739109"
-    },
-    {
-      "title": "Intellectual Debt After Generative AI",
-      "score": 529,
-      "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
-      "time": 1796369084.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50757517"
+      "title": "NSA, NIST, and post-quantum cryptography",
+      "score": 161,
+      "url": "https://blog.cr.yp.to/20220805-nsa.html",
+      "time": 1796452176.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50770896"
     },
     {
       "title": "What broke when I enabled PQC for Git and SSH",
-      "score": 3,
+      "score": 165,
       "url": "https://nordlenord.github.io/my-shared-notes/?id=f86ed9e6f4ac17225617717a5a14255f",
       "time": 1796445293.0,
       "comments_url": "https://news.ycombinator.com/item?id=50770294"
     },
     {
-      "title": "Measuring model capabilities for pacing the frontier",
-      "score": 160,
-      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
-      "time": 1796412755.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50765700"
+      "title": "FreeHand",
+      "score": 166,
+      "url": "https://microsoft.github.io/FreeHand/",
+      "time": 1796448580.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50770612"
     },
     {
-      "title": "UBS: 3,302 billionaires now hold almost $20T wealth",
-      "score": 31,
-      "url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20261203-bar26.html",
-      "time": 1796442834.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50770069"
+      "title": "Making cement in seconds just needs a big microwave",
+      "score": 65,
+      "url": "https://arstechnica.com/science/2026/12/making-cement-in-seconds-just-needs-a-really-big-microwave/",
+      "time": 1796170404.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50723145"
     },
     {
-      "title": "Open Source Volumetric Capture",
-      "score": 142,
-      "url": "https://ritmps.github.io/chumps/",
-      "time": 1796407319.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50764457"
+      "title": "OpenAI mcpfs: MCP Filesystem Tools",
+      "score": 6,
+      "url": "https://github.com/openai/mcpfs",
+      "time": 1796475968.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50773105"
     },
     {
-      "title": "I just heard from a reliable source that ECC P-256 was broken",
-      "score": 354,
-      "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
-      "time": 1796419529.0,
-      "comments_url": "https://news.ycombinator.com/item?id=50767100"
+      "title": "Website where an animated cat generates your password",
+      "score": 26,
+      "url": "https://www.catpassword.com",
+      "time": 1796478589.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50773516"
+    },
+    {
+      "title": "Make Me a Million-Bench: a benchmark where AIs build companies in the real world",
+      "score": 194,
+      "url": "https://andonlabs.com/evals/mmm-bench",
+      "time": 1796432570.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50769052"
+    },
+    {
+      "title": "Drop the FFN – A Column Attention Transformer for TinyStories",
+      "score": 8,
+      "url": "https://github.com/jiaminres/drop-the-ffn",
+      "time": 1796473526.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50772813"
+    },
+    {
+      "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV",
+      "score": 569,
+      "url": "https://cleanyour.tv",
+      "time": 1796399069.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50762368"
+    },
+    {
+      "title": "How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519",
+      "score": 318,
+      "url": "https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys",
+      "time": 1796423331.0,
+      "comments_url": "https://news.ycombinator.com/item?id=50767789"
     }
   ]
 }
