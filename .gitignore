@@ -1,0 +1,12 @@
+.aider*
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+
+# macOS
+.DS_Store

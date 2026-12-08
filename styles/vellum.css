@@ -1,0 +1,737 @@
+/* Vellum — index, archive and essay pages.
+   Type: Instrument Serif for display, Newsreader for reading, system sans for
+   labels. Two web families only, so pages stay light. */
+
+:root {
+  --paper: #fbf9f5;
+  --ink: #1b1917;
+  --muted: #6b665e;
+  --faint: #726c63;
+  --rule: #e7e2d8;
+  --accent: #8f3b22;
+
+  --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --measure: 40rem;
+  --wide: 46rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121211;
+    --ink: #eae6de;
+    --muted: #a49e94;
+    --faint: #8b857c;
+    --rule: #2a2926;
+    --accent: #e2a284;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.sep {
+  color: var(--faint);
+  font-weight: 400;
+}
+
+/* ---------- top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.topbar-inner {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0.95rem 24px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  /* At 320px the nav cannot sit beside the mark, and squeezing it only clips
+     the last link at the screen edge. Let it drop to its own line instead,
+     where a lone flex item starts at the left edge. */
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.mark {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mark .sep {
+  margin: 0 0.45em;
+}
+
+.mark:hover {
+  color: var(--ink);
+}
+
+.topnav {
+  display: flex;
+  /* Three links fit on one line down to about 330px. Below that, and with the
+     root font enlarged, they only fit by wrapping; without this the last link
+     hangs past the edge and the whole page scrolls sideways. */
+  flex-wrap: wrap;
+  gap: 1.35rem;
+}
+
+.topnav a {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  text-decoration: none;
+}
+
+.topnav a:hover {
+  color: var(--accent);
+}
+
+/* ---------- masthead ---------- */
+
+.index,
+.archive {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 24px 96px;
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 1.5rem;
+  padding: 64px 0 16px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.masthead h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 9vw, 5.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.mast-meta {
+  margin: 0;
+  text-align: right;
+}
+
+.count {
+  font-family: var(--sans);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+/* A masthead count is the longest of them ("142 authors · 195 books"), and at
+   200% zoom it is wider than the line it sits on, where nowrap would push the
+   page sideways instead of wrapping after the separator. */
+.mast-meta .count {
+  white-space: normal;
+}
+
+/* The archive reuses the masthead rule, one size down. */
+
+.masthead-archive h1 {
+  font-size: clamp(2.6rem, 6.2vw, 3.5rem);
+  letter-spacing: -0.015em;
+}
+
+.eyebrow {
+  margin: 0 0 0.55rem;
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ---------- index list ---------- */
+
+.entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entry {
+  border-bottom: 1px solid var(--rule);
+}
+
+.entry-link {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  column-gap: 1.3rem;
+  padding: 1.7rem 0 1.6rem;
+  text-decoration: none;
+}
+
+.entry-num {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  color: var(--faint);
+}
+
+.entry-link:hover .entry-num {
+  color: var(--accent);
+}
+
+.entry-body {
+  display: block;
+  min-width: 0;
+}
+
+.entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.entry-topic {
+  color: var(--accent);
+}
+
+.entry-title {
+  margin: 0.42rem 0 0.45rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.55rem, 3.4vw, 2.05rem);
+  line-height: 1.12;
+  letter-spacing: 0.002em;
+  color: var(--ink);
+}
+
+.entry-link:hover .entry-title {
+  color: var(--accent);
+}
+
+.entry-excerpt {
+  margin: 0;
+  max-width: 38rem;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.62;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.entry-empty {
+  padding: 1.8rem 0;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.more {
+  margin: 2.2rem 0 0;
+}
+
+.more-link {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-style: italic;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  padding-bottom: 2px;
+}
+
+.more-link:hover {
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- archive ---------- */
+
+.archive section {
+  margin-top: 2.4rem;
+}
+
+.archive h2 {
+  margin: 0;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.a-count {
+  margin-left: 0.4em;
+  color: var(--faint);
+  letter-spacing: 0.08em;
+}
+
+.archive ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.a-entry {
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 65%, transparent);
+}
+
+.a-link {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  column-gap: 1.3rem;
+  padding: 1.1rem 0 1.05rem;
+  text-decoration: none;
+}
+
+.a-num {
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  line-height: 1.7;
+  color: var(--faint);
+}
+
+.a-link:hover .a-num {
+  color: var(--accent);
+}
+
+.a-body {
+  display: block;
+  min-width: 0;
+}
+
+.a-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.a-topic {
+  color: var(--accent);
+}
+
+.a-title {
+  display: block;
+  margin-top: 0.32rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.22rem, 2.6vw, 1.52rem);
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.a-link:hover .a-title {
+  color: var(--accent);
+}
+
+.archive .empty {
+  margin-top: 2rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* ---------- essay ---------- */
+
+.essay {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 56px 24px 0;
+}
+
+.essay-title {
+  margin: 0 0 0.9rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 6.2vw, 3.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.008em;
+}
+
+.essay-meta {
+  margin: 0 0 2.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: baseline;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.essay-body {
+  padding-top: 2.2rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.13rem;
+  font-weight: 300;
+  line-height: 1.78;
+  letter-spacing: 0.002em;
+}
+
+.essay-body p {
+  margin: 0 0 1.4em;
+}
+
+.essay-body p:first-child {
+  margin-top: 0;
+}
+
+.essay-body p:first-child::first-letter {
+  float: left;
+  padding: 0.055em 0.06em 0 0;
+  font-family: var(--display);
+  font-size: 4.15rem;
+  line-height: 0.78;
+  color: var(--ink);
+}
+
+.essay-body em {
+  font-style: italic;
+}
+
+.essay-body strong {
+  font-weight: 600;
+}
+
+.essay-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.essay-body blockquote {
+  margin: 1.8em 0;
+  padding-left: 1.2em;
+  border-left: 2px solid var(--rule);
+  font-style: italic;
+  color: var(--muted);
+}
+
+.essay-body h2,
+.essay-body h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 1.8em 0 0.6em;
+}
+
+.essay-body hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2.4em 0;
+}
+
+.essay-nav {
+  max-width: var(--measure);
+  margin: 3.4rem auto 0;
+  padding: 1.6rem 24px 2.4rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  gap: 2rem;
+}
+
+.essay-nav a {
+  max-width: 18rem;
+  text-decoration: none;
+}
+
+/* With a single neighbour the row would look half used, so the link that is
+   there takes the whole band. */
+.essay-nav a:only-child {
+  flex: 1 1 100%;
+  max-width: 100%;
+}
+
+.essay-nav a .label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--sans);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.essay-nav a .title {
+  font-size: 1.02rem;
+  font-weight: 300;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.essay-nav a:hover .title {
+  color: var(--accent);
+}
+
+.essay-nav .next {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* ---------- footer ---------- */
+
+/* An essay reads in the narrower column, so its top bar and footer do too. */
+.reading .topbar-inner,
+.essay ~ .site-footer {
+  max-width: var(--measure);
+}
+
+/* On an essay the content is inset by the column's padding, so the rules above
+   the nav and the footer have to be inset too, or they run 24px wide of the
+   rule that sits above the body. */
+.reading .essay-nav,
+.reading .site-footer {
+  position: relative;
+  border-top: 0;
+}
+
+.reading .essay-nav::before,
+.reading .site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: var(--rule);
+}
+
+.site-footer {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 1.5rem 24px 2.5rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  text-align: center;
+}
+
+.site-footer a {
+  color: var(--faint);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+}
+
+/* ---------- tap targets ---------- */
+
+/* These links are the size of their type: eleven pixels of letterspaced caps
+   in a bar that is thirty-five pixels tall, which a thumb misses. Rather than
+   pad them, which would push the mark off its baseline and open the bar up,
+   each keeps its box exactly where it is and grows a transparent hit area
+   centred on itself, at least 44px on a side. Nothing is drawn, so the page
+   looks unchanged. */
+.mark,
+.topnav a,
+.site-footer a {
+  position: relative;
+}
+
+.mark::after,
+.topnav a::after,
+.site-footer a::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 640px) {
+  /* Under the phone bar the nav sits on the line below the mark, so the mark
+     can only grow upward: any growth downward would land on the nav labels
+     and turn a press on their top half into a trip home. The screen edge
+     leaves it 41px, which is the most it can have. */
+  .topbar-inner .mark::after {
+    top: auto;
+    bottom: 0;
+    height: max(100%, 41px);
+    transform: translateX(-50%);
+  }
+
+  .topbar-inner,
+  .index,
+  .archive,
+  .essay,
+  .essay-nav,
+  .site-footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .reading .essay-nav::before,
+  .reading .site-footer::before {
+    left: 20px;
+    right: 20px;
+  }
+
+  .masthead {
+    padding: 40px 0 14px;
+  }
+
+  .entry-link {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    column-gap: 0.85rem;
+    padding: 1.4rem 0 1.3rem;
+  }
+
+  .entry-num {
+    font-size: 0.82rem;
+    line-height: 1.7;
+  }
+
+  .essay {
+    padding-top: 36px;
+  }
+
+  .essay-body {
+    font-size: 1.06rem;
+    line-height: 1.72;
+  }
+
+  .essay-nav {
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  .essay-nav a {
+    max-width: 100%;
+  }
+
+  .essay-nav .next {
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .a-link {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    column-gap: 0.85rem;
+    padding: 0.95rem 0;
+  }
+
+  .a-num {
+    font-size: 0.82rem;
+    line-height: 1.8;
+  }
+
+  .topnav {
+    gap: 1rem;
+  }
+
+  /* The links in the bar and the footer are set in 11px caps: the glyphs are
+     right, the targets are not. Padding grows the hit box to something a
+     thumb can land on and the matching negative margin gives the space back,
+     so nothing on the page moves. */
+  .topbar .mark,
+  .topnav a,
+  .site-footer a {
+    display: inline-block;
+    padding-block: 0.7rem;
+    margin-block: -0.7rem;
+  }
+
+  /* The meta line wraps here, and a separator that lands at the start of a
+     line reads as a typo. Drop the dots and let the gap do the work. */
+  .entry-meta,
+  .a-meta {
+    gap: 0.3rem 0.75rem;
+  }
+
+  .entry-meta .sep,
+  .a-meta .sep {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

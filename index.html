@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description"
+    content="Prabhakar Chaganti — an index of projects: biblio, hub, marcus, orfeo, seijaku, tabula, vellum." />
+  <meta property="og:title" content="Prabhakar Chaganti" />
+  <meta property="og:description" content="A hand-rolled index of seven projects, rendered as a living terminal." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pchaganti.github.io/" />
+  <meta property="og:site_name" content="pchaganti" />
+  <meta property="og:image" content="https://pchaganti.github.io/images/og-index.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Prabhakar Chaganti — an index of seven projects" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" sizes="192x192" href="images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <title>Prabhakar Chaganti</title>
+  <link rel="canonical" href="https://pchaganti.github.io/" />
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
+  <style>
+    :root {
+      --bg: #000000;
+      --fg: #f0f0f0;
+      --dim: #84898e;
+      --hairline: rgba(255, 255, 255, 0.09);
+      /* Terminal seven, held at the chroma of the rest of the site: dusted
+         rather than lit. Hue still tells the projects apart; nothing here
+         should outshine the paper pages it links to. All sit above 6:1 on
+         black. */
+      --c1: #c27b70;
+      --c3: #72ac85;
+      --c4: #c9ba87;
+      --c6: #ca9572;
+      --c7: #67ada6;
+      --c8: #6f9eb8;
+      --c9: #a59cc9;
+      --col: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Roboto Mono", monospace;
+      margin: 0;
+      line-height: 1.4;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* subtle CRT scanlines + vignette */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(to bottom,
+          transparent 0 2px,
+          rgba(0, 0, 0, 0.14) 2px 3px),
+        radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.5));
+      mix-blend-mode: multiply;
+    }
+
+    /* ---------- top bar ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      max-width: var(--col);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dim);
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent);
+    }
+
+    header .who {
+      margin: 0;
+      font: inherit;
+      color: var(--fg);
+    }
+
+    /* ---------- typed boot line ---------- */
+    #boot {
+      position: relative;
+      z-index: 5;
+      margin: 0;
+      padding: 0 20px 10px;
+      font-size: clamp(9px, 2.9vw, 12px);
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      /* pre keeps the run of spaces before the comment; wrapping keeps the
+         line, which a 200% zoom would otherwise clip at the edge. */
+      white-space: pre-wrap;
+      overflow: hidden;
+      max-width: 100%;
+    }
+
+    #boot .caret {
+      display: inline-block;
+      width: 8px;
+      height: 14px;
+      margin-left: 2px;
+      background: var(--c3);
+      vertical-align: -2px;
+      animation: blink 1.05s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    /* ---------- the index ---------- */
+    main {
+      position: relative;
+      z-index: 5;
+      max-width: var(--col);
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      /* symmetric padding keeps the block dead center; the top clears the fixed bar */
+      padding: 84px 0;
+    }
+
+    nav {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .row {
+      --accent: var(--fg);
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      gap: 2.2vw;
+      padding: 0.35em 20px;
+      border-bottom: 1px solid var(--hairline);
+      text-decoration: none;
+      color: var(--accent);
+      border-left: 0.35vw solid transparent;
+      transition: border-left-color 0.25s, background 0.25s;
+    }
+
+    /* entrance: hidden only when the script is actually running */
+    html.js .row {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    html.js .row.in {
+      opacity: 1;
+      transform: none;
+      transition:
+        border-left-color 0.25s,
+        background 0.25s,
+        opacity 0.5s ease,
+        transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .row:hover,
+    .row:focus-visible {
+      color: #ffffff;
+      border-left-color: var(--accent);
+      background: linear-gradient(to right,
+          color-mix(in srgb, var(--accent) 9%, transparent),
+          transparent 55%);
+      outline: none;
+    }
+
+    .idx {
+      flex: 0 0 auto;
+      font-size: clamp(10px, 1.1vw, 14px);
+      letter-spacing: 0.2em;
+      color: var(--dim);
+      transform: translateY(-0.9em);
+      transition: color 0.25s;
+    }
+
+    .row:hover .idx,
+    .row:focus-visible .idx {
+      color: var(--accent);
+    }
+
+    .name {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: clamp(30px, 5.4vw, 88px);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .name-inner {
+      display: inline-block;
+      will-change: transform;
+    }
+
+    .row.overflowing:hover .name-inner,
+    .row.overflowing:focus-visible .name-inner {
+      animation: marquee var(--dur, 3s) steps(24) infinite alternate;
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(calc(-1 * var(--shift, 0px)));
+      }
+    }
+
+    .arrow {
+      flex: 0 0 auto;
+      font-size: clamp(14px, 1.6vw, 24px);
+      color: var(--accent);
+      opacity: 0;
+      transform: translate(-8px, 8px);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .row:hover .arrow,
+    .row:focus-visible .arrow {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    /* per-row accent colors (data-driven, no nth-child) */
+    .row[data-k="biblio"] {
+      --accent: var(--c1);
+    }
+
+    .row[data-k="hub"] {
+      --accent: var(--c3);
+    }
+
+    .row[data-k="marcus"] {
+      --accent: var(--c4);
+    }
+
+    .row[data-k="orfeo"] {
+      --accent: var(--c6);
+    }
+
+    .row[data-k="seijaku"] {
+      --accent: var(--c7);
+    }
+
+    .row[data-k="tabula"] {
+      --accent: var(--c8);
+    }
+
+    .row[data-k="vellum"] {
+      --accent: var(--c9);
+    }
+
+    
+
+    @media (max-width: 600px) {
+      .name {
+        font-size: clamp(26px, 8.4vw, 48px);
+      }
+
+      .idx {
+        transform: translateY(-0.6em);
+      }
+
+      header {
+        font-size: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.js .row,
+      html.js .row.in {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      #boot .caret {
+        animation: none;
+      }
+
+      .row.overflowing:hover .name-inner,
+      .row.overflowing:focus-visible .name-inner {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1 class="who">prabhakar.chaganti</h1>
+  </header>
+
+  <main>
+    <p id="boot"><span id="boot-text">$ ls ~/projects --color=auto   # 7 entries</span><span class="caret"></span></p>
+
+    <nav aria-label="projects">
+      <a class="row" data-k="biblio" href="https://pchaganti.github.io/books.html" target="_blank" rel="noopener">
+        <span class="idx">01</span>
+        <span class="name"><span class="name-inner">biblio</span></span>
+        <span class="arrow" aria-hidden="true">&#8599;</span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+      <a class="row" data-k="hub" href="https://github.com/pchaganti" target="_blank" rel="noopener">
+        <span class="idx">02</span>
+        <span class="name"><span class="name-inner">hub</span></span>
+        <span class="arrow" aria-hidden="true">&#8599;</span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+      <a class="row" data-k="marcus" href="https://instagram.com/marcus.the.stoic" target="_blank" rel="noopener">
+        <span class="idx">03</span>
+        <span class="name"><span class="name-inner">marcus</span></span>
+        <span class="arrow" aria-hidden="true">&#8599;</span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+      <a class="row" data-k="orfeo" href="https://pchaganti.github.io/orfeo.html" target="_blank" rel="noopener">
+        <span class="idx">04</span>
+        <span class="name"><span class="name-inner">orfeo</span></span>
+        <span class="arrow" aria-hidden="true">&#8599;</span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+      <a class="row" data-k="seijaku" href="https://pchaganti.github.io/seijaku.html" target="_blank" rel="noopener">
+        <span class="idx">05</span>
+        <span class="name"><span class="name-inner">seijaku</span></span>
+        <span class="arrow" aria-hidden="true">&#8599;</span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+      <a class="row" data-k="tabula" href="https://pinterest.com/pchaganti/pins" target="_blank" rel="noopener">
+        <span class="idx">06</span>
+        <span class="name"><span class="name-inner">tabula</span></span>
+        <span class="arrow" aria-hidden="true">&#8599;</span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+      <a class="row" data-k="vellum" href="https://pchaganti.github.io/vellum.html" target="_blank" rel="noopener">
+        <span class="idx">07</span>
+        <span class="name"><span class="name-inner">vellum</span></span>
+        <span class="arrow" aria-hidden="true">&#8599;</span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ================= typed boot line ================= */
+      var rows = Array.prototype.slice.call(document.querySelectorAll(".row"));
+      var bootText = document.getElementById("boot-text");
+      var bootLine = "$ ls ~/projects --color=auto   # " + rows.length + " entries";
+      bootText.textContent = "";
+      if (reduceMotion) {
+        bootText.textContent = bootLine;
+      } else {
+        var bi = 0;
+        (function type() {
+          bootText.textContent = bootLine.slice(0, ++bi);
+          if (bi < bootLine.length) {
+            setTimeout(type, bootLine[bi - 1] === "#" ? 320 : 26 + Math.random() * 40);
+          }
+        })();
+      }
+
+      /* ================= staggered row entrance ================= */
+      if (!reduceMotion) {
+        rows.forEach(function (row, i) {
+          setTimeout(function () {
+            row.classList.add("in");
+          }, 500 + i * 90);
+        });
+      }
+
+      /* ================= marquee for overflowing names ================= */
+      function measureRows() {
+        rows.forEach(function (row) {
+          var name = row.querySelector(".name");
+          var inner = row.querySelector(".name-inner");
+          var overflow = inner.scrollWidth - name.clientWidth;
+          if (overflow > 2) {
+            row.classList.add("overflowing");
+            row.style.setProperty("--shift", overflow + 32 + "px");
+            row.style.setProperty("--dur", Math.max(2, overflow / 60) + "s");
+          } else {
+            row.classList.remove("overflowing");
+          }
+        });
+      }
+      window.addEventListener("resize", measureRows);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(measureRows);
+      } else {
+        window.addEventListener("load", measureRows);
+      }
+      measureRows();
+
+      /* ================= 1-7 jump straight to a project ================= */
+      document.addEventListener("keydown", function (e) {
+        if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+        var t = e.target;
+        if (t && (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName))) return;
+        if (!/^[1-9]$/.test(e.key)) return;
+        var row = rows[Number(e.key) - 1];
+        if (!row) return;
+        e.preventDefault();
+        row.focus({ preventScroll: true });
+        row.click();
+      });
+    })();
+  </script>
+</body>
+
+</html>

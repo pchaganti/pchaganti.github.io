@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Every book Prabhakar Chaganti has read, year by year, shown by cover."
+    />
+    <meta property="og:title" content="Biblio" />
+    <meta
+      property="og:description"
+      content="Every book Prabhakar Chaganti has read, year by year, shown by cover."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pchaganti.github.io/books.html" />
+    <meta property="og:site_name" content="pchaganti" />
+    <meta property="og:image" content="https://pchaganti.github.io/images/og-biblio.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Biblio — every book Prabhakar Chaganti has read" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf9f5" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121211" />
+    <link rel="icon" sizes="192x192" href="/images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/vellum.css" />
+    <link rel="stylesheet" href="styles/biblio.css" />
+    <title>Biblio</title>
+    <link rel="canonical" href="https://pchaganti.github.io/books.html" />
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="mark" href="books.html">pchaganti<span class="sep">|</span>biblio</a>
+        <nav class="topnav" aria-label="Biblio">
+          <a href="authors.html">authors</a>
+          <a href="vellum.html">vellum</a>
+          <a href="seijaku.html">seijaku</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shelf">
+      <header class="masthead">
+        <h1>Biblio</h1>
+        <p class="mast-meta"><span class="count" id="shelfCount"></span></p>
+      </header>
+
+      <p class="quote">
+        A man ought to read just as inclination leads him; for what he reads as
+        a task will do him little good.
+        <span class="who">Samuel Johnson, 1763</span>
+      </p>
+
+      <div class="shelf-bar">
+        <label class="sr-only" for="searchBox">Search books by title or author</label>
+        <input
+          type="search"
+          class="search-box"
+          placeholder="Search titles and authors"
+          id="searchBox"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <div class="author-filter">
+          <select class="author-select" id="authorSelect" aria-label="Filter by author surname">
+            <option value="">All authors</option>
+          </select>
+          <a class="shelf-index" href="authors.html" aria-label="Every author, A to Z">A–Z</a>
+        </div>
+        <div class="year-nav" id="yearNav" role="group" aria-label="Year"></div>
+      </div>
+
+      <p class="shelf-note" id="shelfNote" hidden>
+        <span id="noteName"></span>
+        <span class="sep">·</span>
+        <span id="noteCount"></span>
+        <span class="sep">·</span>
+        <a href="authors.html">every author</a>
+      </p>
+
+      <p id="noResults" role="status" hidden>No books match that search.</p>
+
+      <div id="books-container"></div>
+
+      <noscript>
+        <p class="loading">This shelf needs JavaScript to load the covers.</p>
+      </noscript>
+    </main>
+
+    <footer class="site-footer">
+      <a href="vellum.html">vellum</a>
+      <span class="sep">·</span>
+      <a href="seijaku.html">seijaku</a>
+      <span class="sep">·</span>
+      <a href="https://pchaganti.github.io">pchaganti</a>
+    </footer>
+
+    <script src="books/years.js"></script>
+    <script>
+      const years = window.SHELF_YEARS;
+
+      // Below 641px the bar is hidden, so a phone has nothing to search or
+      // filter with. Every year is laid out in order there instead of one at a
+      // time: without the year buttons there would be no way to reach the rest.
+      const phoneQuery = window.matchMedia("(max-width: 640px)");
+
+      const container = document.getElementById("books-container");
+      const yearNav = document.getElementById("yearNav");
+      const searchBox = document.getElementById("searchBox");
+      const noResults = document.getElementById("noResults");
+      const shelfCount = document.getElementById("shelfCount");
+      const authorSelect = document.getElementById("authorSelect");
+      const shelfNote = document.getElementById("shelfNote");
+      const noteName = document.getElementById("noteName");
+      const noteCount = document.getElementById("noteCount");
+
+      let activeYear = years[0];
+      let query = "";
+      let compactQuery = "";
+      let activeLetter = "";
+      let activeAuthor = "";
+
+      async function loadBooks() {
+        container.innerHTML =
+          '<p class="loading" role="status">Loading books…</p>';
+        yearNav.innerHTML = "";
+
+        years.forEach((year, index) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "year-btn";
+          btn.textContent = year;
+          btn.setAttribute("aria-pressed", String(index === 0));
+          if (index === 0) btn.classList.add("active");
+          btn.addEventListener("click", () => filterByYear(year));
+          yearNav.appendChild(btn);
+        });
+
+        let total = 0;
+
+        for (const year of years) {
+          try {
+            const response = await fetch(`books/${year}.html`);
+            if (!response.ok) throw new Error(response.status);
+            const html = await response.text();
+
+            const yearSection = document.createElement("section");
+            yearSection.dataset.year = year;
+            // Only the newest year is shown; the rest wait for their button.
+            // A phone has no buttons, so it gets them all.
+            yearSection.style.display =
+              phoneQuery.matches || year === years[0] ? "block" : "none";
+
+            yearSection.insertAdjacentHTML("beforeend", html);
+            const bookCount = yearSection.querySelectorAll(".book").length;
+            yearSection.dataset.total = String(bookCount);
+            total += bookCount;
+
+            const yearHeader = document.createElement("h2");
+            yearHeader.className = "year-head";
+            yearHeader.textContent = year;
+            const countSpan = document.createElement("span");
+            countSpan.className = "count";
+            countSpan.textContent = `${bookCount} book${bookCount === 1 ? "" : "s"}`;
+            yearHeader.appendChild(countSpan);
+
+            yearSection.insertBefore(yearHeader, yearSection.firstChild);
+            container.appendChild(yearSection);
+          } catch (error) {
+            console.error(`Error loading ${year}:`, error);
+          }
+        }
+
+        shelfCount.textContent = `${total} book${total === 1 ? "" : "s"}`;
+        container.querySelector(".loading")?.remove();
+
+        // Only letters that actually have books become options, so choosing
+        // one never lands on an empty shelf.
+        const initials = new Set();
+        container.querySelectorAll(".book").forEach((book) => {
+          const initial = initialOf(book);
+          if (initial) initials.add(initial);
+        });
+        [...initials].sort().forEach((letter) => {
+          const option = document.createElement("option");
+          option.value = letter;
+          // Named, not just the letter: a lone "H" beside dimmed years
+          // says nothing about what it filters.
+          option.textContent = `Author ${letter}`;
+          authorSelect.appendChild(option);
+        });
+
+        restoreFromUrl();
+      }
+
+      document.addEventListener("DOMContentLoaded", loadBooks);
+
+      function filterByYear(year) {
+        if (query || activeLetter || activeAuthor) return;
+        activeYear = year;
+
+        yearNav.querySelectorAll(".year-btn").forEach((btn) => {
+          const on = btn.textContent === year;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-pressed", String(on));
+        });
+
+        applyFilter();
+      }
+
+      // Authors here carry characters a reader may not type: Nesbø, Sánchez
+      // Piñol, Stanisław Lem. Both sides of the comparison are folded so the
+      // plain-letters spelling finds them. NFD handles the accents that
+      // decompose; the rest (ø, ł, æ) do not, so they are mapped by hand.
+      const LETTERS = { ø: "o", ł: "l", đ: "d", æ: "ae", œ: "oe", ß: "ss", þ: "th", ð: "d" };
+
+      function fold(text) {
+        return text
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[øłđæœßþð]/g, (ch) => LETTERS[ch]);
+      }
+
+      // Initials are written with dots, and readers type them without: the
+      // query and the fields are also compared with punctuation and spacing
+      // removed, so "p g wodehouse" and "P.G. Wodehouse" both land.
+      const compact = (text) => text.replace(/[^a-z0-9]+/g, "");
+
+      // A surname is the last word of the first credit, with the particles
+      // that belong to it: Ursula K. Le Guin files under Le Guin, Mark Tully
+      // and Satish Jacob under Tully.
+      const PARTICLES = new Set(["le", "la", "van", "von", "de", "der", "den", "del", "di", "da", "dos", "du", "st"]);
+
+      function surnameOf(author) {
+        const primary = author.split(/\s+(?:and|with)\s+/)[0].trim();
+        const words = primary.split(/\s+/).filter(Boolean);
+        const last = words[words.length - 1] || "";
+        const prev = words[words.length - 2];
+        if (prev && PARTICLES.has(prev.toLowerCase().replace(/\./g, ""))) {
+          return `${prev} ${last}`;
+        }
+        return last;
+      }
+
+      function initialOf(book) {
+        const surname = fold(surnameOf(book.dataset.author || ""));
+        return surname ? surname[0].toUpperCase() : "";
+      }
+
+      function syncYearNav() {
+        const filtering = Boolean(query || activeLetter || activeAuthor);
+        yearNav.classList.toggle("searching", filtering);
+        yearNav.querySelectorAll(".year-btn").forEach((btn) => {
+          const on = !filtering && btn.textContent === activeYear;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-pressed", String(on));
+        });
+      }
+
+      function searchBooks(value) {
+        query = fold(value.trim());
+        compactQuery = compact(query);
+
+        // Typing is the broader gesture, so it releases an author filter
+        // rather than narrowing it further.
+        if (query && (activeLetter || activeAuthor)) {
+          activeLetter = "";
+          activeAuthor = "";
+          authorSelect.value = "";
+          container.classList.remove("showing-authors");
+        }
+
+        syncYearNav();
+        applyFilter();
+        updateUrl();
+      }
+
+      function filterByAuthor(letter) {
+        activeLetter = letter;
+        activeAuthor = "";
+        // Leaving the view of one writer takes their temporary option with it.
+        authorSelect.querySelectorAll('option[value^="author:"]').forEach((o) => o.remove());
+
+        if (letter) {
+          searchBox.value = "";
+          query = "";
+          compactQuery = "";
+        }
+
+        // The shelf is covers only, so the author has to be named while the
+        // filter is on or a wall of jackets answers nothing.
+        container.classList.toggle("showing-authors", Boolean(letter));
+        syncYearNav();
+        applyFilter();
+        updateUrl();
+      }
+
+      // The initials in the select narrow to a letter; the authors index links
+      // to one writer. That mode rides in the same select, under an "author:"
+      // value, so it can be named, read back and cleared like any other.
+      const authorOption = (name) => `author:${name}`;
+
+      function showAuthor(name) {
+        activeAuthor = name;
+        activeLetter = "";
+
+        // One at a time: following a second author link replaces the option
+        // rather than growing a menu of everyone visited this session.
+        authorSelect.querySelectorAll('option[value^="author:"]').forEach((o) => o.remove());
+
+        if (name) {
+          searchBox.value = "";
+          query = "";
+          compactQuery = "";
+
+          const option = document.createElement("option");
+          option.value = authorOption(name);
+          option.textContent = name;
+          authorSelect.insertBefore(option, authorSelect.options[1] || null);
+          authorSelect.value = option.value;
+        } else {
+          authorSelect.value = "";
+        }
+
+        container.classList.toggle("showing-authors", Boolean(name));
+        syncYearNav();
+        applyFilter();
+        updateUrl();
+      }
+
+      // A link that reproduces a filter should clear itself when the filter
+      // does. Replace, not push: Back belongs to the page you came from, not
+      // to every keystroke you typed here.
+      function updateUrl() {
+        const url = new URL(location.href);
+        if (activeAuthor) url.searchParams.set("author", activeAuthor);
+        else url.searchParams.delete("author");
+        history.replaceState(null, "", url);
+      }
+
+      function restoreFromUrl() {
+        const wanted = new URLSearchParams(location.search).get("author");
+        if (!wanted) return;
+
+        const authors = new Set();
+        container.querySelectorAll(".book").forEach((book) => {
+          if (book.dataset.author) authors.add(book.dataset.author);
+        });
+
+        // Exact first, then folded, so a hand-edited link still lands.
+        const match =
+          [...authors].find((a) => a === wanted) ||
+          [...authors].find((a) => fold(a) === fold(wanted));
+        if (match) showAuthor(match);
+      }
+
+      authorSelect.addEventListener("change", (e) => {
+        const value = e.target.value;
+        if (value.startsWith("author:")) showAuthor(value.slice("author:".length));
+        else filterByAuthor(value);
+      });
+
+      // One pass decides what is visible: the active year when idle,
+      // every matching book across all years while a search is running.
+      function applyFilter() {
+        let matches = 0;
+        const filtering = Boolean(query || activeLetter || activeAuthor);
+
+        document.querySelectorAll("[data-year]").forEach((section) => {
+          const inActiveYear = section.dataset.year === activeYear;
+          let matchCount = 0;
+
+          section.querySelectorAll(".book").forEach((book) => {
+            const title = fold(book.dataset.title || "");
+            const author = fold(book.dataset.author || "");
+            const textHit =
+              !query ||
+              title.includes(query) ||
+              author.includes(query) ||
+              (compactQuery.length > 1 &&
+                (compact(title).includes(compactQuery) ||
+                  compact(author).includes(compactQuery)));
+            const letterHit = !activeLetter || initialOf(book) === activeLetter;
+            const nameHit = !activeAuthor || book.dataset.author === activeAuthor;
+            const hit = textHit && letterHit && nameHit;
+            book.style.display = hit ? "block" : "none";
+            if (hit) matchCount++;
+          });
+
+          section.style.display = filtering
+            ? matchCount > 0
+              ? "block"
+              : "none"
+            : phoneQuery.matches || inActiveYear
+              ? "block"
+              : "none";
+
+          // The year heading counts what is on screen. While a filter is on
+          // that is the subset, not the year: a heading reading 59 under a
+          // note reading 7 books is the kind of wrong a reader trusts.
+          const yearCount = section.querySelector(".year-head .count");
+          if (yearCount) {
+            const shown = filtering ? matchCount : Number(section.dataset.total || 0);
+            yearCount.textContent = `${shown} book${shown === 1 ? "" : "s"}`;
+          }
+
+          matches += matchCount;
+        });
+
+        // A link can drop a reader mid-shelf without saying whose shelf it is,
+        // so while one writer is in view the page says so and offers the way
+        // back to the full index.
+        shelfNote.hidden = !activeAuthor;
+        if (activeAuthor) {
+          noteName.textContent = activeAuthor;
+          noteCount.textContent = `${matches} book${matches === 1 ? "" : "s"}`;
+        }
+
+        noResults.hidden = !filtering || matches > 0;
+        noResults.textContent = activeLetter
+          ? `No books by an author whose surname starts with ${activeLetter}.`
+          : activeAuthor
+            ? `No books by ${activeAuthor}.`
+            : "No books match that search.";
+      }
+
+      searchBox.addEventListener("input", (e) => searchBooks(e.target.value));
+      searchBox.addEventListener("search", (e) => {
+        if (!e.target.value) searchBooks("");
+      });
+
+      // "/" jumps into the search box, Escape empties it
+      document.addEventListener("keydown", (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        // The field is not on the page below 641px.
+        if (phoneQuery.matches) return;
+
+        if (e.key === "/" && document.activeElement !== searchBox) {
+          e.preventDefault();
+          searchBox.focus();
+        } else if (e.key === "Escape" && document.activeElement === searchBox) {
+          searchBox.value = "";
+          searchBooks("");
+          searchBox.blur();
+        }
+      });
+    </script>
+  </body>
+</html>

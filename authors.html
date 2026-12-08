@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Every author on Prabhakar Chaganti's shelf, filed by surname, with the books of theirs that are here."
+    />
+    <meta property="og:title" content="Authors" />
+    <meta
+      property="og:description"
+      content="Every author on the shelf, filed by surname, with the books of theirs that are here."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pchaganti.github.io/authors.html" />
+    <meta property="og:site_name" content="pchaganti" />
+    <meta property="og:image" content="https://pchaganti.github.io/images/og-authors.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Authors — every author on the shelf" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf9f5" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121211" />
+    <link rel="icon" sizes="192x192" href="/images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/vellum.css" />
+    <link rel="stylesheet" href="styles/biblio.css" />
+    <title>Authors</title>
+    <link rel="canonical" href="https://pchaganti.github.io/authors.html" />
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="mark" href="books.html">pchaganti<span class="sep">|</span>biblio</a>
+        <nav class="topnav" aria-label="Biblio">
+          <a href="books.html">shelf</a>
+          <a href="vellum.html">vellum</a>
+          <a href="seijaku.html">seijaku</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shelf">
+      <header class="masthead">
+        <h1>Authors</h1>
+        <p class="mast-meta"><span class="count" id="authorCount"></span></p>
+      </header>
+
+      <p class="quote">
+        Every writer on the shelf, and what of theirs is here.
+        <span class="who">Filed by surname</span>
+      </p>
+
+      <nav class="authors-bar" id="letterNav" aria-label="Jump to a letter"></nav>
+
+      <div id="authors-container">
+        <p class="loading" role="status">Loading authors…</p>
+      </div>
+
+      <noscript>
+        <p class="loading">This page reads the shelf, so it needs JavaScript.</p>
+      </noscript>
+    </main>
+
+    <footer class="site-footer">
+      <a href="books.html">the shelf</a>
+      <span class="sep">·</span>
+      <a href="vellum.html">vellum</a>
+      <span class="sep">·</span>
+      <a href="https://pchaganti.github.io">pchaganti</a>
+    </footer>
+
+    <script src="books/years.js"></script>
+    <script>
+      const YEARS = window.SHELF_YEARS;
+      const container = document.getElementById("authors-container");
+      const letterNav = document.getElementById("letterNav");
+      const authorCount = document.getElementById("authorCount");
+
+      // The same folding the shelf uses: characters a reader may not type, and
+      // letters that survive NFD unchanged.
+      const LETTERS = { ø: "o", ł: "l", đ: "d", æ: "ae", œ: "oe", ß: "ss", þ: "th", ð: "d" };
+
+      function fold(text) {
+        return text
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[øłđæœßþð]/g, (ch) => LETTERS[ch]);
+      }
+
+      // Last word of the first credit, keeping a lowercase particle with it, so
+      // Ursula K. Le Guin files under Le Guin and Chris van Tulleken under V.
+      const PARTICLES = new Set(["le", "la", "van", "von", "de", "der", "den", "del", "di", "da", "dos", "du", "st"]);
+
+      function surnameOf(author) {
+        const primary = author.split(/\s+(?:and|with)\s+/)[0].trim();
+        const words = primary.split(/\s+/).filter(Boolean);
+        const last = words[words.length - 1] || "";
+        const prev = words[words.length - 2];
+        if (prev && PARTICLES.has(prev.toLowerCase().replace(/\./g, ""))) {
+          return `${prev} ${last}`;
+        }
+        return last;
+      }
+
+      async function loadAuthors() {
+        const entries = [];
+
+        for (const year of YEARS) {
+          try {
+            const response = await fetch(`books/${year}.html`);
+            if (!response.ok) throw new Error(response.status);
+            const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+            doc.querySelectorAll(".book").forEach((book) => {
+              const author = book.dataset.author || "";
+              if (!author) return;
+              entries.push({
+                year,
+                author,
+                title: book.dataset.title || "",
+              });
+            });
+          } catch (error) {
+            console.error(`Error loading ${year}:`, error);
+          }
+        }
+
+        const byAuthor = new Map();
+        entries.forEach((entry) => {
+          if (!byAuthor.has(entry.author)) byAuthor.set(entry.author, []);
+          byAuthor.get(entry.author).push(entry);
+        });
+
+        const authors = [...byAuthor.keys()].sort((a, b) => {
+          const sa = fold(surnameOf(a));
+          const sb = fold(surnameOf(b));
+          if (sa !== sb) return sa.localeCompare(sb);
+          return fold(a).localeCompare(fold(b));
+        });
+
+        authorCount.textContent =
+          `${authors.length} author${authors.length === 1 ? "" : "s"} · ` +
+          `${entries.length} book${entries.length === 1 ? "" : "s"}`;
+
+        const sections = new Map();
+
+        authors.forEach((author) => {
+          const letter = (fold(surnameOf(author))[0] || "#").toUpperCase();
+
+          if (!sections.has(letter)) {
+            const section = document.createElement("section");
+            section.className = "author-letter";
+            section.id = `letter-${letter}`;
+            const heading = document.createElement("h2");
+            heading.textContent = letter;
+            const list = document.createElement("ul");
+            list.className = "author-list";
+            section.append(heading, list);
+            sections.set(letter, section);
+          }
+
+          const item = document.createElement("li");
+          item.className = "author";
+
+          // The name, not the titles, carries the link: the shelf can filter
+          // to one writer but it has no per-book page to send anyone to.
+          const name = document.createElement("a");
+          name.className = "author-name";
+          name.href = `books.html?author=${encodeURIComponent(author)}`;
+          name.textContent = author;
+
+          const works = document.createElement("span");
+          works.className = "author-works";
+          byAuthor
+            .get(author)
+            .sort(
+              (a, b) =>
+                YEARS.indexOf(a.year) - YEARS.indexOf(b.year) ||
+                a.title.localeCompare(b.title),
+            )
+            .forEach((work, index) => {
+              if (index) works.appendChild(document.createTextNode(" · "));
+              const title = document.createElement("span");
+              title.className = "work";
+              title.textContent = work.title;
+              const year = document.createElement("span");
+              year.className = "work-year";
+              year.textContent = work.year;
+              title.append(document.createTextNode(" "), year);
+              works.appendChild(title);
+            });
+
+          item.append(name, works);
+          sections.get(letter).querySelector(".author-list").appendChild(item);
+        });
+
+        sections.forEach((section) => container.appendChild(section));
+
+        sections.forEach((section, letter) => {
+          const link = document.createElement("a");
+          link.href = `#letter-${letter}`;
+          link.textContent = letter;
+          letterNav.appendChild(link);
+        });
+
+        container.querySelector(".loading")?.remove();
+      }
+
+      loadAuthors();
+    </script>
+  </body>
+</html>

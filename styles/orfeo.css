@@ -1,0 +1,347 @@
+/* =====================================================================
+ * Orfeo — interface chrome for a full-screen generative canvas.
+ *
+ * styles/vellum.css supplies the tokens; this sheet re-asserts them per
+ * data-theme, because Orfeo's toggle can disagree with the OS preference.
+ * The canvas owns the background, so the page carries only the bar, the
+ * controls and the transient notices.
+ * ===================================================================== */
+
+html[data-theme="light"] {
+  --bg-color: #fbf9f5;
+  --text-color: #1b1917;
+  --muted-color: #6b665e;
+  --faint-color: #726c63;
+  --accent-color: #8f3b22;
+  --panel-border: rgba(27, 25, 23, 0.16);
+  --container-bg: rgba(251, 249, 245, 0.72);
+}
+
+html[data-theme="dark"] {
+  --bg-color: #121211;
+  --text-color: #eae6de;
+  --muted-color: #a49e94;
+  --faint-color: #8b857c;
+  --accent-color: #e2a284;
+  --panel-border: rgba(234, 230, 222, 0.18);
+  --container-bg: rgba(18, 18, 17, 0.66);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  overscroll-behavior: none;
+  transition: color 0.4s ease, background-color 0.4s ease;
+}
+
+/* ---------------------------------------------------------------- canvas */
+
+#orfeo-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------- bar */
+
+.orfeo-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  /* The bar fades into the canvas so only the type is felt. Held near full
+     strength a little longer and carried a little further down than the
+     type, so a bright bloom behind the wordmark dims instead of crossing it. */
+  min-height: 104px;
+  background: linear-gradient(
+    to bottom,
+    var(--container-bg) 0%,
+    var(--container-bg) 32%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.orfeo-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: max(15px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+    26px max(20px, env(safe-area-inset-left));
+}
+
+/* Only the link takes a click: the hint and the empty bar above the canvas
+   stay transparent to gestures, so nothing quietly eats a press. */
+.mark-block {
+  pointer-events: none;
+}
+
+.mark-block .mark {
+  pointer-events: auto;
+}
+
+/* The mark is the page's heading; the h1 only carries the semantics. */
+.mark-h1 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.orfeo-bar .mark {
+  color: var(--muted-color);
+  /* Inline, so this padding grows the hit box upward into the bar without
+     touching the line box: the hint below keeps its own tap, which on this
+     page means opening a bloom rather than leaving for the index. */
+  padding-top: 0.7rem;
+}
+
+.orfeo-bar .mark:hover {
+  color: var(--text-color);
+}
+
+/* This one cannot have 44: the screen edge is seven pixels above the mark and
+   the hint, whose own press opens a bloom, starts fourteen below it. A full
+   44 would either hang off the top or cover the hint and quietly take its
+   press, so the mark takes the 41px between the two. */
+.orfeo-bar .mark::after {
+  height: max(100%, 41px);
+}
+
+/* The hint is a label, not prose: same small caps as every other section. */
+.hint {
+  margin: 0.42rem 0 0;
+  font-family: var(--sans);
+  /* Scales with the viewport: the bar has to keep one line and never
+     push the controls off the edge on a narrow phone. */
+  font-size: clamp(0.42rem, 0.3rem + 0.95vw, 0.6rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint-color);
+  opacity: 1;
+  transition: opacity 1.2s ease;
+  /* One line while there is room; on a phone the bar is too narrow for that
+     and nowrap ran the sentence under the volume button, so it wraps instead
+     of colliding. */
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.hint.fade {
+  opacity: 0;
+}
+
+/* -------------------------------------------------------------- controls */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  pointer-events: auto;
+}
+
+/* The season the palette has drifted into: ambient, so it whispers. */
+.season-label {
+  margin-right: 0.75rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.76rem;
+  letter-spacing: 0.01em;
+  color: var(--faint-color);
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+/* Says the one thing looking cannot tell you, then fades out of the way. */
+.sound-label {
+  margin-right: 0.55rem;
+  font-family: var(--sans);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint-color);
+  opacity: 1;
+  transition: opacity 0.8s ease;
+  white-space: nowrap;
+}
+
+.sound-label.fade {
+  opacity: 0;
+}
+
+.controls button {
+  /* The circles stay 34px so the bar keeps its weight; the hit area reaches
+     44px through the pseudo-element below, which nudges each one a pixel
+     outward so the two areas meet rather than overlap. */
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--muted-color);
+  background: transparent;
+  /* No backdrop-filter here: blurring over a canvas that repaints every
+     frame forces the compositor to re-filter continuously. */
+  transition: transform 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.controls button:hover {
+  transform: scale(1.06);
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.controls button:active {
+  transform: scale(0.96);
+}
+
+.controls button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+/* Two 44px areas on centres 42px apart would overlap by 2px, and a press in
+   that band would land on whichever button painted last; nudging each outward
+   by a pixel makes them meet at a seam instead. */
+.sound-toggle::after {
+  left: calc(50% - 1px);
+}
+
+.theme-toggle::after {
+  left: calc(50% + 1px);
+}
+
+.controls button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.controls button svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.theme-toggle .sun-and-moon {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sound-toggle .waves,
+.sound-toggle .slash {
+  transition: opacity 0.25s ease;
+}
+
+/* Muted state: the speaker waves give way to a slash. */
+.sound-toggle .slash,
+.sound-toggle:not(.is-on) .waves {
+  opacity: 0;
+}
+
+.sound-toggle.is-on .waves {
+  opacity: 1;
+}
+
+.sound-toggle:not(.is-on) .slash {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------- mobile */
+
+/* Below 290px, which is a 390px phone held at 200% zoom, the wordmark and the
+   two toggles cannot share a line: the mark keeps its 115px of nowrap type and
+   the controls need 130, so the type was drawn underneath them. They stack
+   instead; at 290 and up the controls clear the mark by five pixels. */
+@media (max-width: 289px) {
+  .orfeo-inner {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .orfeo-inner {
+    padding-bottom: 13px;
+  }
+
+  .controls button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hint {
+    letter-spacing: 0.12em;
+  }
+
+  .sound-label {
+    margin-right: 0.4rem;
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
+  }
+
+  /* No room for a second label on a phone. */
+  .season-label {
+    display: none;
+  }
+
+  .mark-block {
+    min-width: 0;
+  }
+}
+
+/* ------------------------------------------------------- accessibility */
+
+@media (prefers-contrast: more) {
+  .controls button {
+    border-width: 2px;
+  }
+
+  .sound-label {
+    color: var(--text-color);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .controls button:hover {
+    transform: none;
+  }
+}

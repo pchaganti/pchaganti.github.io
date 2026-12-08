@@ -1,0 +1,475 @@
+/* Biblio — the reading shelf.
+   styles/vellum.css supplies the tokens, reset, topbar and footer. The shelf
+   itself is the one page here that is a grid of pictures rather than a column
+   of type, so it borrows the masthead and the rules but not the ledger. */
+
+.shelf {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0 24px 88px;
+}
+
+.quote {
+  max-width: 36rem;
+  margin: 1.7rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.quote .who {
+  display: block;
+  margin-top: 0.55rem;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* The select and the index that leaves it are one object: without the wrapper
+   the bar's space-between strands A–Z against the years. */
+.author-filter {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+/* Shown only while one writer is in view: says whose shelf this is, and gives
+   back the way to the index that a deep link skipped. */
+.shelf-note {
+  margin: 0 0 1.5rem;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.shelf-note #noteName {
+  color: var(--ink);
+}
+
+.shelf-note .sep {
+  margin: 0 0.55em;
+  color: var(--faint);
+}
+
+.shelf-note a {
+  color: var(--accent);
+  text-decoration: none;
+  padding-block: 0.5rem;
+}
+
+.shelf-note a:hover,
+.shelf-note a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+/* The A to Z is a page, not another way to narrow the shelf, so it follows the
+   select as a way out of the bar. Padding buys it a thumb at the bar's height. */
+.shelf-index {
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  text-decoration: none;
+  padding-block: 0.6rem;
+  white-space: nowrap;
+}
+
+.shelf-index:hover,
+.shelf-index:focus-visible {
+  color: var(--accent);
+}
+
+/* Search and years share one row: a ruled line on the left, the years set as
+   small caps on the right. */
+.shelf-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.2rem 2.5rem;
+  margin: 2.4rem 0 2.6rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.search-box {
+  flex: 1 1 15rem;
+  max-width: 21rem;
+  /* Tall enough to read as a field and to hit with a thumb. The rule is
+     drawn in ink rather than the page hairline: at hairline weight a field
+     this quiet disappears and reads as stray italic text. */
+  padding: 0.55rem 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.search-box::placeholder {
+  font-style: italic;
+  color: var(--faint);
+}
+
+.search-box:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+/* The underline alone shifts a single pixel of colour, which is too little to
+   find while tabbing. On the keyboard the field takes the same ring as every
+   other control on the site. */
+.search-box:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Browsing by surname. Deliberately a native select: twenty-six letters laid
+   out as buttons would take over the bar on a phone. */
+.author-select {
+  flex: 0 0 auto;
+  max-width: 9.5rem;
+  padding: 0.35rem 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 26%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.author-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.year-nav {
+  display: flex;
+  gap: 1.5rem;
+  transition: opacity 0.2s ease;
+}
+
+/* the years step aside while a search is running */
+.year-nav.searching {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.year-btn {
+  padding: 0.3rem 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--faint);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.year-btn:hover {
+  color: var(--ink);
+}
+
+.year-btn.active {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* One year at a time, headed the way the index is headed: the year in the
+   display face, the count set small and quiet on the right. */
+[data-year] + [data-year] {
+  margin-top: 4.5rem;
+}
+
+.year-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  margin: 0 0 1.6rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 4.5vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.bookshelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 150px);
+  gap: 2.2rem 1.5rem;
+  justify-content: start;
+}
+
+.book {
+  width: 150px;
+  transition: transform 0.25s ease;
+}
+
+/* The shelf shows covers and nothing else, so filtering by author has to name
+   the author underneath or the result is a reshuffled wall of jackets. */
+.showing-authors .book::after {
+  content: attr(data-author);
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.book:hover {
+  transform: translateY(-4px);
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 1px;
+  background: var(--rule);
+  /* A shelf casts a shadow downward, not all round. */
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.08),
+    0 12px 24px -18px rgba(0, 0, 0, 0.55);
+}
+
+.loading,
+#noResults {
+  margin: 0;
+  padding: 2rem 0;
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------- authors index */
+
+/* The letter rail: one line of small caps that jumps down the page. Padding
+   gives each letter a thumb-sized target without moving the rule it sits on. */
+.authors-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.2rem;
+  margin: 1.4rem 0 2.2rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.authors-bar a {
+  /* A single letter is an 8px target on its own; giving each one the width of
+     its cell puts a thumb-sized square around it and keeps the rail even. */
+  min-width: 1.5rem;
+  padding-block: 0.55rem;
+  text-align: center;
+  color: var(--faint);
+  text-decoration: none;
+}
+
+/* Twenty-five initials at 24px plus the gaps need 677px. Below that the flex
+   wrap stranded the last letter on a line of its own (Z at 375-390px, Y at
+   700px), so the rail becomes a grid of thirteen columns: two rows, 13 then
+   12. Under 353px thirteen cells would fall below a 24px target, so nine
+   columns take over and the rows read 9, 8, 8. */
+@media (max-width: 724px) {
+  .authors-bar {
+    display: grid;
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .authors-bar a {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 352px) {
+  .authors-bar {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+}
+
+.authors-bar a:hover,
+.authors-bar a:focus-visible {
+  color: var(--accent);
+}
+
+.author-letter {
+  /* The rail links here, and the bar is sticky: without this the heading
+     lands underneath it and the jump looks like nothing happened. */
+  scroll-margin-top: 4.25rem;
+  margin: 2.4rem 0 0;
+}
+
+.author-letter h2 {
+  margin: 0 0 0.2rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.author-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The name holds its column so the eye can run straight down the surnames;
+   the titles sit against it like a gloss.
+   minmax(0, 1fr) rather than 1fr: a long title must wrap, not widen the track. */
+.author {
+  display: grid;
+  grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr);
+  gap: 0.2rem 1.6rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.author-name {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  line-height: 1.35;
+  /* The name links to that writer's shelf; the link should not announce
+     itself until the cursor says so. */
+  color: inherit;
+  text-decoration: none;
+}
+
+.author-name:hover,
+.author-name:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+.author-works {
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.work-year {
+  color: var(--faint);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 640px) {
+  .shelf {
+    padding: 0 20px 72px;
+  }
+
+  .author {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+
+  .bookshelf {
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 1.8rem 1.1rem;
+  }
+
+  .book {
+    width: 100%;
+  }
+
+  /* A phone gets the shelf, not the controls: no search box, no author
+     filter, no year buttons. Every year is laid out in order instead, so
+     there is nothing to switch between. */
+  .shelf-bar {
+    display: none;
+  }
+
+  /* Twenty-five initials at 11px are a keyboard, not a way to browse on a
+     phone, and the letter headings in the list already say where you are. */
+  .authors-bar {
+    display: none;
+  }
+
+  .search-box {
+    padding: 0.7rem 0;
+  }
+
+  /* Years stay set tight to their rule, so the thumb target grows invisibly
+     below and above instead of the padding pushing the underline away. */
+  .year-btn {
+    position: relative;
+  }
+
+  .year-btn::after {
+    content: "";
+    position: absolute;
+    inset: -10px 0;
+  }
+
+  .year-nav {
+    gap: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year-btn,
+  .search-box,
+  .year-nav,
+  .book {
+    transition: none;
+  }
+
+  .book:hover {
+    transform: none;
+  }
+}

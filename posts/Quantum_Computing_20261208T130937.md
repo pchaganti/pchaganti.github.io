@@ -1,0 +1,11 @@
+# A Coin Spinning on a Table
+
+The machine sits in a bath of liquid helium, and the cold is the first thing you notice, a cold that seems to have a texture, like touching polished stone in winter. Inside, a tiny loop of niobium, thinner than a hair, is made to carry a current that flows in both directions at once. Not one way, then the other. Both. The physicists call this a superposition, but the word is too clean. It is more like a coin spinning on a table, neither heads nor tails until a finger slams it flat.
+
+To build such a thing, you must unlearn the world. A classical bit is a switch, a gate, a certainty: open or closed. The quantum bit is a rumor that refuses to settle. It is not a faster horse; it is a different animal entirely, one that answers questions by refusing to be pinned down until the last possible moment. You do not program it with logic gates the way you stack bricks. You coax it with microwave pulses, with magnetic fields, with the patience of a man tuning a cello in a thunderstorm.
+
+And yet the fragility is the point. The slightest warmth, a stray photon, a vibration from a passing truck—any of these collapse the spinning coin. The machine must be colder than empty space, quieter than a held breath. I think of the old clockmakers, bent over brass gears with tweezers, and how they too worked in a kind of silence, knowing that a single grain of dust could stop the whole escapement. The quantum engineer is a clockmaker whose clock runs on the probability that a particle went left and right at the same time, and who must keep the room still enough for that impossibility to hold.
+
+What will it do? The honest answer is: some things we cannot yet imagine, and many things we can, and most of those are tedious—factoring large numbers, simulating molecules, searching databases in ways that make the classical mind ache. It will not fix a broken cup or write a better poem. It will sit in its cold bath, spinning its coins, and we will bring it problems the way we once brought offerings to an oracle: with hope, and with the uneasy sense that the answer may arrive in a language we do not speak.
+
+The helium boils off slowly. The pumps hum. Somewhere inside, a niobium loop holds a current that is both yes and no, and waits, in the dark, for someone to ask.

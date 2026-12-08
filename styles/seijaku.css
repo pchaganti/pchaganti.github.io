@@ -1,0 +1,142 @@
+/* Seijaku — a quiet stream of haiku.
+   styles/vellum.css supplies the tokens and reset only; nothing structural is
+   shared with the essay index, which is a ruled, left-aligned ledger. */
+
+body {
+  background: color-mix(in srgb, var(--paper) 96%, var(--ink));
+  /* The date stamp is 9px, where antialiasing eats the last of the contrast:
+     the shared faint lands at 4.57:1 on this tinted page. A shade darker puts
+     it at 5.38:1 without reading as body text, and the larger kanji keeps the
+     lighter --muted for the decorative mark. */
+  --faint: #676158;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    --faint: #96908a;
+  }
+}
+
+.poems {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 96px 24px 72px;
+  text-align: center;
+}
+
+/* The kanji is the mark; the roman name is only a label beneath it. */
+
+.masthead {
+  display: block;
+  padding: 0 0 4.5rem;
+  border-bottom: 0;
+}
+
+.kanji {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 4.4vw, 2.15rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  color: var(--muted);
+}
+
+.masthead h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.masthead h1::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 1px;
+  margin: 1.35rem auto 1.15rem;
+  background: var(--accent);
+  opacity: 0.65;
+}
+
+/* One poem per breath: no rules, wide gaps, everything centred. */
+
+.poem {
+  margin: 0 0 7rem;
+}
+
+.poem:last-child {
+  margin-bottom: 0;
+}
+
+.poem-lines {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3.4vw, 1.85rem);
+  line-height: 1.7;
+  letter-spacing: 0.004em;
+  color: var(--ink);
+}
+
+.poem-line {
+  display: block;
+}
+
+/* The date sits in a small sealed box, like a stamp on the page. */
+
+.poem-date {
+  display: inline-block;
+  margin-top: 2.3rem;
+  padding: 0.44rem 0.78rem 0.34rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.empty {
+  margin: 3rem 0;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.site-footer {
+  border-top: 0;
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+@media (max-width: 640px) {
+  .poems {
+    padding: 64px 20px 56px;
+  }
+
+  .masthead {
+    padding-bottom: 3.2rem;
+  }
+
+  .poem {
+    margin-bottom: 5rem;
+  }
+
+  .poem-lines {
+    font-size: 1.38rem;
+    line-height: 1.72;
+  }
+
+  .poem-date {
+    margin-top: 1.9rem;
+    letter-spacing: 0.12em;
+  }
+}

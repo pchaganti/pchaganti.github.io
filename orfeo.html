@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="Circles bloom and fade, Chimes whisper through soft light, Quiet settles deep."
+    />
+    <meta name="author" content="Prabhakar Chaganti" />
+    <meta
+      name="keywords"
+      content="Orfeo, Music, Audio, Visuals, Web, Ambient, Generative"
+    />
+    <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fbf9f5" media="(prefers-color-scheme: light)" />
+    <meta property="og:title" content="Orfeo" />
+    <meta
+      property="og:description"
+      content="Circles bloom and fade, Chimes whisper through soft light, Quiet settles deep."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pchaganti.github.io/orfeo.html" />
+    <meta property="og:site_name" content="pchaganti" />
+    <meta property="og:image" content="https://pchaganti.github.io/images/og-orfeo.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Orfeo — circles bloom and fade" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Orfeo</title>
+    <link rel="canonical" href="https://pchaganti.github.io/orfeo.html" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300;0,400;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles/vellum.css" />
+    <link rel="stylesheet" href="styles/orfeo.css" />
+  </head>
+  <body>
+    <canvas id="orfeo-canvas" aria-hidden="true"></canvas>
+
+    <header class="orfeo-bar">
+      <div class="orfeo-inner">
+        <div class="mark-block">
+          <h1 class="mark-h1">
+            <a class="mark" href="https://pchaganti.github.io"
+              >pchaganti<span class="sep">|</span>orfeo</a
+            >
+          </h1>
+          <p class="hint">tap to open a bloom, hold to grow one</p>
+        </div>
+
+        <div class="controls">
+          <span class="season-label"></span>
+          <span class="sound-label" aria-hidden="true">sound off</span>
+        <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Unmute sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M4 9.5h3l4.2-3.4v11.8L7 14.5H4z" fill="currentColor" stroke-linejoin="round" />
+            <g class="waves">
+              <path d="M14.6 9.2a4 4 0 0 1 0 5.6" />
+              <path d="M17.1 6.7a7.5 7.5 0 0 1 0 10.6" />
+            </g>
+            <path class="slash" d="M15.5 9.5l5 5M20.5 9.5l-5 5" />
+          </svg>
+        </button>
+
+        <button class="theme-toggle" type="button" aria-label="Switch theme">
+          <svg
+            class="sun-and-moon"
+            aria-hidden="true"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+          >
+            <mask class="moon" id="moon-mask">
+              <rect x="0" y="0" width="100%" height="100%" fill="white" />
+              <circle cx="24" cy="10" r="6" fill="black" />
+            </mask>
+            <circle
+              class="sun"
+              cx="12"
+              cy="12"
+              r="6"
+              mask="url(#moon-mask)"
+              fill="currentColor"
+            />
+            <g class="sun-beams" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </g>
+          </svg>
+        </button>
+        </div>
+      </div>
+    </header>
+
+    <script src="scripts/orfeo.js"></script>
+  </body>
+</html>

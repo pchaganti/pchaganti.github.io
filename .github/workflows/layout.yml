@@ -1,0 +1,53 @@
+name: Layout
+
+# A stylesheet change is what breaks a phone layout, and nothing else in the
+# suite looks at a rendered page. This job runs the sweep in
+# tests/test_layout.py: every page at a phone width, at the 195px a phone lays
+# out at under 200% zoom, on a small phone, with the root font at 32px and with
+# the fonts doubled. A page that scrolls sideways, or a box that crosses the
+# edge, turns the run red.
+#
+# The sweep is kept out of the builder workflows: they publish, and they run on
+# machines without a browser. Here it is the only thing that runs, so a red run
+# names exactly one thing.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '*.html'
+      - 'books/**'
+      - 'essays/**'
+      - 'styles/**'
+      - 'scripts/**'
+      - 'tests/**'
+
+permissions:
+  contents: read
+
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      # Playwright is not in either requirements file: only share_cards.py and
+      # this sweep need a browser, and both install it where they run.
+      - name: Install Playwright and Chromium
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      # REQUIRE_BROWSER turns a missing browser into a failure rather than a
+      # skip, so a job that never measured anything cannot look green.
+      - name: Sweep the phone layout
+        env:
+          REQUIRE_BROWSER: '1'
+        run: python -m unittest discover -s tests -p 'test_layout.py' -v
