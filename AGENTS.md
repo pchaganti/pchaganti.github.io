@@ -55,7 +55,11 @@ it prints: it names the page, the condition and the boxes that crossed the edge.
 `.github/workflows/layout.yml` runs that same sweep on every push that touches a
 page, a stylesheet, a script or the test, with `REQUIRE_BROWSER=1` so a missing
 browser fails the run instead of skipping it. It is the only job there, so a red
-run names one thing.
+run names one thing. Two pushes it never sees: a scheduled Vellum or Haiku run
+commits with `GITHUB_TOKEN`, and that triggers no other workflow, so an essay
+published that way is not swept; and a push whose tree is unchanged — a history
+rewrite, an amend — matches no path. Sweep locally after a scheduled publish
+when the template moved.
 
 Run `scripts/check_share_cards.py --essays` after publishing a new essay card.
 `scripts/share_cards.py --essays` re-renders the per-essay cards, and their
