@@ -36,8 +36,14 @@ at the top of the current year fragment. `books/README.md` has the contract and
 
 `styles/vellum.css` owns the tokens (paper, ink, muted, faint, rule, accent) and
 the shared chrome; `biblio.css`, `seijaku.css` and `orfeo.css` add one page
-family each and may override a token for their own surface — Seijaku does, for
-its 9px date stamp. Do not restyle shared chrome in a page sheet.
+family each and may override a token for their own surface — Seijaku does,
+darkening `--faint` so its small date stamp clears 4.5:1 on the tinted paper.
+Do not restyle shared chrome in a page sheet.
+
+The footer's top rule is a shared `.site-footer::before` (and `.essay-nav::before`),
+inset to `24px`/`20px` so it lands on the content column rather than the full box;
+a plain `border-top` runs wide of the rule above the content. Seijaku wants no
+line there and turns the pseudo-element off with `display: none`.
 
 ## Checks before committing
 
@@ -60,6 +66,13 @@ commits with `GITHUB_TOKEN`, and that triggers no other workflow, so an essay
 published that way is not swept; and a push whose tree is unchanged — a history
 rewrite, an amend — matches no path. Sweep locally after a scheduled publish
 when the template moved.
+
+A scheduled run commits regenerated output straight to `main`, so a local commit
+that touches a generator and its output will diverge from the remote and conflict
+on the generated file at push time. Rebase onto the remote, then rebuild the
+generated file from the merged input rather than hand-editing the conflict
+markers — the builder is the source of truth, and a clean rebuild must leave no
+further diff.
 
 Run `scripts/check_share_cards.py --essays` after publishing a new essay card.
 `scripts/share_cards.py --essays` re-renders the per-essay cards, and their
