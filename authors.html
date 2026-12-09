@@ -114,23 +114,33 @@
       async function loadAuthors() {
         const entries = [];
 
-        for (const year of YEARS) {
-          try {
-            const response = await fetch(`books/${year}.html`);
-            if (!response.ok) throw new Error(response.status);
-            const doc = new DOMParser().parseFromString(await response.text(), "text/html");
-            doc.querySelectorAll(".book").forEach((book) => {
-              const author = book.dataset.author || "";
-              if (!author) return;
-              entries.push({
-                year,
-                author,
-                title: book.dataset.title || "",
-              });
+        // The year fragments are independent, so they are fetched together
+        // rather than one after the next; they are then read in year order so
+        // the shelf a reader sees does not depend on which request returned
+        // first.
+        const fragments = await Promise.all(
+          YEARS.map(async (year) => {
+            try {
+              const response = await fetch(`books/${year}.html`);
+              if (!response.ok) throw new Error(response.status);
+              return { year, html: await response.text() };
+            } catch (error) {
+              console.error(`Error loading ${year}:`, error);
+              return { year, html: "" };
+            }
+          })
+        );
+        for (const { year, html } of fragments) {
+          const doc = new DOMParser().parseFromString(html, "text/html");
+          doc.querySelectorAll(".book").forEach((book) => {
+            const author = book.dataset.author || "";
+            if (!author) return;
+            entries.push({
+              year,
+              author,
+              title: book.dataset.title || "",
             });
-          } catch (error) {
-            console.error(`Error loading ${year}:`, error);
-          }
+          });
         }
 
         const byAuthor = new Map();

@@ -138,10 +138,13 @@ class BuildTest(unittest.TestCase):
             self.assertEqual(
                 item.findtext("link"), f"{SITE_URL}/essays/{post.stem}.html"
             )
-            # Items lead with the topic, which is what a reader scans by.
+            # Items lead with the topic, which is what a reader scans by. The
+            # build capitalises the topic ("Library of babel" -> "Library of
+            # Babel"), so the match is case-insensitive.
             topic = post.stem.rsplit("_", 1)[0].replace("_", " ")
             self.assertTrue(
-                item.findtext("title").startswith(topic), item.findtext("title")
+                item.findtext("title").lower().startswith(topic.lower()),
+                item.findtext("title"),
             )
 
     def test_sitemap_is_valid_and_lists_each_page_once(self):

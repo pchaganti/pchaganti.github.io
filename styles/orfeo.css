@@ -10,7 +10,7 @@
 html[data-theme="light"] {
   --bg-color: #fbf9f5;
   --text-color: #1b1917;
-  --muted-color: #6b665e;
+  --muted-color: #5a554d;
   --faint-color: #726c63;
   --accent-color: #8f3b22;
   --panel-border: rgba(27, 25, 23, 0.16);
@@ -133,7 +133,7 @@ body {
   font-family: var(--sans);
   /* Scales with the viewport: the bar has to keep one line and never
      push the controls off the edge on a narrow phone. */
-  font-size: clamp(0.42rem, 0.3rem + 0.95vw, 0.6rem);
+  font-size: clamp(0.5rem, 0.38rem + 0.95vw, 0.6rem);
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;

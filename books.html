@@ -146,12 +146,22 @@
 
         let total = 0;
 
-        for (const year of years) {
-          try {
-            const response = await fetch(`books/${year}.html`);
-            if (!response.ok) throw new Error(response.status);
-            const html = await response.text();
-
+        // Fetch every year at once rather than waiting for each in turn, then
+        // append them in order so the shelf still opens on the newest year.
+        const fragments = await Promise.all(
+          years.map(async (year) => {
+            try {
+              const response = await fetch(`books/${year}.html`);
+              if (!response.ok) throw new Error(response.status);
+              return { year, html: await response.text() };
+            } catch (error) {
+              console.error(`Error loading ${year}:`, error);
+              return { year, html: null };
+            }
+          })
+        );
+        for (const { year, html } of fragments) {
+          if (html !== null) {
             const yearSection = document.createElement("section");
             yearSection.dataset.year = year;
             // Only the newest year is shown; the rest wait for their button.
@@ -174,8 +184,6 @@
 
             yearSection.insertBefore(yearHeader, yearSection.firstChild);
             container.appendChild(yearSection);
-          } catch (error) {
-            console.error(`Error loading ${year}:`, error);
           }
         }
 

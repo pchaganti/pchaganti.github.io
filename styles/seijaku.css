@@ -4,10 +4,10 @@
 
 body {
   background: color-mix(in srgb, var(--paper) 96%, var(--ink));
-  /* The date stamp is 9px, where antialiasing eats the last of the contrast:
-     the shared faint lands at 4.57:1 on this tinted page. A shade darker puts
-     it at 5.38:1 without reading as body text, and the larger kanji keeps the
-     lighter --muted for the decorative mark. */
+  /* The date stamp is small caps on a tinted page, where antialiasing eats
+     the last of the contrast: the shared faint lands at 4.57:1 here. A shade
+     darker puts it at 5.38:1 without reading as body text, and the larger
+     kanji keeps the lighter --muted for the decorative mark. */
   --faint: #676158;
 }
 
@@ -34,7 +34,10 @@ body {
 
 .kanji {
   margin: 0;
-  font-family: var(--serif);
+  /* Newsreader carries no CJK glyphs, so 静寂 falls back to whatever each OS
+     picks — serif on a Mac, sans elsewhere. Name a mincho (serif) stack first
+     so the mark stays a serif everywhere; nothing extra is downloaded. */
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", var(--serif);
   font-size: clamp(1.7rem, 4.4vw, 2.15rem);
   font-weight: 300;
   line-height: 1;
@@ -97,7 +100,7 @@ body {
   border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
   border-radius: 2px;
   font-family: var(--sans);
-  font-size: 0.56rem;
+  font-size: 0.6rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -111,10 +114,15 @@ body {
   color: var(--muted);
 }
 
+/* Seijaku's footer carries no rule: the page is wide gaps and centred type,
+   and a line above the footer would close a page built to stay open. */
 .site-footer {
-  border-top: 0;
   padding-top: 0;
   padding-bottom: 3rem;
+}
+
+.site-footer::before {
+  display: none;
 }
 
 @media (max-width: 640px) {

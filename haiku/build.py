@@ -76,10 +76,21 @@ def parse_haikus(raw_text: str) -> list[dict]:
     return entries
 
 
+def _curl(line: str) -> str:
+    """Turn the typewriter apostrophe into a typographic one.
+
+    A haiku carries possessives and contractions ("Cleveland's"); the dumb
+    quote reads as a stray mark in the italic display face. An apostrophe
+    between or after letters is always closing, so a single rule covers it.
+    Double quotes are not used in the corpus, so they are left alone.
+    """
+    return re.sub(r"(?<=\w)'", "\u2019", line)
+
+
 def render_haiku_entry(entry: dict) -> str:
     """Render a single haiku as a stanza in the stream."""
     lines_html = "\n".join(
-        f'          <span class="poem-line">{html.escape(line)}</span>'
+        f'          <span class="poem-line">{html.escape(_curl(line))}</span>'
         for line in entry["lines"]
     )
     datetime_attr = (
@@ -179,8 +190,6 @@ def build_html(entries: list[dict]) -> str:
         "    </main>\n\n"
         '    <footer class="site-footer">\n'
         f'      {footer}\n'
-        '      <span class="sep">·</span>\n'
-        '      <a href="authors.html">authors</a>\n'
         '      <span class="sep">·</span>\n'
         f'      <a href="{SITE_URL}">pchaganti</a>\n'
         "    </footer>\n"

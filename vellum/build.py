@@ -37,7 +37,11 @@ FONTS = (
     "&family=Newsreader:ital,wght@0,300;0,400;0,600;1,300;1,400"
     "&display=swap"
 )
-md = MarkdownIt("commonmark")
+# typographer turns straight quotes into curly ones and -- / ... into en-dash
+# and ellipsis, so essays read with real punctuation. The plain-text excerpts
+# and descriptions decode the resulting entities through html.unescape.
+md = MarkdownIt("commonmark", {"typographer": True})
+md.enable(["smartquotes", "replacements"])
 
 
 def _shorten(text: str, limit: int) -> str:
@@ -88,6 +92,19 @@ def parse_post_file(filename, filepath):
         return None
 
     raw_topic, iso_ts = match.groups()
+    # Topics come from the filename ("Library_of_babel"), where a stray
+    # lowercase word leaks into the RSS <title>, which is not CSS-uppercased
+    # like the on-page eyebrow. Capitalise each word so the feed reads right,
+    # but leave the small joining words ("of", "the") lowercase unless they
+    # lead; words already capitalised ("Quantum Computing") are untouched.
+    _MINOR = {"a", "an", "and", "as", "at", "but", "by", "for", "in", "of",
+              "on", "or", "the", "to", "with"}
+    _words = raw_topic.replace("_", " ").split(" ")
+    topic = " ".join(
+        w if (w and w[0].isupper()) or (i and w.lower() in _MINOR)
+        else (w[:1].upper() + w[1:] if w else w)
+        for i, w in enumerate(_words)
+    )
     try:
         post_time = datetime.strptime(iso_ts, "%Y%m%dT%H%M%S")
     except ValueError:
@@ -136,12 +153,12 @@ def parse_post_file(filename, filepath):
 
     # "Topic: subtitle" titles read better as just the subtitle.
     display_title = title.split(":", 1)[1].strip() if ":" in title else title
-    display_title = display_title or title or raw_topic.replace("_", " ")
+    display_title = display_title or title or topic
 
     return {
         "filename": filename,
         "id": f"post-{filename[:-3]}",
-        "topic": raw_topic.replace("_", " "),
+        "topic": topic,
         "title": display_title,
         "full_title": title,
         "timestamp": f"{post_time.strftime('%B')} {post_time.day}, {post_time.year}",
@@ -273,7 +290,6 @@ def render_essay_page(post, newer, older):
         <a class="mark" href="../vellum.html">pchaganti<span class="sep">|</span>vellum</a>
         <nav class="topnav" aria-label="Vellum">
           <a href="../vellum-archive.html">archive</a>
-          <a href="../authors.html">authors</a>
           <a href="../feed.xml">rss</a>
         </nav>
       </div>
@@ -429,7 +445,6 @@ def build_archive(posts, output_archive=ARCHIVE_FILE):
         <a class="mark" href="vellum.html">pchaganti<span class="sep">|</span>vellum</a>
         <nav class="topnav" aria-label="Vellum">
           <a href="vellum.html">latest</a>
-          <a href="authors.html">authors</a>
           <a href="feed.xml">rss</a>
         </nav>
       </div>

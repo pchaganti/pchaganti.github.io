@@ -5,7 +5,10 @@
 :root {
   --paper: #fbf9f5;
   --ink: #1b1917;
-  --muted: #6b665e;
+  /* muted sits a clear step above faint: at the old #6b665e the two greys
+     were 1.10:1 apart and read as one level. #5a554d is 1.42:1 over faint,
+     the step dark mode already has, and 7.03:1 on paper. */
+  --muted: #5a554d;
   --faint: #726c63;
   --rule: #e7e2d8;
   --accent: #8f3b22;
@@ -501,7 +504,6 @@ button:focus-visible {
   max-width: var(--measure);
   margin: 3.4rem auto 0;
   padding: 1.6rem 24px 2.4rem;
-  border-top: 1px solid var(--rule);
   display: flex;
   gap: 2rem;
 }
@@ -553,17 +555,17 @@ button:focus-visible {
   max-width: var(--measure);
 }
 
-/* On an essay the content is inset by the column's padding, so the rules above
-   the nav and the footer have to be inset too, or they run 24px wide of the
-   rule that sits above the body. */
-.reading .essay-nav,
-.reading .site-footer {
+/* The footer rule sits above type that is inset by the column's padding, so
+   the rule is inset to match rather than drawn across the whole box: a full
+   border runs 24px wide of the rule above the content on every page. The
+   essay's prev/next nav above it takes the same treatment. */
+.essay-nav,
+.site-footer {
   position: relative;
-  border-top: 0;
 }
 
-.reading .essay-nav::before,
-.reading .site-footer::before {
+.essay-nav::before,
+.site-footer::before {
   content: "";
   position: absolute;
   top: 0;
@@ -577,7 +579,6 @@ button:focus-visible {
   max-width: var(--wide);
   margin: 0 auto;
   padding: 1.5rem 24px 2.5rem;
-  border-top: 1px solid var(--rule);
   font-family: var(--sans);
   font-size: 0.68rem;
   font-weight: 500;
@@ -646,8 +647,8 @@ button:focus-visible {
     padding-right: 20px;
   }
 
-  .reading .essay-nav::before,
-  .reading .site-footer::before {
+  .essay-nav::before,
+  .site-footer::before {
     left: 20px;
     right: 20px;
   }
