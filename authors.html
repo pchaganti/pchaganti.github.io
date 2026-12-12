@@ -22,6 +22,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf9f5" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121211" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" sizes="192x192" href="/images/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,45 +75,22 @@
       <span class="sep">·</span>
       <a href="vellum.html">vellum</a>
       <span class="sep">·</span>
-      <a href="https://pchaganti.github.io">pchaganti</a>
+      <a href="/">pchaganti</a>
     </footer>
 
     <script src="books/years.js"></script>
+    <script src="scripts/biblio.js"></script>
     <script>
       const YEARS = window.SHELF_YEARS;
+      const fold = window.biblioFold;
+      const surnameOf = window.biblioSurnameOf;
       const container = document.getElementById("authors-container");
       const letterNav = document.getElementById("letterNav");
       const authorCount = document.getElementById("authorCount");
 
-      // The same folding the shelf uses: characters a reader may not type, and
-      // letters that survive NFD unchanged.
-      const LETTERS = { ø: "o", ł: "l", đ: "d", æ: "ae", œ: "oe", ß: "ss", þ: "th", ð: "d" };
-
-      function fold(text) {
-        return text
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .replace(/[øłđæœßþð]/g, (ch) => LETTERS[ch]);
-      }
-
-      // Last word of the first credit, keeping a lowercase particle with it, so
-      // Ursula K. Le Guin files under Le Guin and Chris van Tulleken under V.
-      const PARTICLES = new Set(["le", "la", "van", "von", "de", "der", "den", "del", "di", "da", "dos", "du", "st"]);
-
-      function surnameOf(author) {
-        const primary = author.split(/\s+(?:and|with)\s+/)[0].trim();
-        const words = primary.split(/\s+/).filter(Boolean);
-        const last = words[words.length - 1] || "";
-        const prev = words[words.length - 2];
-        if (prev && PARTICLES.has(prev.toLowerCase().replace(/\./g, ""))) {
-          return `${prev} ${last}`;
-        }
-        return last;
-      }
-
       async function loadAuthors() {
         const entries = [];
+        let failed = false;
 
         // The year fragments are independent, so they are fetched together
         // rather than one after the next; they are then read in year order so
@@ -126,6 +104,7 @@
               return { year, html: await response.text() };
             } catch (error) {
               console.error(`Error loading ${year}:`, error);
+              failed = true;
               return { year, html: "" };
             }
           })
@@ -222,6 +201,13 @@
         });
 
         container.querySelector(".loading")?.remove();
+        if (failed) {
+          const note = document.createElement("p");
+          note.className = "loading";
+          note.setAttribute("role", "alert");
+          note.textContent = "A year could not be loaded. Reload the page.";
+          container.insertBefore(note, container.firstChild);
+        }
       }
 
       loadAuthors();

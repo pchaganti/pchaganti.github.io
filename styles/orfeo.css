@@ -7,6 +7,16 @@
  * controls and the transient notices.
  * ===================================================================== */
 
+:root {
+  --bg-color: #121211;
+  --text-color: #eae6de;
+  --muted-color: #a49e94;
+  --faint-color: #8b857c;
+  --accent-color: #e2a284;
+  --panel-border: rgba(234, 230, 222, 0.18);
+  --container-bg: rgba(18, 18, 17, 0.66);
+}
+
 html[data-theme="light"] {
   --bg-color: #fbf9f5;
   --text-color: #1b1917;

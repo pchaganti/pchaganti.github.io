@@ -274,6 +274,7 @@ def render_essay_page(post, newer, older):
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf9f5" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121211" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" sizes="192x192" href="/images/favicon.png" />
     <link rel="alternate" type="application/rss+xml" title="Vellum" href="../feed.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -315,7 +316,7 @@ def render_essay_page(post, newer, older):
       <span class="sep">·</span>
       <a href="../vellum-archive.html">all essays</a>
       <span class="sep">·</span>
-      <a href="https://pchaganti.github.io">pchaganti</a>
+      <a href="../">pchaganti</a>
     </footer>
   </body>
 </html>"""
@@ -432,6 +433,7 @@ def build_archive(posts, output_archive=ARCHIVE_FILE):
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf9f5" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121211" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" sizes="192x192" href="/images/favicon.png" />
     <link rel="alternate" type="application/rss+xml" title="Vellum" href="feed.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -464,7 +466,7 @@ def build_archive(posts, output_archive=ARCHIVE_FILE):
       <span class="sep">·</span>
       <a href="feed.xml">rss</a>
       <span class="sep">·</span>
-      <a href="https://pchaganti.github.io">pchaganti</a>
+      <a href="/">pchaganti</a>
     </footer>
   </body>
 </html>"""

@@ -168,6 +168,7 @@ def build_html(entries: list[dict]) -> str:
         '    <meta name="twitter:card" content="summary_large_image" />\n'
         '    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf9f5" />\n'
         '    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121211" />\n'
+        '    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />\n'
         '    <link rel="icon" sizes="192x192" href="/images/favicon.png" />\n'
         '    <script type="application/ld+json">\n'
         '      {"@context":"https://schema.org","@type":"CollectionPage","name":"Seijaku · 静寂","description":"A daily haiku, distilled from the news.","url":"' + SEIJAKU_URL + '","inLanguage":"en"}\n'
@@ -191,7 +192,7 @@ def build_html(entries: list[dict]) -> str:
         '    <footer class="site-footer">\n'
         f'      {footer}\n'
         '      <span class="sep">·</span>\n'
-        f'      <a href="{SITE_URL}">pchaganti</a>\n'
+        f'      <a href="/">pchaganti</a>\n'
         "    </footer>\n"
         "  </body>\n"
         "</html>"

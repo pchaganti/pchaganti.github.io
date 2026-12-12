@@ -22,6 +22,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf9f5" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121211" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" sizes="192x192" href="/images/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -100,12 +101,15 @@
       <span class="sep">·</span>
       <a href="seijaku.html">seijaku</a>
       <span class="sep">·</span>
-      <a href="https://pchaganti.github.io">pchaganti</a>
+      <a href="/">pchaganti</a>
     </footer>
 
     <script src="books/years.js"></script>
+    <script src="scripts/biblio.js"></script>
     <script>
       const years = window.SHELF_YEARS;
+      const fold = window.biblioFold;
+      const surnameOf = window.biblioSurnameOf;
 
       // Below 641px the bar is hidden, so a phone has nothing to search or
       // filter with. Every year is laid out in order there instead of one at a
@@ -145,6 +149,7 @@
         });
 
         let total = 0;
+        let failed = false;
 
         // Fetch every year at once rather than waiting for each in turn, then
         // append them in order so the shelf still opens on the newest year.
@@ -156,6 +161,7 @@
               return { year, html: await response.text() };
             } catch (error) {
               console.error(`Error loading ${year}:`, error);
+              failed = true;
               return { year, html: null };
             }
           })
@@ -185,6 +191,14 @@
             yearSection.insertBefore(yearHeader, yearSection.firstChild);
             container.appendChild(yearSection);
           }
+        }
+
+        if (failed) {
+          const note = document.createElement("p");
+          note.className = "loading";
+          note.setAttribute("role", "alert");
+          note.textContent = "A year could not be loaded. Reload the page.";
+          container.insertBefore(note, container.firstChild);
         }
 
         shelfCount.textContent = `${total} book${total === 1 ? "" : "s"}`;
@@ -224,40 +238,10 @@
         applyFilter();
       }
 
-      // Authors here carry characters a reader may not type: Nesbø, Sánchez
-      // Piñol, Stanisław Lem. Both sides of the comparison are folded so the
-      // plain-letters spelling finds them. NFD handles the accents that
-      // decompose; the rest (ø, ł, æ) do not, so they are mapped by hand.
-      const LETTERS = { ø: "o", ł: "l", đ: "d", æ: "ae", œ: "oe", ß: "ss", þ: "th", ð: "d" };
-
-      function fold(text) {
-        return text
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .replace(/[øłđæœßþð]/g, (ch) => LETTERS[ch]);
-      }
-
       // Initials are written with dots, and readers type them without: the
       // query and the fields are also compared with punctuation and spacing
       // removed, so "p g wodehouse" and "P.G. Wodehouse" both land.
       const compact = (text) => text.replace(/[^a-z0-9]+/g, "");
-
-      // A surname is the last word of the first credit, with the particles
-      // that belong to it: Ursula K. Le Guin files under Le Guin, Mark Tully
-      // and Satish Jacob under Tully.
-      const PARTICLES = new Set(["le", "la", "van", "von", "de", "der", "den", "del", "di", "da", "dos", "du", "st"]);
-
-      function surnameOf(author) {
-        const primary = author.split(/\s+(?:and|with)\s+/)[0].trim();
-        const words = primary.split(/\s+/).filter(Boolean);
-        const last = words[words.length - 1] || "";
-        const prev = words[words.length - 2];
-        if (prev && PARTICLES.has(prev.toLowerCase().replace(/\./g, ""))) {
-          return `${prev} ${last}`;
-        }
-        return last;
-      }
 
       function initialOf(book) {
         const surname = fold(surnameOf(book.dataset.author || ""));
