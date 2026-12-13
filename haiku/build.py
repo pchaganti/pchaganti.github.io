@@ -142,7 +142,7 @@ def build_html(entries: list[dict]) -> str:
     )
 
     fonts = (
-        "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1"
+        "https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;1,300"
         "&family=Newsreader:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap"
     )
 

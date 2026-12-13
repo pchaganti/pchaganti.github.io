@@ -80,9 +80,9 @@ body {
 }
 
 .poem-lines {
-  font-family: var(--display);
+  font-family: "Spectral", "Iowan Old Style", Georgia, serif;
   font-style: italic;
-  font-weight: 400;
+  font-weight: 300;
   font-size: clamp(1.35rem, 3vw, 1.6rem);
   line-height: 1.55;
   letter-spacing: 0.004em;
