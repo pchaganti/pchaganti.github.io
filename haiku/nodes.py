@@ -1,5 +1,6 @@
 import random
 import re
+from pathlib import Path
 
 from pocketflow import Node
 
@@ -141,6 +142,33 @@ def validate_syllable_structure(haiku_text: str):
 # ---------------------------------------------------------------------------
 
 
+def _recent_haiku(archive: Path, limit: int = 3) -> str:
+    """The newest poems' first lines and shapes, for variation.
+
+    Without this the model repeats its last move: for weeks every poem
+    ended line one with an em dash. Naming the recent shape lets it dress
+    the same scene or cut differently on purpose.
+    """
+    try:
+        text = archive.read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    blocks = [b.strip() for b in text.split("---") if b.strip()]
+    snippets = []
+    for block in blocks[:limit]:
+        poem = [l.strip() for l in block.splitlines()[2:] if l.strip()]
+        shape = []
+        for line in poem:
+            if line.endswith(("\u2014", "\u2013", "-")):
+                shape.append("ends line with dash")
+            if "\u2014" in line or "\u2013" in line:
+                shape.append("dash inside line")
+        note = "; ".join(dict.fromkeys(shape)) or "no dash"
+        if poem:
+            snippets.append(f"- {poem[0]} … ({note})")
+    return "\n".join(snippets)
+
+
 class FetchHeadlinesNode(Node):
     """Fetch today's news headlines; fall back to curated themes on failure."""
 
@@ -198,9 +226,26 @@ class GenerateHaiku(Node):
         shared["generate_attempts"] = attempt
         print(f"GenerateHaiku: attempt {attempt}…")
 
+        repo_root = Path(__file__).resolve().parents[1]
+        recent = _recent_haiku(repo_root / "misc" / "haikus.txt")
+        recent_block = (
+            "Recent poems — do not reuse their image or their cut:\n"
+            + recent
+            + "\n\n"
+            if recent
+            else ""
+        )
+
+        hint = shared.get("syllable_hint", "")
+        hint_block = (
+            f"Note on the previous attempt: {hint}. Fix only those lines.\n\n"
+            if hint
+            else ""
+        )
+
         prompt = f"""Today's news headline: "{headline}"
 
-Write a single haiku inspired by this headline.
+{recent_block}{hint_block}Write a single haiku inspired by this headline.
 
 Requirements:
 - Exactly three lines.
@@ -209,8 +254,10 @@ Requirements:
 - Line 3: exactly 5 syllables.
 - Do NOT include a title, label, attribution, or any explanation — only the three lines.
 - Do NOT mention counts or syllables in your answer.
-- Ground the poem in a vivid, concrete image (a sound, a texture, a colour, a movement).
+- Ground the poem in a vivid, concrete image (a sound, a texture, a colour, a movement). One scene, one strong detail. Do not dress the same scene twice.
 - Let the connection to the headline be felt, not stated.
+- Vary the cut. The line break alone can be the pause. Do not end line 1 with an em dash unless this poem truly needs it. A comma, a full stop, or nothing also work.
+- Use plain words. One concrete thing is enough; do not add a second image to explain the first.
 
 Write only the haiku:"""
 
@@ -267,10 +314,21 @@ class ValidateHaiku(Node):
         shared["validate_failures"] = validate_failures
         print(f"ValidateHaiku: invalid (attempt {validate_failures}/{self.MAX_VALIDATE_FAILURES}).")
 
+        # Feedback helps the retry land on the metre instead of guessing
+        # again. The breakdown says which lines missed and by how much.
         if validate_failures >= self.MAX_VALIDATE_FAILURES:
             print("ValidateHaiku: accepting best-effort poem after the retry.")
             shared["validated"] = False
             return "valid"
+
+        hint = ", ".join(
+            f"line {i + 1} has {actual}, needs {expected}"
+            for i, (_, actual, expected) in enumerate(breakdown)
+            if actual != expected
+        )
+        if hint:
+            shared["syllable_hint"] = hint
+            print(f"ValidateHaiku: retry hint → {hint}")
 
         return "invalid"
 

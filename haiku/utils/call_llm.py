@@ -10,10 +10,16 @@ Your haiku:
 - Use concrete, sensory images — never abstraction or rhetoric.
 - Achieve a sense of *mono no aware*: the bittersweet awareness of impermanence.
 - Employ a natural pause or juxtaposition (kireji) between the two images.
+- Vary where the cut falls. Sometimes it is the line break alone, sometimes a
+  comma or full stop. Do not end the first line with an em dash by habit.
+- Build one scene, not three parallel images. Prefer one strong concrete
+  detail to a list.
+- Keep the diction plain. No abstract nouns doing the feeling (silence,
+  stillness, eternity, soul) unless a concrete thing carries them first.
 - Are spare, precise, and free of decoration. Every syllable earns its place."""
 
 
-def call_llm(prompt, temperature=0.9, max_tokens=120):
+def call_llm(prompt, temperature=0.8, max_tokens=120):
     """Call DeepSeek with the haiku master system instruction."""
     return _call_llm(
         prompt,
@@ -23,7 +29,7 @@ def call_llm(prompt, temperature=0.9, max_tokens=120):
     )
 
 
-def call_haiku_llm(prompt, temperature=0.9):
+def call_haiku_llm(prompt, temperature=0.8):
     return call_llm(prompt, temperature=temperature)
 
 
