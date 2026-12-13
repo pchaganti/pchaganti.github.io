@@ -82,8 +82,10 @@
     <script src="scripts/biblio.js"></script>
     <script>
       const YEARS = window.SHELF_YEARS;
-      const fold = window.biblioFold;
-      const surnameOf = window.biblioSurnameOf;
+      // From scripts/biblio.js. Aliases, not a redeclare: the shared helpers
+      // are globals there, so a const of the same name stops this script.
+      const fold = window.biblioFold || ((text) => text);
+      const surnameOf = window.biblioSurnameOf || ((text) => text);
       const container = document.getElementById("authors-container");
       const letterNav = document.getElementById("letterNav");
       const authorCount = document.getElementById("authorCount");
