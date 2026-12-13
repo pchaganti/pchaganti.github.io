@@ -76,6 +76,27 @@ def _stem(filename: str) -> str:
     return filename[:-3]
 
 
+# "The [noun] That …", "The [noun] of …" and "The [noun] and …" were the
+# model's default shape (5 of the first 8 essays). Drop the article only in
+# those frames. A real name keeps it: "The Horses of St. Mark's" and
+# "The Louvre" are the topic itself, not a template.
+def _drop_template_article(title: str) -> str:
+    match = re.match(r"(?i)^(the|a|an)\s+(.+)", title)
+    if not match:
+        return title
+    rest = match.group(2).strip()
+    words = rest.split()
+    if len(words) < 3:
+        return title
+    # A saint's name means the article belongs to a real work, not a frame.
+    if any(w.lower().strip("'.,") == "st" for w in words):
+        return title
+    second = words[1].lower().strip(",.;:")
+    if second in {"that", "of", "and"}:
+        return rest[:1].upper() + rest[1:]
+    return title
+
+
 def _write_if_changed(path: Path, text: str) -> bool:
     """Write only when the content differs, so unchanged pages never churn."""
     if path.exists() and path.read_text(encoding="utf-8") == text:
@@ -154,6 +175,7 @@ def parse_post_file(filename, filepath):
     # "Topic: subtitle" titles read better as just the subtitle.
     display_title = title.split(":", 1)[1].strip() if ":" in title else title
     display_title = display_title or title or topic
+    display_title = _drop_template_article(display_title)
 
     return {
         "filename": filename,
