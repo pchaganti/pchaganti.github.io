@@ -32,16 +32,25 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 # the layout job installs a browser and sets this so a missing one fails the run.
 REQUIRE_BROWSER = os.environ.get("REQUIRE_BROWSER") == "1"
 
-PAGES = (
+ROOT_PAGES = (
     "index.html",
     "books.html",
     "authors.html",
     "vellum.html",
     "vellum-archive.html",
-    "essays/Quantum_Computing_20261208T130937.html",
     "seijaku.html",
     "orfeo.html",
 )
+
+# Essay pages come from disk, so the sweep follows posts/*.md as they come and
+# go instead of naming one file that a later cleanup deletes.
+_ESSAYS = tuple(
+    sorted(
+        p.relative_to(REPO_ROOT).as_posix()
+        for p in (REPO_ROOT / "essays").glob("*.html")
+    )
+)
+PAGES = ROOT_PAGES + _ESSAYS
 
 # A phone, the 195px it lays out at when zoomed to 200%, a small phone, and the
 # same phone with text enlarged two ways: the root font (which scales the rem
