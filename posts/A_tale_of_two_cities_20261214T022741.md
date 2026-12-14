@@ -1,0 +1,15 @@
+# Two Romes, One Wall
+
+In 1957, a Danish photographer named Inge Morath went to Rome with her camera. She had also been to West Berlin. When she got back and looked at her prints side by side, she noticed something odd: the two cities had a wall problem. West Berlin's was new, concrete, and official. Rome's was old, brick, and about nineteen hundred years past its usefulness. She made a book of the pair. One wall was being built. The other was being climbed over by cats.
+
+The walls are the same wall, more or less. Rome ran a barrier along the north bank of the Tiber under Aurelian in 271, because the legions had left and the city felt naked. Berlin put up its barrier in August 1961, because the population was leaking west through the subway. Both were defensive, both were improvised faster than anyone planned, and both were made to separate people who had been living in the same city the week before. Aurelian's wall was about two and a half miles long. The Berlin Wall ran for about ninety-six miles, which tells you something about how much more efficient the twentieth century had become.
+
+But the two cities took their walls in opposite directions. Berlin's was an embarrassment, and the embarrassment was the point. People painted it, tunnelled under it, drove trucks through it, and eventually took it apart with hammers and sold the pieces. Rome's became a thing you live with, like weather. The Aurelian Wall is still standing. It has houses built into it, a railway line through it, and a stretch near the Porta San Sebastiano where you can buy a coffee in its shadow. Nobody climbs over it because there is nothing on the other side worth the trouble.
+
+Morath's photographs are the interesting part, because she did not compare the walls as monuments. She photographed the people next to them. On the Berlin side, a woman with a pram, staring at concrete. On the Roman side, a wedding party outside a gate. The wall in one picture is a wound; in the other, a doorway.
+
+I keep thinking about what a city does with a wall it cannot remove. It makes it into a fence, then a landmark, then a postcard. That is not forgetting. It is something closer to absorption, the way a body builds bone around an old break. Berlin could not absorb its wall and had to dismantle it. Rome absorbed its wall and now the wall is doing the absorbing.
+
+There is a small plaque on the Aurelian Wall near the Porta Latina. It records that the wall was restored in the sixteenth century, and again in the nineteenth, and again in 1935. Each restorer signed it. If you look closely, you can find the names of a pope, an engineer, and a fascist bureaucrat, all on the same stone. Berlin's wall has no such plaque. Its restorers are the people who broke it, and they did not sign anything.
+
+Morath's book was published in 1959, two years before the Berlin Wall went up. She had photographed a wall that did not exist yet. I do not know what she made of that, but I suspect she found it funny in the way that only a photographer can, having caught the future by accident while pointing at the past.
