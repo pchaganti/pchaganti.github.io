@@ -1,0 +1,15 @@
+# Falling Over in a Parking Lot
+
+Every year in early June, a few dozen humanoid robots are set loose on a track in Pasadena and told to walk, climb a slope, cross rubble, and get back up after being shoved. The event is run by DARPA, and its formal name is the Robotics Challenge. I watch the footage most years, and the falling is what keeps me coming back.
+
+A robot that falls has to solve a problem no animal solves deliberately. Its limbs are rigid, its joints have limits, and it has no instinct telling it to tuck its head. In the 2015 finals, most of the machines spent a good part of their allotted hour on the ground, and several could not get up without a tether. A human toddler falls hundreds of times in its first year and learns something each time. A robot falls once, the fall becomes a data point, and the engineers go back to the lab.
+
+The reason is arithmetic. Walking on two legs is a controlled fall, repeated. The body tips forward, a foot catches it, and the tipping starts again. Boston Dynamics built Atlas to do this with a stack of sensors and a control loop that runs hundreds of times a second. The result is uncanny in a way that is hard to name: it moves like a person who has been given a person's body and no childhood. Every step is calculated. Nothing is remembered in the muscles, because there are no muscles.
+
+The hands are the other half of it. A human hand has twenty-seven bones and a palm that can grip a hammer or a raw egg with roughly the same equipment. Robot hands tend to be either strong and clumsy or delicate and weak, and the compromise is usually a two-finger gripper that can pick up a cup and nothing else. Honda's ASIMO could bow, walk up stairs, and pour drinks, but it could not open a door it had not been told about. The demonstrations were always in rooms the engineers had measured first.
+
+The companies selling humanoid robots today are mostly selling them into factories, where the floor is flat and the parts arrive on a conveyor at a known height. That is a reasonable place to start. It is also a confession that the hard part, the part that makes a robot a person-shaped thing rather than a machine on wheels, is still the part that falls down. A wheeled robot on a factory floor is cheaper, steadier, and better at the job. We choose the humanoid form for the world, not the task. We built the world for legs and hands, and now we are trying to build legs and hands that fit.
+
+I do not know how long it takes. The honest answer is that nobody does, and that the gap between a video of a robot doing a backflip and a robot that can carry a laundry basket up a flight of stairs without being told where the stairs are is measured in decades of unglamorous work. The backflip is a demonstration. The stairs are the job.
+
+So I keep watching the Pasadena footage, mostly for the falls. They are the most truthful part. A machine that has never been a child, trying to stand up on a track in June, and getting it wrong in public.
