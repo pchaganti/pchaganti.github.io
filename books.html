@@ -129,6 +129,7 @@
       const noteCount = document.getElementById("noteCount");
 
       let activeYear = years[0];
+      let totalBooks = 0;
       let query = "";
       let compactQuery = "";
       let activeLetter = "";
@@ -203,6 +204,7 @@
           container.insertBefore(note, container.firstChild);
         }
 
+        totalBooks = total;
         shelfCount.textContent = `${total} book${total === 1 ? "" : "s"}`;
         container.querySelector(".loading")?.remove();
 
@@ -419,12 +421,25 @@
           noteCount.textContent = `${matches} book${matches === 1 ? "" : "s"}`;
         }
 
+        // While a filter is on, the masthead counts what is showing, with
+        // the whole shelf after an "of" so the number has a scale.
+        shelfCount.textContent = filtering
+          ? `${matches} of ${totalBooks} book${totalBooks === 1 ? "" : "s"}`
+          : `${totalBooks} book${totalBooks === 1 ? "" : "s"}`;
+
         noResults.hidden = !filtering || matches > 0;
         noResults.textContent = activeLetter
           ? `No books by an author whose surname starts with ${activeLetter}.`
           : activeAuthor
             ? `No books by ${activeAuthor}.`
             : "No books match that search.";
+      }
+
+      // Crossing the breakpoint (rotate a tablet, resize a window) changes
+      // what the shelf should show. Without this, shrinking to phone width
+      // hides the year controls but leaves only the active year on screen.
+      if (phoneQuery.addEventListener) {
+        phoneQuery.addEventListener("change", applyFilter);
       }
 
       searchBox.addEventListener("input", (e) => searchBooks(e.target.value));

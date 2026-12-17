@@ -8,6 +8,7 @@
  * ===================================================================== */
 
 :root {
+  color-scheme: dark;
   --bg-color: #121211;
   --text-color: #eae6de;
   --muted-color: #a49e94;
@@ -17,7 +18,23 @@
   --container-bg: rgba(18, 18, 17, 0.66);
 }
 
+/* Before the script sets data-theme, follow the OS preference so a light
+   visitor never sees a dark flash on the first paint. */
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) {
+    color-scheme: light;
+    --bg-color: #fbf9f5;
+    --text-color: #1b1917;
+    --muted-color: #5a554d;
+    --faint-color: #726c63;
+    --accent-color: #8f3b22;
+    --panel-border: rgba(27, 25, 23, 0.16);
+    --container-bg: rgba(251, 249, 245, 0.72);
+  }
+}
+
 html[data-theme="light"] {
+  color-scheme: light;
   --bg-color: #fbf9f5;
   --text-color: #1b1917;
   --muted-color: #5a554d;
@@ -28,6 +45,7 @@ html[data-theme="light"] {
 }
 
 html[data-theme="dark"] {
+  color-scheme: dark;
   --bg-color: #121211;
   --text-color: #eae6de;
   --muted-color: #a49e94;

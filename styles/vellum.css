@@ -3,6 +3,8 @@
    labels. Two web families only, so pages stay light. */
 
 :root {
+  /* Native controls and scrollbars follow the page's theme. */
+  color-scheme: light dark;
   --paper: #fbf9f5;
   --ink: #1b1917;
   /* muted sits a clear step above faint: at the old #6b665e the two greys
@@ -40,6 +42,19 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* A quiet crossfade between pages where the browser supports it. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 body {
@@ -113,6 +128,16 @@ button:focus-visible {
   color: var(--ink);
 }
 
+.mark,
+.topnav a,
+.entry-title,
+.a-title,
+.author-name,
+.site-footer a,
+.more-link {
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
 .topnav {
   display: flex;
   /* Three links fit on one line down to about 330px. Below that, and with the
@@ -162,6 +187,7 @@ button:focus-visible {
   font-size: clamp(3.4rem, 9vw, 5.4rem);
   line-height: 0.9;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .mast-meta {
@@ -266,6 +292,7 @@ button:focus-visible {
   line-height: 1.12;
   letter-spacing: 0.002em;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .entry-link:hover .entry-title {
@@ -279,6 +306,7 @@ button:focus-visible {
   font-weight: 300;
   line-height: 1.62;
   color: var(--muted);
+  text-wrap: pretty;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -394,6 +422,7 @@ button:focus-visible {
   font-size: clamp(1.22rem, 2.6vw, 1.52rem);
   line-height: 1.18;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .a-link:hover .a-title {
@@ -421,6 +450,7 @@ button:focus-visible {
   font-size: clamp(2.3rem, 6.2vw, 3.35rem);
   line-height: 1.04;
   letter-spacing: -0.008em;
+  text-wrap: balance;
 }
 
 .essay-meta {
@@ -448,6 +478,7 @@ button:focus-visible {
 
 .essay-body p {
   margin: 0 0 1.4em;
+  text-wrap: pretty;
 }
 
 .essay-body p:first-child {
@@ -476,6 +507,11 @@ button:focus-visible {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
+  transition: text-decoration-thickness 0.15s ease;
+}
+
+.essay-body a:hover {
+  text-decoration-thickness: 2px;
 }
 
 .essay-body blockquote {

@@ -17,6 +17,7 @@
   font-size: 1.02rem;
   line-height: 1.65;
   color: var(--muted);
+  text-wrap: pretty;
 }
 
 .quote .who {
@@ -85,6 +86,7 @@
   text-decoration: none;
   padding-block: 0.6rem;
   white-space: nowrap;
+  transition: color 0.18s ease;
 }
 
 .shelf-index:hover,
@@ -395,6 +397,22 @@
   text-underline-offset: 0.16em;
 }
 
+/* There is no hover on a touch screen, so the name carries a quiet rule
+   there to show that it opens that writer's shelf. */
+@media (hover: none) {
+  .author-name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--faint) 55%, transparent);
+    text-underline-offset: 0.18em;
+  }
+
+  .author-name:hover,
+  .author-name:focus-visible {
+    text-decoration-color: currentColor;
+  }
+}
+
 .author-works {
   font-family: var(--sans);
   font-size: 0.74rem;
@@ -432,6 +450,12 @@
      there is nothing to switch between. */
   .shelf-bar {
     display: none;
+  }
+
+  /* With the bar gone, the first year heading would sit right under the
+     quote's author line. Keep the pause the bar used to give it. */
+  .quote {
+    margin-bottom: 2.4rem;
   }
 
   /* Twenty-five initials at 11px are a keyboard, not a way to browse on a

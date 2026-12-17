@@ -29,11 +29,15 @@ Books: add a cover in `images/books/` and one `<div class="book">` at the top of
 
 A page sheet may override a token for its own surface. Seijaku darkens `--faint` so its small date stamp clears 4.5:1 on the tinted paper.
 
+`color-scheme` follows the theme. `vellum.css` sets `light dark` on `:root`; `index.html` sets `dark`; Orfeo sets it per `data-theme` and has a `prefers-color-scheme: light` fallback on `html:not([data-theme])` so the first paint matches the OS before the script runs. This keeps native controls and scrollbars in step with the page.
+
+Display headings use `text-wrap: balance` and reading text uses `text-wrap: pretty`. `vellum.css` turns on cross-document view transitions (`@view-transition`) and smooth anchor scrolling only under `prefers-reduced-motion: no-preference`.
+
 The footer rule is a shared `.site-footer::before` (and `.essay-nav::before`), inset to `24px`/`20px` so it lands on the content column. A plain `border-top` runs wide. Seijaku turns the pseudo-element off with `display: none`.
 
 Hit areas are painted, not padded: `.mark`, `.topnav a`, `.site-footer a`, and Orfeo's controls carry a transparent `::after` of `max(100%, 44px)`. Leave them at 44px or above. Leave the two 41px ones alone: the top bar's mark is held by the screen edge and the nav (or the hint, in Orfeo) below it. Orfeo's two toggles sit a pixel off centre each way so their areas abut rather than overlap.
 
-Below 641px the shelf and the author index drop their controls on purpose: no search box, no author filter, no year buttons, no letter rail. The shelf lays out every year in order there instead. `biblio.css` hides the controls and the scripts stop at the same width. `tests/test_build.py` checks both sides so they cannot drift.
+Below 641px the shelf and the author index drop their controls on purpose: no search box, no author filter, no year buttons, no letter rail. The shelf lays out every year in order there instead. `biblio.css` hides the controls and the scripts stop at the same width. The shelf script also listens for that media query to change and reruns its filter, so resizing or rotating across the breakpoint shows all years on a phone and the active year on desktop. While a filter is on, the shelf masthead reads `N of M books`. On touch screens author names carry a faint underline because there is no hover. `tests/test_build.py` checks both sides so they cannot drift.
 
 ## Checks
 

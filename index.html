@@ -29,6 +29,7 @@
   </script>
   <style>
     :root {
+      color-scheme: dark;
       --bg: #000000;
       --fg: #f0f0f0;
       --dim: #84898e;
@@ -49,6 +50,11 @@
 
     * {
       box-sizing: border-box;
+    }
+
+    ::selection {
+      background: color-mix(in srgb, var(--c3) 35%, transparent);
+      color: #ffffff;
     }
 
     .sr-only {
