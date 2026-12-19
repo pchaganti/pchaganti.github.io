@@ -15,6 +15,8 @@ Never edit generated HTML. Builds are deterministic: an unchanged corpus gives n
 
 Fonts: Vellum pages use Instrument Serif for display and Newsreader for text. Seijaku loads Spectral Light italic for the poem lines (`haiku/build.py` sets the link; `styles/seijaku.css` sets `.poem-lines`). Keep them in step.
 
+Vellum and Haiku prompts carry voice rules: no leading `The`/`A`/`An` in essay titles, no em dashes by habit, no "not X but Y". Each prompt sees the newest outputs. A retry states the exact failure. The title guard in `vellum/build.py` keeps the article on real names such as "The Louvre". Keep these rules when you edit a prompt.
+
 ## Hand-written files
 
 `index.html`, `books.html`, `authors.html`, `orfeo.html`, `404.html`, `books/*.html`, `books/years.js`, `styles/*.css`, `scripts/orfeo.js`, `scripts/biblio.js`.
@@ -50,7 +52,9 @@ python3 scripts/check_share_cards.py --essays    # after a new or retitled essay
 
 Tests build into a scratch directory, so they never touch the checked-in pages.
 
-`tests/test_layout.py` loads every phone page in Chromium and fails if one scrolls sideways: at a phone width, at the 195px a phone lays out at under 200% zoom, on a small phone, and with text enlarged. It skips when Playwright is missing, so run the suite with the global venv when layout changed, and read the failure: it names the page, the condition, and the boxes that crossed the edge.
+`tests/test_layout.py` loads every phone page in Chromium and fails if one scrolls sideways: at a phone width, at the 195px a phone lays out at under 200% zoom, on a small phone, and with text enlarged. It skips when Playwright is missing, so run the suite with the global venv when layout changed, and read the failure: it names the page, the condition, and the boxes that crossed the edge. It also loads each page at desktop width and fails if a script throws.
+
+The sweep measures overflow only. It does not check spacing or how a page looks. A duplicate top-level name between `scripts/biblio.js` and a page once left the shelf empty while the suite passed. After a script change, load the page and check the console and the visible count (`195 BOOKS`). A spacing change needs a screenshot at 390px and desktop widths.
 
 `.github/workflows/layout.yml` runs that sweep on pushes that touch a page, stylesheet, script, or test, with `REQUIRE_BROWSER=1`. It is the only job there, so a red run names one thing. Two pushes it never sees: a scheduled Vellum or Haiku run commits with `GITHUB_TOKEN`, which triggers no other workflow; and a push with an unchanged tree (history rewrite, amend) matches no path. Sweep locally after a scheduled publish when the template moved.
 
@@ -63,7 +67,8 @@ Bare `python3 -m unittest discover -s tests` skips the layout sweep when Playwri
 ## Conventions
 
 - Smallest change that fixes the request. No new dependencies. No restyling pages the request did not name. Keep the site quiet.
-- Commit messages carry no AI attribution. No `Generated with`, no `Co-Authored-By`. Subject in the imperative, then a body that says what was measured and why. Keep apostrophes out of heredocs.
+- Commit messages carry no AI attribution. No `Generated with`, no `Co-Authored-By`. Subject in the imperative, then a body that says what was measured and why. Keep apostrophes out of heredocs. If a message needs an apostrophe, write it to a temp file and use `git commit -F`.
+- `images/favicon.png` (192×192) and `apple-touch-icon.png` (180×180) are real PNGs. Check them with Pillow, not by extension.
 - Text colour is a contrast decision. Small text needs 4.5:1 against its actual background. Seijaku's paper is a `color-mix`, so measure in the browser, not by eye. Chromium reports `color-mix` as `color(srgb r g b)` with 0–1 floats; scale by 255 before computing luminance.
 - Head metadata is the same on every page: `description`, `canonical`, `og:title`, `og:description`, `og:url`, `og:site_name` (`pchaganti`), and a 1200x630 `og:image`. `404.html` is the one exception, being `noindex`. The page title is the bare name, and `og:title` matches it or adds a short `·` clarifier; it never repeats the author, which the card already shows. A hand-written page may drop the author from `og:description` where the search `description` keeps it.
 - Keep absolute `https://pchaganti.github.io` URLs for canonical, Open Graph, sitemap, and feed links.

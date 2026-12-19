@@ -7,6 +7,9 @@ and measures every box against the viewport at a phone width, at the 195px a
 390px phone lays out at under 200% zoom, on a small phone, with the root font
 at 2rem, and with text at 200% and the spacing left alone.
 
+The sweep also loads each page at desktop width and fails if a script throws,
+because an exception can empty a page while the overflow checks stay clean.
+
 Playwright is a machine-local tool (~/Dev/global-env) rather than a repository
 dependency, so the sweep skips when it is absent instead of failing a checkout
 that never had it.
@@ -167,6 +170,25 @@ class OverflowTest(unittest.TestCase):
                             f"over {m['vw']}px; {worst}"
                         )
         self.assertEqual([], failures, "the layout widens past the screen:\n" + "\n".join(failures))
+
+    def test_no_page_throws_a_script_error(self):
+        failures = []
+        for path in PAGES:
+            with self.subTest(page=path):
+                context = self.browser.new_context(
+                    viewport={"width": 1280, "height": 900}
+                )
+                try:
+                    page = context.new_page()
+                    errors = []
+                    page.on("pageerror", lambda exc: errors.append(str(exc)))
+                    page.goto(f"http://127.0.0.1:{self.port}/{path}", wait_until="load")
+                    page.wait_for_timeout(400)
+                    if errors:
+                        failures.append(f"{path}: {errors[0]}")
+                finally:
+                    context.close()
+        self.assertEqual([], failures, "a page script threw:\n" + "\n".join(failures))
 
 
 if __name__ == "__main__":
