@@ -84,7 +84,7 @@ gh api repos/pchaganti/pchaganti.github.io/pages/builds/latest --jq '.status + "
 
 Pages builds on push; the poll shows `building` then `built` with the commit you pushed.
 
-CSS is served with a cache lifetime, so a just-pushed style change can still answer with the old file. Hard-reload, or curl the asset, before you decide a rule did not apply.
+CSS and JS are served with a cache lifetime, so a just-pushed change can still answer with the old file. Local stylesheets and scripts carry a `?v=N` query; bump `N` in the hand-written pages, `vellum/template.html`, `vellum/build.py`, and `haiku/build.py`, then rebuild, when one of those assets changes. Hard-reload, or curl the asset, before you decide a rule did not apply.
 
 ## Workflows
 

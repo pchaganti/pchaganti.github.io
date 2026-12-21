@@ -373,7 +373,7 @@ class ShelfTest(unittest.TestCase):
 
     def test_both_pages_read_one_year_list(self):
         for name, page in (("books.html", self.books), ("authors.html", self.authors)):
-            self.assertIn('src="books/years.js"', page, f"{name} should load the list")
+            self.assertIn('src="books/years.js', page, f"{name} should load the list")
             self.assertIn("window.SHELF_YEARS", page, f"{name} should read the list")
 
     def test_the_year_list_matches_the_fragments(self):

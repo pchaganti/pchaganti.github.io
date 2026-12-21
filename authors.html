@@ -30,8 +30,8 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles/vellum.css" />
-    <link rel="stylesheet" href="styles/biblio.css" />
+    <link rel="stylesheet" href="styles/vellum.css?v=1" />
+    <link rel="stylesheet" href="styles/biblio.css?v=1" />
     <title>Authors</title>
     <link rel="canonical" href="https://pchaganti.github.io/authors.html" />
   </head>
@@ -78,8 +78,8 @@
       <a href="/">pchaganti</a>
     </footer>
 
-    <script src="books/years.js"></script>
-    <script src="scripts/biblio.js"></script>
+    <script src="books/years.js?v=1"></script>
+    <script src="scripts/biblio.js?v=1"></script>
     <script>
       const YEARS = window.SHELF_YEARS;
       // From scripts/biblio.js. Aliases, not a redeclare: the shared helpers
@@ -91,6 +91,11 @@
       const authorCount = document.getElementById("authorCount");
 
       async function loadAuthors() {
+        if (!Array.isArray(YEARS) || YEARS.length === 0) {
+          container.innerHTML =
+            '<p class="loading" role="alert">Could not load the authors. Reload the page.</p>';
+          return;
+        }
         const entries = [];
         let failed = false;
 

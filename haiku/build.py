@@ -176,8 +176,8 @@ def build_html(entries: list[dict]) -> str:
         '    <link rel="preconnect" href="https://fonts.googleapis.com" />\n'
         '    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n'
         f'    <link href="{fonts}" rel="stylesheet" />\n'
-        '    <link rel="stylesheet" href="styles/vellum.css" />\n'
-        '    <link rel="stylesheet" href="styles/seijaku.css" />\n'
+        '    <link rel="stylesheet" href="styles/vellum.css?v=1" />\n'
+        '    <link rel="stylesheet" href="styles/seijaku.css?v=1" />\n'
         "  </head>\n"
         "  <body>\n"
         '    <main class="poems">\n'

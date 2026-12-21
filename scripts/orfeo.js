@@ -2011,6 +2011,7 @@ try {
       "aria-label",
       theme.name === "dark" ? "Switch to light theme" : "Switch to dark theme"
     );
+    themeToggle.setAttribute("aria-pressed", theme.name === "dark" ? "true" : "false");
   }
 
   function initTheme() {

@@ -302,7 +302,7 @@ def render_essay_page(post, newer, older):
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="{FONTS}" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles/vellum.css" />
+    <link rel="stylesheet" href="../styles/vellum.css?v=1" />
     <script type="application/ld+json">
       {ld_json}
     </script>
@@ -461,7 +461,7 @@ def build_archive(posts, output_archive=ARCHIVE_FILE):
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="{FONTS}" rel="stylesheet" />
-    <link rel="stylesheet" href="styles/vellum.css" />
+    <link rel="stylesheet" href="styles/vellum.css?v=1" />
   </head>
   <body>
     <header class="topbar">
