@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sixteen Millikelvin</title>
+    <meta name="description" content="In October 2019 a machine at Google, in Santa Barbara, did a sampling problem in three minutes and twenty seconds." />
+    <meta name="author" content="Prabhakar Chaganti" />
+    <link rel="canonical" href="https://pchaganti.github.io/essays/Quantum_Computing_20261224T174146.html" />
+    <meta property="og:title" content="Sixteen Millikelvin" />
+    <meta property="og:description" content="In October 2019 a machine at Google, in Santa Barbara, did a sampling problem in three minutes and twenty seconds." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://pchaganti.github.io/essays/Quantum_Computing_20261224T174146.html" />
+    <meta property="og:site_name" content="pchaganti" />
+    <meta property="article:published_time" content="2026-12-24" />
+    <meta property="og:image" content="https://pchaganti.github.io/images/share/Quantum_Computing_20261224T174146.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sixteen Millikelvin" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf9f5" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121211" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" sizes="192x192" href="/images/favicon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Vellum" href="../feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles/vellum.css?v=1" />
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "Article", "headline": "Sixteen Millikelvin", "datePublished": "2026-12-24", "author": {"@type": "Person", "name": "Prabhakar Chaganti"}, "mainEntityOfPage": "https://pchaganti.github.io/essays/Quantum_Computing_20261224T174146.html"}
+    </script>
+  </head>
+  <body class="reading">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="mark" href="../vellum.html">pchaganti<span class="sep">|</span>vellum</a>
+        <nav class="topnav" aria-label="Vellum">
+          <a href="../vellum-archive.html">archive</a>
+          <a href="../feed.xml">rss</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="essay">
+      <p class="eyebrow">Quantum Computing</p>
+      <h1 class="essay-title">Sixteen Millikelvin</h1>
+      <p class="essay-meta">
+        <time datetime="2026-12-24">December 24, 2026</time>
+        <span class="sep">·</span>
+        <span>2 min read</span>
+      </p>
+
+      <div class="essay-body">
+        <p>In October 2019 a machine at Google, in Santa Barbara, did a sampling problem in three minutes and twenty seconds. The same problem on the best classical supercomputer available was estimated to take ten thousand years. The number is arguable, and people argued about it, but the machine was real and the three minutes were real.</p>
+        <p>Here is what those three minutes cost. The chip, called Sycamore, has fifty-three qubits, which are loops of superconducting metal cooled to about sixteen millikelvin. Sixteen millikelvin is colder than interstellar space. The dilution refrigerator that gets you there is a stack of plates and tubes about the height of a person, and most of it is plumbing. A fair amount of engineering goes into keeping a thing colder than the space between the stars so that you can then ask it a question about random numbers.</p>
+<p>That is the part I keep turning over. A qubit is a thing that is allowed to be in two states at once, and when you have fifty of them the number of joint states is two to the fiftieth, roughly a quadrillion. You cannot write those down. You can only let the machine sit in a weighted combination of all of them and then interfere the combination so that the wrong answers cancel. Shor’s algorithm, from 1994, does exactly this to factor large numbers, and it would break the RSA encryption that secures most of the internet. The reason it works is that factoring hides a periodicity, and a quantum machine is good at finding periods. Nothing mystical. Interference, done carefully.</p>
+<p>Carefully is the difficulty. A qubit loses its state if a stray photon wanders past, if the temperature drifts, if the control pulses are a hair off. The word for this is decoherence, and it is why error correction matters more than raw qubit count. One logical qubit may need a thousand physical ones to protect it. In 2023 Google ran a small demonstration of this idea, showing that adding qubits to an error-correcting code could reduce the error rate rather than raise it. Small, and the first time the direction of that curve went the right way.</p>
+<p>I do not know when, or whether, this becomes useful for anything outside a laboratory. The honest position is that the near-term claims are oversold and the long-term claims are probably under-imagined, and nobody can tell you which is which yet. What I notice is that the interesting work is dull. Wiring, shielding, calibration, a fridge that hums. The glamour is all in the word quantum. The actual practice is closer to running a very cold, very fussy clock, and then asking it to count in a language nobody speaks fluently.</p>
+<p>Fifty-three qubits is a lot and almost nothing. The number that would matter is a few hundred, well protected, and getting there is a matter of years spent making things slightly less noisy.</p>
+      </div>
+    </main>
+  <nav class="essay-nav" aria-label="Adjacent essays">
+      <a class="prev" href="Cato_20261223T175303.html"><span class="label">Older</span><span class="title">Cato&#x27;s Fourth Century</span></a>
+  </nav>
+
+    <footer class="site-footer">
+      <a href="../vellum.html">latest</a>
+      <span class="sep">·</span>
+      <a href="../vellum-archive.html">all essays</a>
+      <span class="sep">·</span>
+      <a href="../">pchaganti</a>
+    </footer>
+  </body>
+</html>
