@@ -1,0 +1,13 @@
+# Overarm
+
+Cricket's rules are a mess of arithmetic, and nobody who loves the game has ever fully mastered them. I want to defend one small piece of it: the law that requires the bowler to deliver the ball with a straight arm. As far as I know, this is the only major sport that legislates the shape of a limb while it is working.
+
+The law has a date. In 1864, overarm bowling became legal, and a clause was added the same year forbidding a throw. The sequence is odd. First the game allowed the arm to come round the shoulder; then it wrote down that the arm had to stay straight. Until 1822 underarm was the only legal action, and the story, which may be improved, goes that an 1822 game at Lord's was held up because one side's slow bowler could not get the ball past the batsman's bat, which was resting on the ground. Tom Sueter, or someone like him, lobbed it over the bat. The law changed the next year.
+
+The question the law tries to answer is whether a ball can be bowled and thrown in the same delivery. A throw is faster and harder to read. The M.C.C. has been trying to draw the line ever since, and the line keeps moving: the 15-degree allowance for a flexed elbow now leads to a review in a lab, with a doctor watching a high-speed recording. The strange result is that every international bowler has been measured, and that the arm which has to stay straight is permitted a slight bend, which no one quite admits.
+
+Batsmen lean into it too. A cricket bat has a flat face and a splice, no handle grip to speak of. You hit with the wood because the wood is the only surface that counts. The ball is a hard cork ball with a seam, red, and it is allowed to hit you. The gloves, pads, and box exist. That is the shape of the contest: a straight arm against a flat bat, over a pitch of 22 yards, with a bat that may not be used to shield the body.
+
+The numbers are famous: 22 yards, six balls an over, a wicket 28 inches high. They feel older than they are. The 22 yards is the length from one set of stumps to the other, which was simply how far a man could roll a ball in 1744. The game has never tidied up its measurements. It has only added.
+
+The oddity is the way the law has to describe a body. No other sport I know of does this. Footballers can kick with a crooked leg. Runners can lurch. Cricket asks a bowler to be a machine with a straight axle, and punishes the ones who are not, and the punishment is a warning, then a ban, then a hearing. It is a game that has decided the difference between a legal delivery and an illegal one is a number of degrees. I find that either absurd or admirable, and I have not settled which. The umpires call it no ball, and the batsman gets a run.
