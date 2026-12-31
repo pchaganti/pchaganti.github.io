@@ -1,145 +1,145 @@
 {
-  "last_updated": "2026-12-30T20:30:05.501020-05:00",
+  "last_updated": "2026-12-31T04:58:46.930730-05:00",
   "stories": [
     {
-      "title": "NIST – Cryptographic Algorithm Transitions",
-      "score": 257,
+      "title": "Claude Sift Beacon Evidence",
+      "score": 81,
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "time": 1798707046.0,
+      "comments_url": "https://news.ycombinator.com/item?id=51130170"
+    },
+    {
+      "title": "Cryptographic Algorithm Transitions",
+      "score": 589,
       "url": "https://csrc.nist.gov/projects/crypto-transitions",
       "time": 1798670852.0,
       "comments_url": "https://news.ycombinator.com/item?id=51125724"
     },
     {
       "title": "Ladybird is now available for Windows",
-      "score": 904,
+      "score": 1146,
       "url": "https://ladybird.org/posts/windows-alpha/",
       "time": 1798649414.0,
       "comments_url": "https://news.ycombinator.com/item?id=51120999"
     },
     {
-      "title": "How LLMs work, an intuitive and visual guide",
-      "score": 727,
-      "url": "https://www.jonathanlhuang.com/llms/",
-      "time": 1798648709.0,
-      "comments_url": "https://news.ycombinator.com/item?id=51120884"
+      "title": "WhatsApp's metadata collection undermines end-to-end encryption",
+      "score": 195,
+      "url": "https://symbolic.software/blog/2026-12-30-whatsapp/",
+      "time": 1798697135.0,
+      "comments_url": "https://news.ycombinator.com/item?id=51129195"
     },
     {
-      "title": "BBB(3, 3) > 10 ↑↑↑ 3",
-      "score": 94,
-      "url": "https://nickdrozd.github.io/2026/12/08/beeping-busy-beaver-record.html",
-      "time": 1798668589.0,
-      "comments_url": "https://news.ycombinator.com/item?id=51125212"
-    },
-    {
-      "title": "Cryptography's Main-Character-Syndrome Problem",
-      "score": 131,
-      "url": "https://www.metzdowd.com/pipermail/cryptography/2026-December/039869.html",
-      "time": 1798667729.0,
-      "comments_url": "https://news.ycombinator.com/item?id=51125003"
-    },
-    {
-      "title": "How to install Anubis on SteamOS",
-      "score": 52,
-      "url": "https://xeiaso.net/blog/2026/anubis-steam-deck/",
-      "time": 1798671652.0,
-      "comments_url": "https://news.ycombinator.com/item?id=51125868"
-    },
-    {
-      "title": "Down the USB-C rabbit hole",
-      "score": 308,
-      "url": "https://chuck.is/usb-c/",
-      "time": 1798651288.0,
-      "comments_url": "https://news.ycombinator.com/item?id=51121362"
-    },
-    {
-      "title": "Vegetables are now half as nutritious than 60 years ago",
-      "score": 105,
-      "url": "https://www.independent.co.uk/news/uk/home-news/vegetables-nutrition-carrots-soil-quality-decline-b3110058.html",
-      "time": 1798648722.0,
-      "comments_url": "https://news.ycombinator.com/item?id=51120890"
-    },
-    {
-      "title": "The Most Important Question of the Post-AI Era",
-      "score": 36,
-      "url": "https://www.fredgao.com/p/black-myth-wukongs-creator-just-wrote",
-      "time": 1798672603.0,
-      "comments_url": "https://news.ycombinator.com/item?id=51126021"
+      "title": "ARTEX attacks and how to stop them",
+      "score": 3,
+      "url": "https://stopartex.com/ttps",
+      "time": 1798710124.0,
+      "comments_url": "https://news.ycombinator.com/item?id=51130541"
     },
     {
       "title": "Computer, Please",
-      "score": 7,
+      "score": 208,
       "url": "https://computerplease.dev/",
       "time": 1798679972.0,
       "comments_url": "https://news.ycombinator.com/item?id=51127216"
     },
     {
-      "title": "RSS is the best social media network/platform/protocol, here's why",
-      "score": 314,
-      "url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
-      "time": 1798661543.0,
-      "comments_url": "https://news.ycombinator.com/item?id=51123718"
+      "title": "California outlaws free AI tools that won't tag your pictures",
+      "score": 72,
+      "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
+      "time": 1798704001.0,
+      "comments_url": "https://news.ycombinator.com/item?id=51129875"
+    },
+    {
+      "title": "Show HN: Picgrep – ripgrep for images: cat{2} on sofa -dog, OCR, CLIP",
+      "score": 8,
+      "url": "https://github.com/sunmodza/picgrep",
+      "time": 1798703734.0,
+      "comments_url": "https://news.ycombinator.com/item?id=51129845"
     },
     {
       "title": "Shrooms.md – recreational drugs for your agent",
-      "score": 390,
+      "score": 571,
       "url": "https://github.com/xraymemory/shrooms.md",
       "time": 1798648475.0,
       "comments_url": "https://news.ycombinator.com/item?id=51120843"
     },
     {
-      "title": "Running Windows NT on a PlayStation 2",
-      "score": 35,
-      "url": "https://rgsilva.com/blog/ps2-nt/",
-      "time": 1798670247.0,
-      "comments_url": "https://news.ycombinator.com/item?id=51125610"
+      "title": "Chromium, The open-source web browser Google Chrome is built from, is in F-Droid",
+      "score": 9,
+      "url": "https://f-droid.org/packages/org.chromium.chrome.fdroid/",
+      "time": 1798703352.0,
+      "comments_url": "https://news.ycombinator.com/item?id=51129807"
+    },
+    {
+      "title": "Down the USB-C rabbit hole",
+      "score": 434,
+      "url": "https://chuck.is/usb-c/",
+      "time": 1798651288.0,
+      "comments_url": "https://news.ycombinator.com/item?id=51121362"
     },
     {
       "title": "Why I love Julia",
-      "score": 36,
+      "score": 172,
       "url": "https://blog.ofdisorder.de/blogs/006.html",
       "time": 1798622540.0,
       "comments_url": "https://news.ycombinator.com/item?id=51116563"
     },
     {
-      "title": "Concord: End-to-end encrypted communities on Nostr",
-      "score": 44,
-      "url": "https://concordprotocol.org/",
-      "time": 1798643649.0,
-      "comments_url": "https://news.ycombinator.com/item?id=51119817"
-    },
-    {
-      "title": "Terminal Graphics Kit",
-      "score": 109,
-      "url": "https://www.tgk.dev/",
-      "time": 1798660265.0,
-      "comments_url": "https://news.ycombinator.com/item?id=51123381"
-    },
-    {
-      "title": "Omnifixo: A Different Design Approach to \"Helping Hands\" for Soldering",
-      "score": 9,
-      "url": "https://www.core77.com/posts/146083/Omnifixo-A-Different-Design-Approach-to-Helping-Hands-for-Soldering",
-      "time": 1798549209.0,
-      "comments_url": "https://news.ycombinator.com/item?id=51103003"
-    },
-    {
-      "title": "We liberated WiFi-based distance measurement on the ESP32-C3 [video]",
-      "score": 50,
-      "url": "https://media.ccc.de/v/40c3-2680-how-we-liberated-wifi-based-distance-measurement-on-proprietary-hardware-esp32-c3",
-      "time": 1798495472.0,
-      "comments_url": "https://news.ycombinator.com/item?id=51095175"
-    },
-    {
       "title": "Card skimmer hiding inside an icon as an invisible 1px image",
-      "score": 30,
+      "score": 130,
       "url": "https://twitter.com/Scott_Helme/status/2138230239595503641",
       "time": 1798657120.0,
       "comments_url": "https://news.ycombinator.com/item?id=51122603"
     },
     {
-      "title": "When models prefer what humans strongly reject: Revision in open-ended domains",
+      "title": "BBB(3, 3) > 10 ↑↑↑ 3",
+      "score": 172,
+      "url": "https://nickdrozd.github.io/2026/12/08/beeping-busy-beaver-record.html",
+      "time": 1798668589.0,
+      "comments_url": "https://news.ycombinator.com/item?id=51125212"
+    },
+    {
+      "title": "Omnifixo: A Different Design Approach to \"Helping Hands\" for Soldering",
       "score": 94,
-      "url": "https://arxiv.org/abs/2612.40127",
-      "time": 1798670087.0,
-      "comments_url": "https://news.ycombinator.com/item?id=51125566"
+      "url": "https://www.core77.com/posts/146083/Omnifixo-A-Different-Design-Approach-to-Helping-Hands-for-Soldering",
+      "time": 1798549209.0,
+      "comments_url": "https://news.ycombinator.com/item?id=51103003"
+    },
+    {
+      "title": "Vegetables are now half as nutritious than 60 years ago?",
+      "score": 379,
+      "url": "https://www.independent.co.uk/news/uk/home-news/vegetables-nutrition-carrots-soil-quality-decline-b3110058.html",
+      "time": 1798648722.0,
+      "comments_url": "https://news.ycombinator.com/item?id=51120890"
+    },
+    {
+      "title": "How LLMs work, an intuitive and visual guide",
+      "score": 1021,
+      "url": "https://www.jonathanlhuang.com/llms/",
+      "time": 1798648709.0,
+      "comments_url": "https://news.ycombinator.com/item?id=51120884"
+    },
+    {
+      "title": "ARMing Java: digging into an obscure hardware JVM",
+      "score": 195,
+      "url": "https://fractalfir.github.io/generated_html/jazelle.html",
+      "time": 1798393169.0,
+      "comments_url": "https://news.ycombinator.com/item?id=51076195"
+    },
+    {
+      "title": "Cosmic Triangles Open a Window to the Origin of Time (2019)",
+      "score": 7,
+      "url": "https://www.quantamagazine.org/the-origin-of-time-bootstrapped-from-fundamental-symmetries-20191029/",
+      "time": 1798540199.0,
+      "comments_url": "https://news.ycombinator.com/item?id=51101657"
+    },
+    {
+      "title": "RSS is the modern web at a more sensible pace",
+      "score": 417,
+      "url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
+      "time": 1798661543.0,
+      "comments_url": "https://news.ycombinator.com/item?id=51123718"
     }
   ]
 }
