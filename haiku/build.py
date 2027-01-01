@@ -141,10 +141,6 @@ def build_html(entries: list[dict]) -> str:
         else "seijaku"
     )
 
-    fonts = (
-        "https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;1,300"
-        "&family=Newsreader:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap"
-    )
 
     return (
         "<!DOCTYPE html>\n"
@@ -173,11 +169,10 @@ def build_html(entries: list[dict]) -> str:
         '    <script type="application/ld+json">\n'
         '      {"@context":"https://schema.org","@type":"CollectionPage","name":"Seijaku · 静寂","description":"A daily haiku, distilled from the news.","url":"' + SEIJAKU_URL + '","inLanguage":"en"}\n'
         "    </script>\n"
-        '    <link rel="preconnect" href="https://fonts.googleapis.com" />\n'
-        '    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n'
-        f'    <link href="{fonts}" rel="stylesheet" />\n'
-        '    <link rel="stylesheet" href="styles/vellum.css?v=1" />\n'
-        '    <link rel="stylesheet" href="styles/seijaku.css?v=1" />\n'
+        '    <link rel="preload" href="fonts/spectral-latin-light-italic.woff2" as="font" type="font/woff2" crossorigin />\n'
+        '    <link rel="stylesheet" href="styles/fonts.css?v=1" />\n'
+        '    <link rel="stylesheet" href="styles/vellum.css?v=2" />\n'
+        '    <link rel="stylesheet" href="styles/seijaku.css?v=2" />\n'
         "  </head>\n"
         "  <body>\n"
         '    <main class="poems">\n'

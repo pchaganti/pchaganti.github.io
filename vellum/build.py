@@ -31,12 +31,13 @@ FEED_ITEMS = 30
 # -------------------
 
 POST_FILENAME = re.compile(r"(.+?)_(\d{8}T\d{6})\.md$")
-FONTS = (
-    "https://fonts.googleapis.com/css2?"
-    "family=Instrument+Serif:ital@0;1"
-    "&family=Newsreader:ital,wght@0,300;0,400;0,600;1,300;1,400"
-    "&display=swap"
-)
+# Both page families use one set of faces; the same paths also work on essays.
+FONT_HEAD = """<link rel="preload" href="{prefix}fonts/newsreader-latin-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="{prefix}fonts/instrument-serif-latin-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="{prefix}styles/fonts.css?v=1" />"""
+FONT_HEAD_ESSAY = FONT_HEAD.format(prefix="../")
+FONT_HEAD = FONT_HEAD.format(prefix="")
+# Preload text and display faces; the stylesheet discovers italics as used.
 # typographer turns straight quotes into curly ones and -- / ... into en-dash
 # and ellipsis, so essays read with real punctuation. The plain-text excerpts
 # and descriptions decode the resulting entities through html.unescape.
@@ -299,10 +300,8 @@ def render_essay_page(post, newer, older):
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" sizes="192x192" href="/images/favicon.png" />
     <link rel="alternate" type="application/rss+xml" title="Vellum" href="../feed.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="{FONTS}" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles/vellum.css?v=1" />
+    {FONT_HEAD_ESSAY}
+    <link rel="stylesheet" href="../styles/vellum.css?v=2" />
     <script type="application/ld+json">
       {ld_json}
     </script>
@@ -458,10 +457,8 @@ def build_archive(posts, output_archive=ARCHIVE_FILE):
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" sizes="192x192" href="/images/favicon.png" />
     <link rel="alternate" type="application/rss+xml" title="Vellum" href="feed.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="{FONTS}" rel="stylesheet" />
-    <link rel="stylesheet" href="styles/vellum.css?v=1" />
+    {FONT_HEAD}
+    <link rel="stylesheet" href="styles/vellum.css?v=2" />
   </head>
   <body>
     <header class="topbar">

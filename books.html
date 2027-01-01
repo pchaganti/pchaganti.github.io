@@ -3,15 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Every book Prabhakar Chaganti has read, year by year, shown by cover."
-    />
+    <meta name="description" content="Every book Prabhakar Chaganti has read, year by year, shown by cover." />
     <meta property="og:title" content="Biblio" />
-    <meta
-      property="og:description"
-      content="Every book Prabhakar Chaganti has read, year by year, shown by cover."
-    />
+    <meta property="og:description" content="Every book Prabhakar Chaganti has read, year by year, shown by cover." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://pchaganti.github.io/books.html" />
     <meta property="og:site_name" content="pchaganti" />
@@ -24,18 +18,13 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121211" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" sizes="192x192" href="/images/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles/vellum.css?v=1" />
-    <link rel="stylesheet" href="styles/biblio.css?v=1" />
+    <link rel="preload" href="fonts/newsreader-latin-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles/fonts.css?v=1" />
+    <link rel="stylesheet" href="styles/vellum.css?v=2" />
+    <link rel="stylesheet" href="styles/biblio.css?v=2" />
     <title>Biblio</title>
     <link rel="canonical" href="https://pchaganti.github.io/books.html" />
   </head>
-
   <body>
     <header class="topbar">
       <div class="topbar-inner">
@@ -47,38 +36,27 @@
         </nav>
       </div>
     </header>
-
     <main class="shelf">
       <header class="masthead">
         <h1>Biblio</h1>
-        <p class="mast-meta"><span class="count" id="shelfCount"></span></p>
+        <p class="mast-meta"><span class="count" id="shelfCount" role="status" aria-live="polite" aria-atomic="true">199 books</span></p>
       </header>
-
       <p class="quote">
         A man ought to read just as inclination leads him; for what he reads as
         a task will do him little good.
         <span class="who">Samuel Johnson, 1763</span>
       </p>
-
       <div class="shelf-bar">
         <label class="sr-only" for="searchBox">Search books by title or author</label>
-        <input
-          type="search"
-          class="search-box"
-          placeholder="Search titles and authors"
-          id="searchBox"
-          autocomplete="off"
-          spellcheck="false"
-        />
+        <input type="search" class="search-box" placeholder="Search titles and authors" id="searchBox" autocomplete="off" spellcheck="false" />
         <div class="author-filter">
-          <select class="author-select" id="authorSelect" aria-label="Filter by author surname">
+          <select class="author-select" id="authorSelect" aria-label="Filter by author">
             <option value="">All authors</option>
           </select>
           <a class="shelf-index" href="authors.html" aria-label="Every author, A to Z">A–Z</a>
         </div>
         <div class="year-nav" id="yearNav" role="group" aria-label="Year"></div>
       </div>
-
       <p class="shelf-note" id="shelfNote" hidden>
         <span id="noteName"></span>
         <span class="sep">·</span>
@@ -86,16 +64,1859 @@
         <span class="sep">·</span>
         <a href="authors.html">every author</a>
       </p>
+      <p id="noResults" role="status" hidden></p>
+      <div id="books-container">
+    <section data-year="2026" data-total="63" aria-label="2026 books">
+      <h2 class="year-head">2026 <span class="count">63 books</span></h2>
+      <div class="bookshelf">
+<div class="book" data-title="Victus" data-author="Albert Sánchez Piñol">
+        <img class="cover" src="images/books/victus.webp" alt="Victus by Albert Sánchez Piñol" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+    <div class="book" data-title="Dead Lions" data-author="Mick Herron">
+        <img class="cover" src="images/books/dead_lions.webp" alt="Dead Lions by Mick Herron" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
 
-      <p id="noResults" role="status" hidden>No books match that search.</p>
+    <div class="book" data-title="The Master of Go" data-author="Yasunari Kawabata">
+        <img class="cover" src="images/books/masterofgo.webp" alt="The Master of Go by Yasunari Kawabata" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
 
-      <div id="books-container"></div>
+    <div class="book" data-title="Rendezvous with Rama" data-author="Arthur C. Clarke">
+        <img class="cover" src="images/books/rama.webp" alt="Rendezvous with Rama by Arthur C. Clarke" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
 
-      <noscript>
-        <p class="loading">This shelf needs JavaScript to load the covers.</p>
-      </noscript>
+    <div class="book" data-title="The Children of Men" data-author="P. D. James">
+        <img class="cover" src="images/books/childrenofmen.webp" alt="The Children of Men by P. D. James" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Sea Hawk" data-author="Rafael Sabatini">
+        <img class="cover" src="images/books/seahawk.webp" alt="Sea Hawk by Rafael Sabatini" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="The Thief" data-author="Fuminori Nakamura">
+        <img class="cover" src="images/books/thief.webp" alt="The Thief by Fuminori Nakamura" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+    <div class="book" data-title="The Night of Baba Yaga" data-author="Akira Otani">
+        <img class="cover" src="images/books/baba_yaga.webp" alt="The Night of Baba Yaga by Akira Otani" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="The Snowman" data-author="Jo Nesbø">
+        <img class="cover" src="images/books/snowman.webp" alt="The Snowman by Jo Nesbø" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+    <div class="book" data-title="Cry to Heaven" data-author="Anne Rice">
+        <img class="cover" src="images/books/cry_to_heaven.webp" alt="Cry to Heaven by Anne Rice" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+    <div class="book" data-title="The Dark Angel" data-author="Mika Waltari">
+        <img class="cover" src="images/books/dark_angel.webp" alt="The Dark Angel by Mika Waltari" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="A Place of Greater Safety" data-author="Hilary Mantel">
+        <img class="cover" src="images/books/safety.webp" alt="A Place of Greater Safety by Hilary Mantel"
+            width="150" height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="London Falling" data-author="Patrick Radden Keefe">
+        <img class="cover" src="images/books/london_falling.webp" alt="London Falling by Patrick Radden Keefe"
+            width="150" height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Solaris" data-author="Stanisław Lem">
+        <img class="cover" src="images/books/solaris.webp" alt="Solaris by Stanisław Lem" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Pavane" data-author="Keith Roberts">
+        <img class="cover" src="images/books/pavane.webp" alt="Pavane by Keith Roberts" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+
+        <div class="book" data-title="The Rhyl Poster" data-author="Tom McCarthy">
+        <img class="cover" src="images/books/rhyl.webp" alt="The Rhyl Poster by Tom McCarthy" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Cockroaches" data-author="Jo Nesbø">
+        <img class="cover" src="images/books/cockroaches.webp" alt="Cockroaches by Jo Nesbø" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Dirtbag Billionaire" data-author="David Gelles">
+        <img class="cover" src="images/books/dirtbag.webp" alt="Dirtbag Billionaire by David Gelles" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Porphyry and Ash" data-author="Peter Sandham">
+        <img class="cover" src="images/books/porphyry.webp" alt="Porphyry and Ash by Peter Sandham" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Slough House" data-author="Mick Herron">
+        <img class="cover" src="images/books/slough_house.webp" alt="Slough House by Mick Herron" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+    <div class="book" data-title="Thirst" data-author="Jo Nesbø">
+        <img class="cover" src="images/books/thirst.webp" alt="Thirst by Jo Nesbø" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+    <div class="book" data-title="Marcus Aurelius" data-author="Donald Robertson">
+        <img class="cover" src="images/books/marcus.webp" alt="Marcus Aurelius by Donald Robertson" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+    <div class="book" data-title="The Fountains of Paradise" data-author="Arthur C. Clarke">
+        <img class="cover" src="images/books/fountains_paradise.webp"
+            alt="The Fountains of Paradise by Arthur C. Clarke" width="150" height="225" loading="lazy"
+            decoding="async" />
+    </div>
+    <div class="book" data-title="Gray Men" data-author="Tomotake Ishikawa">
+        <img class="cover" src="images/books/gray_men.webp" alt="Gray Men by Tomotake Ishikawa" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="The Leopard" data-author="Jo Nesbø">
+        <img class="cover" src="images/books/leopard.webp" alt="The Leopard by Jo Nesbø" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+    <div class="book" data-title="The Mermaids Singing" data-author="Val McDermid">
+        <img class="cover" src="images/books/mermaids.webp" alt="The Mermaids Singing by Val McDermid" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+    <div class="book" data-title="London Rules" data-author="Mick Herron">
+        <img class="cover" src="images/books/london_rules.webp" alt="London Rules by Mick Herron" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="The Infinity Machine" data-author="Sebastian Mallaby">
+        <img class="cover" src="images/books/hasabis.webp" alt="The Infinity Machine by Sebastian Mallaby"
+            width="150" height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Right Ho, Jeeves" data-author="P. G. Wodehouse">
+        <img class="cover" src="images/books/righthojeeves.webp" alt="Right Ho, Jeeves by P. G. Wodehouse"
+            width="150" height="225" loading="lazy" decoding="async" />
+    </div>
+    <div class="book" data-title="Nemesis" data-author="Jo Nesbø">
+        <img class="cover" src="images/books/nemesis.webp" alt="Nemesis by Jo Nesbø" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="I Am Legend" data-author="Richard Matheson">
+        <img class="cover" src="images/books/iamlegend.webp" alt="I Am Legend by Richard Matheson" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="The Raven Scholar" data-author="Antonia Hodgson">
+        <img class="cover" src="images/books/raven_scholar.webp" alt="The Raven Scholar by Antonia Hodgson"
+            width="150" height="225" loading="lazy" decoding="async" />
+    </div>
+    <div class="book" data-title="Real Tigers" data-author="Mick Herron">
+        <img class="cover" src="images/books/real_tigers.webp" alt="Real Tigers by Mick Herron" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+    <div class="book" data-title="Antihero" data-author="Gregg Hurwitz">
+        <img class="cover" src="images/books/antihero.webp" alt="Antihero by Gregg Hurwitz" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="The Bat" data-author="Jo Nesbø">
+        <img class="cover" src="images/books/the_bat.webp" alt="The Bat by Jo Nesbø" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="The Iron Dragon's Daughter" data-author="Michael Swanwick">
+        <img class="cover" src="images/books/iron_dragon.webp" alt="The Iron Dragon's Daughter by Michael Swanwick"
+            width="150" height="225" loading="lazy" decoding="async" />
+    </div>
+
+
+    <div class="book" data-title="The Shadow of the Torturer" data-author="Gene Wolfe">
+        <img class="cover" src="images/books/shoadow_torturer.webp" alt="The Shadow of the Torturer by Gene Wolfe"
+            width="150" height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="The Great Crash" data-author="John Kenneth Galbraith">
+        <img class="cover" src="images/books/1929.webp" alt="The Great Crash by John Kenneth Galbraith" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Knife" data-author="Jo Nesbø">
+        <img class="cover" src="images/books/knife.webp" alt="Knife by Jo Nesbø" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Spook Street" data-author="Mick Herron">
+        <img class="cover" src="images/books/spook.webp" alt="Spook Street by Mick Herron" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Careless People" data-author="Sarah Wynn-Williams">
+        <img class="cover" src="images/books/careless_people.webp" alt="Careless People by Sarah Wynn-Williams"
+            width="150" height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Joe Country" data-author="Mick Herron">
+        <img class="cover" src="images/books/joe_country.webp" alt="Joe Country by Mick Herron" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Redbreast" data-author="Jo Nesbø">
+        <img class="cover" src="images/books/redbreast.webp" alt="Redbreast by Jo Nesbø" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Crooked Cross" data-author="Sally Carson">
+        <img class="cover" src="images/books/crooked_cross.webp" alt="Crooked Cross by Sally Carson" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="The Hypnotist" data-author="Lars Kepler">
+        <img class="cover" src="images/books/hypnotist.webp" alt="The Hypnotist by Lars Kepler" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Devil's Star" data-author="Jo Nesbø">
+        <img class="cover" src="images/books/devils_star.webp" alt="Devil's Star by Jo Nesbø" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="How to Live Like a Stoic" data-author="Tom Hodgkinson">
+        <img class="cover" src="images/books/how_to_stoic.webp" alt="How to Live Like a Stoic by Tom Hodgkinson"
+            width="150" height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Ishmael" data-author="Daniel Quinn">
+        <img class="cover" src="images/books/ishmael.webp" alt="Ishmael by Daniel Quinn" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="A Very English Deceit" data-author="Malcolm Balen">
+        <img class="cover" src="images/books/english_deceit.webp" alt="A Very English Deceit by Malcolm Balen"
+            width="150" height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="The Revenge of Analog" data-author="David Sax">
+        <img class="cover" src="images/books/analog.webp" alt="The Revenge of Analog by David Sax" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Nineteen Seventy Four" data-author="David Peace">
+        <img class="cover" src="images/books/1974.webp" alt="Nineteen Seventy Four by David Peace" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+
+    <div class="book" data-title="Killing Moon" data-author="Jo Nesbø">
+        <img class="cover" src="images/books/killing_moon.webp" alt="Killing Moon by Jo Nesbø" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Three Assassins" data-author="Kotaro Isaka">
+        <img class="cover" src="images/books/three_assassins.webp" alt="Three Assassins by Kotaro Isaka" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Phantom" data-author="Jo Nesbø">
+        <img class="cover" src="images/books/phantom.webp" alt="Phantom by Jo Nesbø" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Nineteen Seventy Seven" data-author="David Peace">
+        <img class="cover" src="images/books/1977.webp" alt="Nineteen Seventy Seven by David Peace" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Azadi" data-author="Arundhati Roy">
+        <img class="cover" src="images/books/azadi.webp" alt="Azadi by Arundhati Roy" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+    <div class="book" data-title="The Lazarus Heist" data-author="Geoff White">
+        <img class="cover" src="images/books/lazarus.webp" alt="The Lazarus Heist by Geoff White" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+    <div class="book" data-title="The Redeemer" data-author="Jo Nesbø">
+        <img class="cover" src="images/books/redeemer.webp" alt="The Redeemer by Jo Nesbø" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+    <div class="book" data-title="The Decagon House Murders" data-author="Yukito Ayatsuji">
+        <img class="cover" src="images/books/decagon.webp" alt="The Decagon House Murders by Yukito Ayatsuji"
+            width="150" height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Children of Time" data-author="Adrian Tchaikovsky">
+        <img class="cover" src="images/books/childrenoftime.webp" alt="Children of Time by Adrian Tchaikovsky"
+            width="150" height="225" loading="lazy" decoding="async" />
+    </div>
+    <div class="book" data-title="A Short History of Financial Euphoria" data-author="John Kenneth Galbraith">
+        <img class="cover" src="images/books/euphoria.webp"
+            alt="A Short History of Financial Euphoria by John Kenneth Galbraith" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Fourth Wing" data-author="Rebecca Yarros">
+        <img class="cover" src="images/books/fourth_wing.webp" alt="Fourth Wing by Rebecca Yarros" width="150"
+            height="225" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="book" data-title="Police" data-author="Jo Nesbø">
+        <img class="cover" src="images/books/police.webp" alt="Police by Jo Nesbø" width="150" height="225"
+            loading="lazy" decoding="async" />
+    </div>
+      </div>
+    </section>
+
+    <section data-year="2025" data-total="51" aria-label="2025 books">
+      <h2 class="year-head">2025 <span class="count">51 books</span></h2>
+      <div class="bookshelf">
+<div class="book" data-title="The Count of Monte Cristo" data-author="Alexandre Dumas">
+      <img
+          class="cover"
+          src="images/books/monte_cristo.webp"
+          alt="The Count of Monte Cristo by Alexandre Dumas"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Nero" data-author="Conn Iggulden">
+      <img
+          class="cover"
+          src="images/books/nero.webp"
+          alt="Nero by Conn Iggulden"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="The Lüneburg Variation" data-author="Paolo Maurensig">
+      <img
+          class="cover"
+          src="images/books/luneburg.webp"
+          alt="The Lüneburg Variation by Paolo Maurensig"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Empire of AI" data-author="Karen Hao">
+      <img
+          class="cover"
+          src="images/books/empire-of_ai.webp"
+          alt="Empire of AI by Karen Hao"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="The Last Six Million Seconds" data-author="John Burdett">
+      <img
+          class="cover"
+          src="images/books/sixmillsecs.webp"
+          alt="The Last Six Million Seconds by John Burdett"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Orphan X" data-author="Gregg Hurwitz">
+      <img
+          class="cover"
+          src="images/books/orphanx.webp"
+          alt="Orphan X by Gregg Hurwitz"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="The Moonstone" data-author="Wilkie Collins">
+      <img
+          class="cover"
+          src="images/books/moonstone.webp"
+          alt="The Moonstone by Wilkie Collins"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Bodyline Autopsy" data-author="David Frith">
+      <img
+          class="cover"
+          src="images/books/bodyline.webp"
+          alt="Bodyline Autopsy by David Frith"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Precipice" data-author="Robert Harris">
+      <img
+          class="cover"
+          src="images/books/precipice.webp"
+          alt="Precipice by Robert Harris"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="House of Huawei" data-author="Eva Dou">
+      <img
+          class="cover"
+          src="images/books/huawei.webp"
+          alt="House of Huawei by Eva Dou"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="The Royal Secret" data-author="Andrew Taylor">
+      <img
+          class="cover"
+          src="images/books/royal_secret.webp"
+          alt="The Royal Secret by Andrew Taylor"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="These Strange New Minds" data-author="Christopher Summerfield">
+      <img
+          class="cover"
+          src="images/books/new_minds.webp"
+          alt="These Strange New Minds by Christopher Summerfield"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Fatherland" data-author="Robert Harris">
+      <img
+          class="cover"
+          src="images/books/fatherland.webp"
+          alt="Fatherland by Robert Harris"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="The Gates of Rome" data-author="Conn Iggulden">
+      <img
+          class="cover"
+          src="images/books/gates_of-rome.webp"
+          alt="The Gates of Rome by Conn Iggulden"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Tom Brown's School Days" data-author="Thomas Hughes">
+      <img
+          class="cover"
+          src="images/books/tombrown.webp"
+          alt="Tom Brown's School Days by Thomas Hughes"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="The Death of Napoleon" data-author="Simon Leys">
+      <img
+          class="cover"
+          src="images/books/death_of_napoleon.webp"
+          alt="The Death of Napoleon by Simon Leys"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Dark Forest" data-author="Cixin Liu">
+      <img
+          class="cover"
+          src="images/books/dark_forest.webp"
+          alt="Dark Forest by Cixin Liu"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Inspector Imanishi Investigates" data-author="Seichō Matsumoto">
+      <img
+          class="cover"
+          src="images/books/imanishi.webp"
+          alt="Inspector Imanishi Investigates by Seichō Matsumoto"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="The Rise and Fall of the Third Reich" data-author="William L. Shirer">
+      <img
+          class="cover"
+          src="images/books/shirer.webp"
+          alt="The Rise and Fall of the Third Reich by William L. Shirer"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Hellbent" data-author="Gregg Hurwitz">
+      <img
+          class="cover"
+          src="images/books/hellbent.webp"
+          alt="Hellbent by Gregg Hurwitz"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Steve Jobs" data-author="Walter Isaacson">
+      <img
+          class="cover"
+          src="images/books/jobs.webp"
+          alt="Steve Jobs by Walter Isaacson"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="White King" data-author="Juan Gómez-Jurado">
+      <img
+          class="cover"
+          src="images/books/white_king.webp"
+          alt="White King by Juan Gómez-Jurado"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Why We Sleep" data-author="Matthew Walker">
+      <img
+          class="cover"
+          src="images/books/sleep.webp"
+          alt="Why We Sleep by Matthew Walker"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Apple in China" data-author="Patrick McGee">
+      <img
+          class="cover"
+          src="images/books/apple_in_china.webp"
+          alt="Apple in China by Patrick McGee"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="I Am Pilgrim" data-author="Terry Hayes">
+      <img
+          class="cover"
+          src="images/books/pilgrim.webp"
+          alt="I Am Pilgrim by Terry Hayes"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="The Nowhere Man" data-author="Gregg Hurwitz">
+      <img
+          class="cover"
+          src="images/books/nowhere_man.webp"
+          alt="The Nowhere Man by Gregg Hurwitz"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="The Death of Kings" data-author="Conn Iggulden">
+      <img
+          class="cover"
+          src="images/books/death_of_kings.webp"
+          alt="The Death of Kings by Conn Iggulden"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Hiding Mengele" data-author="Betina Anton">
+      <img
+          class="cover"
+          src="images/books/mengele.webp"
+          alt="Hiding Mengele by Betina Anton"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="The Second Sleep" data-author="Robert Harris">
+      <img
+          class="cover"
+          src="images/books/second_sleep.webp"
+          alt="The Second Sleep by Robert Harris"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Code Name: Pale Horse" data-author="Scott Pelley">
+      <img
+          class="cover"
+          src="images/books/pale_horse.webp"
+          alt="Code Name: Pale Horse by Scott Pelley"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Why So Serious?" data-author="Mike Singer">
+      <img
+          class="cover"
+          src="images/books/serious.webp"
+          alt="Why So Serious? by Mike Singer"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Out of the Dark" data-author="Gregg Hurwitz">
+      <img
+          class="cover"
+          src="images/books/out_of_the_dark.webp"
+          alt="Out of the Dark by Gregg Hurwitz"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Tyrant" data-author="Conn Iggulden">
+      <img
+          class="cover"
+          src="images/books/tyrant.webp"
+          alt="Tyrant by Conn Iggulden"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Death's End" data-author="Cixin Liu">
+      <img
+          class="cover"
+          src="images/books/death_end.webp"
+          alt="Death's End by Cixin Liu"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Ikebana" data-author="Yuji Ueno">
+      <img
+          class="cover"
+          src="images/books/ikebana.webp"
+          alt="Ikebana by Yuji Ueno"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Field of Swords" data-author="Conn Iggulden">
+      <img
+          class="cover"
+          src="images/books/field_of_sowrds.webp"
+          alt="Field of Swords by Conn Iggulden"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Tinker, Tailor, Soldier, Spy" data-author="John le Carré">
+      <img
+          class="cover"
+          src="images/books/tinker.webp"
+          alt="Tinker, Tailor, Soldier, Spy by John le Carré"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="The Odessa File" data-author="Frederick Forsyth">
+      <img
+          class="cover"
+          src="images/books/odessa.webp"
+          alt="The Odessa File by Frederick Forsyth"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="More Everything Forever" data-author="Adam Becker">
+      <img
+          class="cover"
+          src="images/books/more_everything.webp"
+          alt="More Everything Forever by Adam Becker"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="The Gods of War" data-author="Conn Iggulden">
+      <img
+          class="cover"
+          src="images/books/gods_of_war.webp"
+          alt="The Gods of War by Conn Iggulden"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Codename Villanelle" data-author="Luke Jennings">
+      <img
+          class="cover"
+          src="images/books/villanelle.webp"
+          alt="Codename Villanelle by Luke Jennings"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Belt and Road" data-author="Bruno Maçães">
+      <img
+          class="cover"
+          src="images/books/beltroad.webp"
+          alt="Belt and Road by Bruno Maçães"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Breakneck" data-author="Dan Wang">
+      <img
+          class="cover"
+          src="images/books/breakneck.webp"
+          alt="Breakneck by Dan Wang"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Khufu's Wisdom" data-author="Naguib Mahfouz">
+      <img
+          class="cover"
+          src="images/books/khufu.webp"
+          alt="Khufu's Wisdom by Naguib Mahfouz"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Contrary Notions" data-author="Michael Parenti">
+      <img
+          class="cover"
+          src="images/books/notions.webp"
+          alt="Contrary Notions by Michael Parenti"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="The Blood of Gods" data-author="Conn Iggulden">
+      <img
+          class="cover"
+          src="images/books/blood_of_gods.webp"
+          alt="The Blood of Gods by Conn Iggulden"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Brady vs. Belichick" data-author="Gary Myers">
+      <img
+          class="cover"
+          src="images/books/bradybelichick.webp"
+          alt="Brady vs. Belichick by Gary Myers"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="The Men Who Raised the Bar" data-author="Chris Waters">
+      <img
+          class="cover"
+          src="images/books/men_raised_bar.webp"
+          alt="The Men Who Raised the Bar by Chris Waters"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="The Horses of St. Mark's" data-author="Charles Freeman">
+      <img
+          class="cover"
+          src="images/books/stmarks.webp"
+          alt="The Horses of St. Mark's by Charles Freeman"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="The Song of Achilles" data-author="Madeline Miller">
+      <img
+          class="cover"
+          src="images/books/achilles.webp"
+          alt="The Song of Achilles by Madeline Miller"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+    <div class="book" data-title="The Safekeep" data-author="Yael van der Wouden">
+        <img
+            class="cover"
+            src="images/books/safekeep.webp"
+            alt="The Safekeep by Yael van der Wouden"
+            width="150"
+            height="225"
+            loading="lazy"
+            decoding="async"
+        />
+  </div>
+      </div>
+    </section>
+
+    <section data-year="2024" data-total="40" aria-label="2024 books">
+      <h2 class="year-head">2024 <span class="count">40 books</span></h2>
+      <div class="bookshelf">
+<div class="book" data-title="The Red Queen" data-author="Juan Gómez-Jurado">
+      <img
+          class="cover"
+          src="images/books/redqueen.webp"
+          alt="The Red Queen by Juan Gómez-Jurado"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="The Trading Game" data-author="Gary Stevenson">
+      <img
+          class="cover"
+          src="images/books/trading_game.webp"
+          alt="The Trading Game by Gary Stevenson"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Bespoke" data-author="Richard Anderson">
+      <img
+          class="cover"
+          src="images/books/bespoke.webp"
+          alt="Bespoke by Richard Anderson"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Shadow of the Wind" data-author="Carlos Ruiz Zafón">
+      <img
+          class="cover"
+          src="images/books/shadow_wind.webp"
+          alt="Shadow of the Wind by Carlos Ruiz Zafón"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Black Wolf" data-author="Juan Gómez-Jurado">
+      <img
+          class="cover"
+          src="images/books/black_wolf.webp"
+          alt="Black Wolf by Juan Gómez-Jurado"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Underground Empire" data-author="Henry Farrell">
+      <img
+          class="cover"
+          src="images/books/underground_empire.webp"
+          alt="Underground Empire by Henry Farrell"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="A Man in Full" data-author="Tom Wolfe">
+      <img
+          class="cover"
+          src="images/books/man_in_full.webp"
+          alt="A Man in Full by Tom Wolfe"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Number Go Up" data-author="Zeke Faux">
+      <img
+          class="cover"
+          src="images/books/number_go_up.webp"
+          alt="Number Go Up by Zeke Faux"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Three-Body Problem" data-author="Cixin Liu">
+      <img
+          class="cover"
+          src="images/books/threebody.webp"
+          alt="Three-Body Problem by Cixin Liu"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Akhenaten" data-author="Naguib Mahfouz">
+      <img
+          class="cover"
+          src="images/books/akhenaten.webp"
+          alt="Akhenaten by Naguib Mahfouz"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Total Chaos" data-author="Jean-Claude Izzo">
+      <img
+          class="cover"
+          src="images/books/total_chaos.webp"
+          alt="Total Chaos by Jean-Claude Izzo"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Technofeudalism" data-author="Yanis Varoufakis">
+      <img
+          class="cover"
+          src="images/books/techno.webp"
+          alt="Technofeudalism by Yanis Varoufakis"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Growth Delusion" data-author="David Pilling">
+      <img
+          class="cover"
+          src="images/books/growth_delusion.webp"
+          alt="Growth Delusion by David Pilling"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="The Dorito Effect" data-author="Mark Schatzker">
+      <img
+          class="cover"
+          src="images/books/dorito_effect.webp"
+          alt="The Dorito Effect by Mark Schatzker"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Ultra-Processed People" data-author="Chris van Tulleken">
+      <img
+          class="cover"
+          src="images/books/upp.webp"
+          alt="Ultra-Processed People by Chris van Tulleken"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Body by Science" data-author="Doug McGuff">
+      <img
+          class="cover"
+          src="images/books/body_by_science.webp"
+          alt="Body by Science by Doug McGuff"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Cathedral of the Sea" data-author="Ildefonso Falcones">
+      <img
+          class="cover"
+          src="images/books/cathedral.webp"
+          alt="Cathedral of the Sea by Ildefonso Falcones"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Pay Any Price" data-author="James Risen">
+      <img
+          class="cover"
+          src="images/books/pay_any_price.webp"
+          alt="Pay Any Price by James Risen"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Evil Paradises" data-author="Mike Davis">
+      <img
+          class="cover"
+          src="images/books/evil_paradises.webp"
+          alt="Evil Paradises by Mike Davis"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Wizard of Earthsea" data-author="Ursula K. Le Guin">
+      <img
+          class="cover"
+          src="images/books/earthsea.webp"
+          alt="Wizard of Earthsea by Ursula K. Le Guin"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Tombs of Atuan" data-author="Ursula K. Le Guin">
+      <img
+          class="cover"
+          src="images/books/tuan.webp"
+          alt="Tombs of Atuan by Ursula K. Le Guin"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Farthest Shore" data-author="Ursula K. Le Guin">
+      <img
+          class="cover"
+          src="images/books/shore.webp"
+          alt="Farthest Shore by Ursula K. Le Guin"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Ketone Power" data-author="Cristian Vlad Zot">
+      <img
+          class="cover"
+          src="images/books/ketone.webp"
+          alt="Ketone Power by Cristian Vlad Zot"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="War Made Invisible" data-author="Norman Solomon">
+      <img
+          class="cover"
+          src="images/books/war_invisible.webp"
+          alt="War Made Invisible by Norman Solomon"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Last Lighthouse Keeper" data-author="John Cook with Jon Bauer">
+      <img
+          class="cover"
+          src="images/books/lighthouse_keeper.webp"
+          alt="Last Lighthouse Keeper by John Cook with Jon Bauer"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Tehanu" data-author="Ursula K. Le Guin">
+      <img
+          class="cover"
+          src="images/books/tehanu.webp"
+          alt="Tehanu by Ursula K. Le Guin"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Tales from Earthsea" data-author="Ursula K. Le Guin">
+      <img
+          class="cover"
+          src="images/books/tales_earthsea.webp"
+          alt="Tales from Earthsea by Ursula K. Le Guin"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Other Wind" data-author="Ursula K. Le Guin">
+      <img
+          class="cover"
+          src="images/books/other_wind.webp"
+          alt="Other Wind by Ursula K. Le Guin"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Captain Blood" data-author="Rafael Sabatini">
+      <img
+          class="cover"
+          src="images/books/cap_blood.webp"
+          alt="Captain Blood by Rafael Sabatini"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="The Why Is Everything" data-author="Michael Silver">
+      <img
+          class="cover"
+          src="images/books/the_why_is.webp"
+          alt="The Why Is Everything by Michael Silver"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="End of the Line" data-author="Charles Clover">
+      <img
+          class="cover"
+          src="images/books/the_end_of.webp"
+          alt="End of the Line by Charles Clover"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Man Who Knew Infinity" data-author="Robert Kanigel">
+      <img
+          class="cover"
+          src="images/books/man_infinity.webp"
+          alt="Man Who Knew Infinity by Robert Kanigel"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Flash Boys" data-author="Michael Lewis">
+      <img
+          class="cover"
+          src="images/books/flash_boys.webp"
+          alt="Flash Boys by Michael Lewis"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Dark Pools" data-author="Scott Patterson">
+      <img
+          class="cover"
+          src="images/books/dark_pools.webp"
+          alt="Dark Pools by Scott Patterson"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="How to Read a Suit" data-author="Lydia Edwards">
+      <img
+          class="cover"
+          src="images/books/read_suit.webp"
+          alt="How to Read a Suit by Lydia Edwards"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="The Oval World" data-author="Tony Collins">
+      <img
+          class="cover"
+          src="images/books/oval_world.webp"
+          alt="The Oval World by Tony Collins"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Base Nation" data-author="David Vine">
+      <img
+          class="cover"
+          src="images/books/base_nation.webp"
+          alt="Base Nation by David Vine"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Gentlemen's Clubs of London" data-author="Anthony Lejeune">
+      <img
+          class="cover"
+          src="images/books/clubs.webp"
+          alt="Gentlemen's Clubs of London by Anthony Lejeune"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Fire in Babylon" data-author="Simon Lister">
+      <img
+          class="cover"
+          src="images/books/fire_babylon.webp"
+          alt="Fire in Babylon by Simon Lister"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Buster Keaton" data-author="Edward McPherson">
+      <img
+          class="cover"
+          src="images/books/buster_keaton.webp"
+          alt="Buster Keaton by Edward McPherson"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+      </div>
+    </section>
+
+    <section data-year="2023" data-total="45" aria-label="2023 books">
+      <h2 class="year-head">2023 <span class="count">45 books</span></h2>
+      <div class="bookshelf">
+<div class="book" data-title="No Country for Old Men" data-author="Cormac McCarthy">
+      <img
+          class="cover"
+          src="images/books/no-country-for-old-men.webp"
+          alt="No Country for Old Men by Cormac McCarthy"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Julian" data-author="Gore Vidal">
+      <img
+          class="cover"
+          src="images/books/julian.webp"
+          alt="Julian by Gore Vidal"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Perfume" data-author="Patrick Süskind">
+      <img
+          class="cover"
+          src="images/books/perfume.webp"
+          alt="Perfume by Patrick Süskind"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Ghost Empire" data-author="Richard Fidler">
+      <img
+          class="cover"
+          src="images/books/Ghost-Empire.webp"
+          alt="Ghost Empire by Richard Fidler"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Strolling Through Istanbul" data-author="John Freely">
+      <img
+          class="cover"
+          src="images/books/strolling_istanbul.webp"
+          alt="Strolling Through Istanbul by John Freely"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Architect's Apprentice" data-author="Elif Shafak">
+      <img
+          class="cover"
+          src="images/books/arch_apprentice.webp"
+          alt="Architect's Apprentice by Elif Shafak"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Chip War" data-author="Chris Miller">
+      <img
+          class="cover"
+          src="images/books/chip_war.webp"
+          alt="Chip War by Chris Miller"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Shock Doctrine" data-author="Naomi Klein">
+      <img
+          class="cover"
+          src="images/books/shock_doctrine.webp"
+          alt="Shock Doctrine by Naomi Klein"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Act of Oblivion" data-author="Robert Harris">
+      <img
+          class="cover"
+          src="images/books/oblivion.webp"
+          alt="Act of Oblivion by Robert Harris"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Last Great Siege 1453" data-author="Roger Crowley">
+      <img
+          class="cover"
+          src="images/books/siege.webp"
+          alt="Last Great Siege 1453 by Roger Crowley"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Flying Blind" data-author="Peter Robison">
+      <img
+          class="cover"
+          src="images/books/flying_blind.webp"
+          alt="Flying Blind by Peter Robison"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Heat" data-author="Jeff Goodell">
+      <img
+          class="cover"
+          src="images/books/heat.webp"
+          alt="Heat by Jeff Goodell"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Breakfast with Seneca" data-author="David Fideler">
+      <img
+          class="cover"
+          src="images/books/breakfast_seneca.webp"
+          alt="Breakfast with Seneca by David Fideler"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Sheen on the Silk" data-author="Anne Perry">
+      <img
+          class="cover"
+          src="images/books/sheen_silk.webp"
+          alt="Sheen on the Silk by Anne Perry"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Pillars of the Earth" data-author="Ken Follett">
+      <img
+          class="cover"
+          src="images/books/pillars_earth.webp"
+          alt="Pillars of the Earth by Ken Follett"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Lords of Easy Money" data-author="Christopher Leonard">
+      <img
+          class="cover"
+          src="images/books/lords_easy.webp"
+          alt="Lords of Easy Money by Christopher Leonard"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Snowden Files" data-author="Luke Harding">
+      <img
+          class="cover"
+          src="images/books/snowden.webp"
+          alt="Snowden Files by Luke Harding"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Ashes of London" data-author="Andrew Taylor">
+      <img
+          class="cover"
+          src="images/books/ashes_london.webp"
+          alt="Ashes of London by Andrew Taylor"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Practicing Stoic" data-author="Ward Farnsworth">
+      <img
+          class="cover"
+          src="images/books/practicing_stoic.webp"
+          alt="Practicing Stoic by Ward Farnsworth"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Rise of Carry" data-author="Kevin Coldiron">
+      <img
+          class="cover"
+          src="images/books/carry.webp"
+          alt="Rise of Carry by Kevin Coldiron"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+
+  <div class="book" data-title="Breath" data-author="James Nestor">
+      <img
+          class="cover"
+          src="images/books/breath.webp"
+          alt="Breath by James Nestor"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Water Will Come" data-author="Jeff Goodell">
+      <img
+          class="cover"
+          src="images/books/water_come.webp"
+          alt="Water Will Come by Jeff Goodell"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Siege" data-author="Jack Hight">
+      <img
+          class="cover"
+          src="images/books/siege_jh.webp"
+          alt="Siege by Jack Hight"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Eye of the Needle" data-author="Ken Follett">
+      <img
+          class="cover"
+          src="images/books/needle.webp"
+          alt="Eye of the Needle by Ken Follett"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Slow Horses" data-author="Mick Herron">
+      <img
+          class="cover"
+          src="images/books/slow_horses.webp"
+          alt="Slow Horses by Mick Herron"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Sandworm" data-author="Andy Greenberg">
+      <img
+          class="cover"
+          src="images/books/sandworm.webp"
+          alt="Sandworm by Andy Greenberg"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Byzantium Early Centuries" data-author="John Julius Norwich">
+      <img
+          class="cover"
+          src="images/books/byz1.webp"
+          alt="Byzantium Early Centuries by John Julius Norwich"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Byzantium The Apogee" data-author="John Julius Norwich">
+      <img
+          class="cover"
+          src="images/books/byz2.webp"
+          alt="Byzantium The Apogee by John Julius Norwich"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Byzantium Decline and Fall" data-author="John Julius Norwich">
+      <img
+          class="cover"
+          src="images/books/byz3.webp"
+          alt="Byzantium Decline and Fall by John Julius Norwich"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="An Officer and a Spy" data-author="Robert Harris">
+      <img
+          class="cover"
+          src="images/books/officer_spy.webp"
+          alt="An Officer and a Spy by Robert Harris"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Constantinople" data-author="Isaac Asimov">
+      <img
+          class="cover"
+          src="images/books/constantinople.webp"
+          alt="Constantinople by Isaac Asimov"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Bullet Train" data-author="Kotaro Isaka">
+      <img
+          class="cover"
+          src="images/books/bullet_train.webp"
+          alt="Bullet Train by Kotaro Isaka"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Newton and the Counterfeiter" data-author="Thomas Levenson">
+      <img
+          class="cover"
+          src="images/books/newton_counterfeiter.webp"
+          alt="Newton and the Counterfeiter by Thomas Levenson"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Fire Court" data-author="Andrew Taylor">
+      <img
+          class="cover"
+          src="images/books/fire_court.webp"
+          alt="Fire Court by Andrew Taylor"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="American Rascal" data-author="Greg Steinmetz">
+      <img
+          class="cover"
+          src="images/books/american_rascal.webp"
+          alt="American Rascal by Greg Steinmetz"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Wodehouse At the Wicket" data-author="P. G. Wodehouse">
+      <img
+          class="cover"
+          src="images/books/wodehouse_cricket.webp"
+          alt="Wodehouse At the Wicket by P. G. Wodehouse"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Vertical" data-author="Stephen Graham">
+      <img
+          class="cover"
+          src="images/books/vertical.webp"
+          alt="Vertical by Stephen Graham"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Dressing the Man" data-author="Alan Flusser">
+      <img
+          class="cover"
+          src="images/books/dressing_man.webp"
+          alt="Dressing the Man by Alan Flusser"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="A Year in Provence" data-author="Peter Mayle">
+      <img
+          class="cover"
+          src="images/books/provence.webp"
+          alt="A Year in Provence by Peter Mayle"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Dark Mirror" data-author="Barton Gellman">
+      <img
+          class="cover"
+          src="images/books/dark_mirror.webp"
+          alt="Dark Mirror by Barton Gellman"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Sultan of Byzantium" data-author="Selçuk Altun">
+      <img
+          class="cover"
+          src="images/books/sultan_byz.webp"
+          alt="Sultan of Byzantium by Selçuk Altun"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Man Without a Face" data-author="Masha Gessen">
+      <img
+          class="cover"
+          src="images/books/man_face.webp"
+          alt="Man Without a Face by Masha Gessen"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Amritsar" data-author="Mark Tully and Satish Jacob">
+      <img
+          class="cover"
+          src="images/books/amritsar.webp"
+          alt="Amritsar by Mark Tully and Satish Jacob"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Les Misérables" data-author="Victor Hugo">
+      <img
+          class="cover"
+          src="images/books/lemiserab.webp"
+          alt="Les Misérables by Victor Hugo"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+  <div class="book" data-title="Shinjū" data-author="Laura Joh Rowland">
+      <img
+          class="cover"
+          src="images/books/shinju.webp"
+          alt="Shinjū by Laura Joh Rowland"
+          width="150"
+          height="225"
+          loading="lazy"
+          decoding="async"
+      />
+  </div>
+      </div>
+    </section>
+      </div>
     </main>
-
     <footer class="site-footer">
       <a href="vellum.html">vellum</a>
       <span class="sep">·</span>
@@ -103,370 +1924,8 @@
       <span class="sep">·</span>
       <a href="/">pchaganti</a>
     </footer>
-
-    <script src="books/years.js?v=1"></script>
-    <script src="scripts/biblio.js?v=1"></script>
-    <script>
-      const years = window.SHELF_YEARS;
-      // From scripts/biblio.js. Aliases, not a redeclare: the shared helpers
-      // are globals there, so a const of the same name stops this script.
-      const fold = window.biblioFold || ((text) => text);
-      const surnameOf = window.biblioSurnameOf || ((text) => text);
-
-      // Below 641px the bar is hidden, so a phone has nothing to search or
-      // filter with. Every year is laid out in order there instead of one at a
-      // time: without the year buttons there would be no way to reach the rest.
-      const phoneQuery = window.matchMedia("(max-width: 640px)");
-
-      const container = document.getElementById("books-container");
-      const yearNav = document.getElementById("yearNav");
-      const searchBox = document.getElementById("searchBox");
-      const noResults = document.getElementById("noResults");
-      const shelfCount = document.getElementById("shelfCount");
-      const authorSelect = document.getElementById("authorSelect");
-      const shelfNote = document.getElementById("shelfNote");
-      const noteName = document.getElementById("noteName");
-      const noteCount = document.getElementById("noteCount");
-
-      let activeYear = years[0];
-      let totalBooks = 0;
-      let query = "";
-      let compactQuery = "";
-      let activeLetter = "";
-      let activeAuthor = "";
-
-      async function loadBooks() {
-        if (!Array.isArray(years) || years.length === 0) {
-          container.innerHTML =
-            '<p class="loading" role="alert">Could not load the shelf. Reload the page.</p>';
-          return;
-        }
-        container.innerHTML =
-          '<p class="loading" role="status">Loading books…</p>';
-        yearNav.innerHTML = "";
-
-        years.forEach((year, index) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "year-btn";
-          btn.textContent = year;
-          btn.setAttribute("aria-pressed", String(index === 0));
-          if (index === 0) btn.classList.add("active");
-          btn.addEventListener("click", () => filterByYear(year));
-          yearNav.appendChild(btn);
-        });
-
-        let total = 0;
-        let failed = false;
-
-        // Fetch every year at once rather than waiting for each in turn, then
-        // append them in order so the shelf still opens on the newest year.
-        const fragments = await Promise.all(
-          years.map(async (year) => {
-            try {
-              const response = await fetch(`books/${year}.html`);
-              if (!response.ok) throw new Error(response.status);
-              return { year, html: await response.text() };
-            } catch (error) {
-              console.error(`Error loading ${year}:`, error);
-              failed = true;
-              return { year, html: null };
-            }
-          })
-        );
-        for (const { year, html } of fragments) {
-          if (html !== null) {
-            const yearSection = document.createElement("section");
-            yearSection.dataset.year = year;
-            // Only the newest year is shown; the rest wait for their button.
-            // A phone has no buttons, so it gets them all.
-            yearSection.style.display =
-              phoneQuery.matches || year === years[0] ? "block" : "none";
-
-            yearSection.insertAdjacentHTML("beforeend", html);
-            const bookCount = yearSection.querySelectorAll(".book").length;
-            yearSection.dataset.total = String(bookCount);
-            total += bookCount;
-
-            const yearHeader = document.createElement("h2");
-            yearHeader.className = "year-head";
-            yearHeader.textContent = year;
-            const countSpan = document.createElement("span");
-            countSpan.className = "count";
-            countSpan.textContent = `${bookCount} book${bookCount === 1 ? "" : "s"}`;
-            yearHeader.appendChild(countSpan);
-
-            yearSection.insertBefore(yearHeader, yearSection.firstChild);
-            container.appendChild(yearSection);
-          }
-        }
-
-        if (failed) {
-          const note = document.createElement("p");
-          note.className = "loading";
-          note.setAttribute("role", "alert");
-          note.textContent = "A year could not be loaded. Reload the page.";
-          container.insertBefore(note, container.firstChild);
-        }
-
-        totalBooks = total;
-        shelfCount.textContent = `${total} book${total === 1 ? "" : "s"}`;
-        container.querySelector(".loading")?.remove();
-
-        // Only letters that actually have books become options, so choosing
-        // one never lands on an empty shelf.
-        const initials = new Set();
-        container.querySelectorAll(".book").forEach((book) => {
-          const initial = initialOf(book);
-          if (initial) initials.add(initial);
-        });
-        [...initials].sort().forEach((letter) => {
-          const option = document.createElement("option");
-          option.value = letter;
-          // Named, not just the letter: a lone "H" beside dimmed years
-          // says nothing about what it filters.
-          option.textContent = `Author ${letter}`;
-          authorSelect.appendChild(option);
-        });
-
-        restoreFromUrl();
-      }
-
-      document.addEventListener("DOMContentLoaded", loadBooks);
-
-      function filterByYear(year) {
-        if (query || activeLetter || activeAuthor) return;
-        activeYear = year;
-
-        yearNav.querySelectorAll(".year-btn").forEach((btn) => {
-          const on = btn.textContent === year;
-          btn.classList.toggle("active", on);
-          btn.setAttribute("aria-pressed", String(on));
-        });
-
-        applyFilter();
-      }
-
-      // Initials are written with dots, and readers type them without: the
-      // query and the fields are also compared with punctuation and spacing
-      // removed, so "p g wodehouse" and "P.G. Wodehouse" both land.
-      const compact = (text) => text.replace(/[^a-z0-9]+/g, "");
-
-      function initialOf(book) {
-        const surname = fold(surnameOf(book.dataset.author || ""));
-        return surname ? surname[0].toUpperCase() : "";
-      }
-
-      function syncYearNav() {
-        const filtering = Boolean(query || activeLetter || activeAuthor);
-        yearNav.classList.toggle("searching", filtering);
-        yearNav.querySelectorAll(".year-btn").forEach((btn) => {
-          const on = !filtering && btn.textContent === activeYear;
-          btn.classList.toggle("active", on);
-          btn.setAttribute("aria-pressed", String(on));
-        });
-      }
-
-      function searchBooks(value) {
-        query = fold(value.trim());
-        compactQuery = compact(query);
-
-        // Typing is the broader gesture, so it releases an author filter
-        // rather than narrowing it further.
-        if (query && (activeLetter || activeAuthor)) {
-          activeLetter = "";
-          activeAuthor = "";
-          authorSelect.value = "";
-          container.classList.remove("showing-authors");
-        }
-
-        syncYearNav();
-        applyFilter();
-        updateUrl();
-      }
-
-      function filterByAuthor(letter) {
-        activeLetter = letter;
-        activeAuthor = "";
-        // Leaving the view of one writer takes their temporary option with it.
-        authorSelect.querySelectorAll('option[value^="author:"]').forEach((o) => o.remove());
-
-        if (letter) {
-          searchBox.value = "";
-          query = "";
-          compactQuery = "";
-        }
-
-        // The shelf is covers only, so the author has to be named while the
-        // filter is on or a wall of jackets answers nothing.
-        container.classList.toggle("showing-authors", Boolean(letter));
-        syncYearNav();
-        applyFilter();
-        updateUrl();
-      }
-
-      // The initials in the select narrow to a letter; the authors index links
-      // to one writer. That mode rides in the same select, under an "author:"
-      // value, so it can be named, read back and cleared like any other.
-      const authorOption = (name) => `author:${name}`;
-
-      function showAuthor(name) {
-        activeAuthor = name;
-        activeLetter = "";
-
-        // One at a time: following a second author link replaces the option
-        // rather than growing a menu of everyone visited this session.
-        authorSelect.querySelectorAll('option[value^="author:"]').forEach((o) => o.remove());
-
-        if (name) {
-          searchBox.value = "";
-          query = "";
-          compactQuery = "";
-
-          const option = document.createElement("option");
-          option.value = authorOption(name);
-          option.textContent = name;
-          authorSelect.insertBefore(option, authorSelect.options[1] || null);
-          authorSelect.value = option.value;
-        } else {
-          authorSelect.value = "";
-        }
-
-        container.classList.toggle("showing-authors", Boolean(name));
-        syncYearNav();
-        applyFilter();
-        updateUrl();
-      }
-
-      // A link that reproduces a filter should clear itself when the filter
-      // does. Replace, not push: Back belongs to the page you came from, not
-      // to every keystroke you typed here.
-      function updateUrl() {
-        const url = new URL(location.href);
-        if (activeAuthor) url.searchParams.set("author", activeAuthor);
-        else url.searchParams.delete("author");
-        history.replaceState(null, "", url);
-      }
-
-      function restoreFromUrl() {
-        const wanted = new URLSearchParams(location.search).get("author");
-        if (!wanted) return;
-
-        const authors = new Set();
-        container.querySelectorAll(".book").forEach((book) => {
-          if (book.dataset.author) authors.add(book.dataset.author);
-        });
-
-        // Exact first, then folded, so a hand-edited link still lands.
-        const match =
-          [...authors].find((a) => a === wanted) ||
-          [...authors].find((a) => fold(a) === fold(wanted));
-        if (match) showAuthor(match);
-      }
-
-      authorSelect.addEventListener("change", (e) => {
-        const value = e.target.value;
-        if (value.startsWith("author:")) showAuthor(value.slice("author:".length));
-        else filterByAuthor(value);
-      });
-
-      // One pass decides what is visible: the active year when idle,
-      // every matching book across all years while a search is running.
-      function applyFilter() {
-        let matches = 0;
-        const filtering = Boolean(query || activeLetter || activeAuthor);
-
-        document.querySelectorAll("[data-year]").forEach((section) => {
-          const inActiveYear = section.dataset.year === activeYear;
-          let matchCount = 0;
-
-          section.querySelectorAll(".book").forEach((book) => {
-            const title = fold(book.dataset.title || "");
-            const author = fold(book.dataset.author || "");
-            const textHit =
-              !query ||
-              title.includes(query) ||
-              author.includes(query) ||
-              (compactQuery.length > 1 &&
-                (compact(title).includes(compactQuery) ||
-                  compact(author).includes(compactQuery)));
-            const letterHit = !activeLetter || initialOf(book) === activeLetter;
-            const nameHit = !activeAuthor || book.dataset.author === activeAuthor;
-            const hit = textHit && letterHit && nameHit;
-            book.style.display = hit ? "block" : "none";
-            if (hit) matchCount++;
-          });
-
-          section.style.display = filtering
-            ? matchCount > 0
-              ? "block"
-              : "none"
-            : phoneQuery.matches || inActiveYear
-              ? "block"
-              : "none";
-
-          // The year heading counts what is on screen. While a filter is on
-          // that is the subset, not the year: a heading reading 59 under a
-          // note reading 7 books is the kind of wrong a reader trusts.
-          const yearCount = section.querySelector(".year-head .count");
-          if (yearCount) {
-            const shown = filtering ? matchCount : Number(section.dataset.total || 0);
-            yearCount.textContent = `${shown} book${shown === 1 ? "" : "s"}`;
-          }
-
-          matches += matchCount;
-        });
-
-        // A link can drop a reader mid-shelf without saying whose shelf it is,
-        // so while one writer is in view the page says so and offers the way
-        // back to the full index.
-        shelfNote.hidden = !activeAuthor;
-        if (activeAuthor) {
-          noteName.textContent = activeAuthor;
-          noteCount.textContent = `${matches} book${matches === 1 ? "" : "s"}`;
-        }
-
-        // While a filter is on, the masthead counts what is showing, with
-        // the whole shelf after an "of" so the number has a scale.
-        shelfCount.textContent = filtering
-          ? `${matches} of ${totalBooks} book${totalBooks === 1 ? "" : "s"}`
-          : `${totalBooks} book${totalBooks === 1 ? "" : "s"}`;
-
-        noResults.hidden = !filtering || matches > 0;
-        noResults.textContent = activeLetter
-          ? `No books by an author whose surname starts with ${activeLetter}.`
-          : activeAuthor
-            ? `No books by ${activeAuthor}.`
-            : "No books match that search.";
-      }
-
-      // Crossing the breakpoint (rotate a tablet, resize a window) changes
-      // what the shelf should show. Without this, shrinking to phone width
-      // hides the year controls but leaves only the active year on screen.
-      if (phoneQuery.addEventListener) {
-        phoneQuery.addEventListener("change", applyFilter);
-      }
-
-      searchBox.addEventListener("input", (e) => searchBooks(e.target.value));
-      searchBox.addEventListener("search", (e) => {
-        if (!e.target.value) searchBooks("");
-      });
-
-      // "/" jumps into the search box, Escape empties it
-      document.addEventListener("keydown", (e) => {
-        if (e.metaKey || e.ctrlKey || e.altKey) return;
-        // The field is not on the page below 641px.
-        if (phoneQuery.matches) return;
-
-        if (e.key === "/" && document.activeElement !== searchBox) {
-          e.preventDefault();
-          searchBox.focus();
-        } else if (e.key === "Escape" && document.activeElement === searchBox) {
-          searchBox.value = "";
-          searchBooks("");
-          searchBox.blur();
-        }
-      });
-    </script>
+    <script src="books/years.js?v=2"></script>
+    <script src="scripts/biblio.js?v=2"></script>
+    <script src="scripts/shelf.js?v=2"></script>
   </body>
 </html>

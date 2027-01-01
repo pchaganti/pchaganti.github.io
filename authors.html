@@ -3,15 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Every author on Prabhakar Chaganti's shelf, filed by surname, with the books of theirs that are here."
-    />
+    <meta name="description" content="Every author on Prabhakar Chaganti's shelf, filed by surname, with the books of theirs that are here." />
     <meta property="og:title" content="Authors" />
-    <meta
-      property="og:description"
-      content="Every author on the shelf, filed by surname, with the books of theirs that are here."
-    />
+    <meta property="og:description" content="Every author on Prabhakar Chaganti's shelf, filed by surname, with the books of theirs that are here." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://pchaganti.github.io/authors.html" />
     <meta property="og:site_name" content="pchaganti" />
@@ -24,18 +18,13 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121211" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" sizes="192x192" href="/images/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles/vellum.css?v=1" />
-    <link rel="stylesheet" href="styles/biblio.css?v=1" />
+    <link rel="preload" href="fonts/newsreader-latin-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles/fonts.css?v=1" />
+    <link rel="stylesheet" href="styles/vellum.css?v=2" />
+    <link rel="stylesheet" href="styles/biblio.css?v=2" />
     <title>Authors</title>
     <link rel="canonical" href="https://pchaganti.github.io/authors.html" />
   </head>
-
   <body>
     <header class="topbar">
       <div class="topbar-inner">
@@ -47,29 +36,753 @@
         </nav>
       </div>
     </header>
-
     <main class="shelf">
       <header class="masthead">
         <h1>Authors</h1>
-        <p class="mast-meta"><span class="count" id="authorCount"></span></p>
+        <p class="mast-meta"><span class="count" id="authorCount" role="status" aria-live="polite" aria-atomic="true">145 authors</span></p>
       </header>
-
       <p class="quote">
         Every writer on the shelf, and what of theirs is here.
         <span class="who">Filed by surname</span>
       </p>
-
-      <nav class="authors-bar" id="letterNav" aria-label="Jump to a letter"></nav>
-
-      <div id="authors-container">
-        <p class="loading" role="status">Loading authors…</p>
+      <div class="authors-toolbar">
+        <label class="sr-only" for="authorSearch">Search authors or book titles</label>
+        <input type="search" id="authorSearch" class="search-box" placeholder="Search authors and titles" autocomplete="off" spellcheck="false" />
+        <nav class="authors-bar" id="letterNav" aria-label="Jump to a letter"></nav>
       </div>
+      <p id="noAuthorResults" role="status" hidden></p>
+      <div id="authors-container">
+    <section class="author-letter" id="letter-A" aria-label="Authors beginning with A">
+      <h2>A</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Sel%C3%A7uk%20Altun">Selçuk Altun</a>
+            <span class="author-works"><span class="work">Sultan of Byzantium <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Richard%20Anderson">Richard Anderson</a>
+            <span class="author-works"><span class="work">Bespoke <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Betina%20Anton">Betina Anton</a>
+            <span class="author-works"><span class="work">Hiding Mengele <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Isaac%20Asimov">Isaac Asimov</a>
+            <span class="author-works"><span class="work">Constantinople <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Yukito%20Ayatsuji">Yukito Ayatsuji</a>
+            <span class="author-works"><span class="work">The Decagon House Murders <span class="work-year">2026</span></span></span>
+          </li>
+      </ul>
+    </section>
 
-      <noscript>
-        <p class="loading">This page reads the shelf, so it needs JavaScript.</p>
-      </noscript>
+    <section class="author-letter" id="letter-B" aria-label="Authors beginning with B">
+      <h2>B</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Malcolm%20Balen">Malcolm Balen</a>
+            <span class="author-works"><span class="work">A Very English Deceit <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Adam%20Becker">Adam Becker</a>
+            <span class="author-works"><span class="work">More Everything Forever <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=John%20Burdett">John Burdett</a>
+            <span class="author-works"><span class="work">The Last Six Million Seconds <span class="work-year">2025</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-C" aria-label="Authors beginning with C">
+      <h2>C</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Sally%20Carson">Sally Carson</a>
+            <span class="author-works"><span class="work">Crooked Cross <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Arthur%20C.%20Clarke">Arthur C. Clarke</a>
+            <span class="author-works"><span class="work">Rendezvous with Rama <span class="work-year">2026</span></span> · <span class="work">The Fountains of Paradise <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Charles%20Clover">Charles Clover</a>
+            <span class="author-works"><span class="work">End of the Line <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Kevin%20Coldiron">Kevin Coldiron</a>
+            <span class="author-works"><span class="work">Rise of Carry <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Tony%20Collins">Tony Collins</a>
+            <span class="author-works"><span class="work">The Oval World <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Wilkie%20Collins">Wilkie Collins</a>
+            <span class="author-works"><span class="work">The Moonstone <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=John%20Cook%20with%20Jon%20Bauer">John Cook with Jon Bauer</a>
+            <span class="author-works"><span class="work">Last Lighthouse Keeper <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Roger%20Crowley">Roger Crowley</a>
+            <span class="author-works"><span class="work">Last Great Siege 1453 <span class="work-year">2023</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-D" aria-label="Authors beginning with D">
+      <h2>D</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Mike%20Davis">Mike Davis</a>
+            <span class="author-works"><span class="work">Evil Paradises <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Yael%20van%20der%20Wouden">Yael van der Wouden</a>
+            <span class="author-works"><span class="work">The Safekeep <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Eva%20Dou">Eva Dou</a>
+            <span class="author-works"><span class="work">House of Huawei <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Alexandre%20Dumas">Alexandre Dumas</a>
+            <span class="author-works"><span class="work">The Count of Monte Cristo <span class="work-year">2025</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-E" aria-label="Authors beginning with E">
+      <h2>E</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Lydia%20Edwards">Lydia Edwards</a>
+            <span class="author-works"><span class="work">How to Read a Suit <span class="work-year">2024</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-F" aria-label="Authors beginning with F">
+      <h2>F</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Ildefonso%20Falcones">Ildefonso Falcones</a>
+            <span class="author-works"><span class="work">Cathedral of the Sea <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Ward%20Farnsworth">Ward Farnsworth</a>
+            <span class="author-works"><span class="work">Practicing Stoic <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Henry%20Farrell">Henry Farrell</a>
+            <span class="author-works"><span class="work">Underground Empire <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Zeke%20Faux">Zeke Faux</a>
+            <span class="author-works"><span class="work">Number Go Up <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=David%20Fideler">David Fideler</a>
+            <span class="author-works"><span class="work">Breakfast with Seneca <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Richard%20Fidler">Richard Fidler</a>
+            <span class="author-works"><span class="work">Ghost Empire <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Alan%20Flusser">Alan Flusser</a>
+            <span class="author-works"><span class="work">Dressing the Man <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Ken%20Follett">Ken Follett</a>
+            <span class="author-works"><span class="work">Eye of the Needle <span class="work-year">2023</span></span> · <span class="work">Pillars of the Earth <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Frederick%20Forsyth">Frederick Forsyth</a>
+            <span class="author-works"><span class="work">The Odessa File <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=John%20Freely">John Freely</a>
+            <span class="author-works"><span class="work">Strolling Through Istanbul <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Charles%20Freeman">Charles Freeman</a>
+            <span class="author-works"><span class="work">The Horses of St. Mark&#x27;s <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=David%20Frith">David Frith</a>
+            <span class="author-works"><span class="work">Bodyline Autopsy <span class="work-year">2025</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-G" aria-label="Authors beginning with G">
+      <h2>G</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=John%20Kenneth%20Galbraith">John Kenneth Galbraith</a>
+            <span class="author-works"><span class="work">A Short History of Financial Euphoria <span class="work-year">2026</span></span> · <span class="work">The Great Crash <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=David%20Gelles">David Gelles</a>
+            <span class="author-works"><span class="work">Dirtbag Billionaire <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Barton%20Gellman">Barton Gellman</a>
+            <span class="author-works"><span class="work">Dark Mirror <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Masha%20Gessen">Masha Gessen</a>
+            <span class="author-works"><span class="work">Man Without a Face <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Jeff%20Goodell">Jeff Goodell</a>
+            <span class="author-works"><span class="work">Heat <span class="work-year">2023</span></span> · <span class="work">Water Will Come <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Juan%20G%C3%B3mez-Jurado">Juan Gómez-Jurado</a>
+            <span class="author-works"><span class="work">White King <span class="work-year">2025</span></span> · <span class="work">Black Wolf <span class="work-year">2024</span></span> · <span class="work">The Red Queen <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Stephen%20Graham">Stephen Graham</a>
+            <span class="author-works"><span class="work">Vertical <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Andy%20Greenberg">Andy Greenberg</a>
+            <span class="author-works"><span class="work">Sandworm <span class="work-year">2023</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-H" aria-label="Authors beginning with H">
+      <h2>H</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Karen%20Hao">Karen Hao</a>
+            <span class="author-works"><span class="work">Empire of AI <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Luke%20Harding">Luke Harding</a>
+            <span class="author-works"><span class="work">Snowden Files <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Robert%20Harris">Robert Harris</a>
+            <span class="author-works"><span class="work">Fatherland <span class="work-year">2025</span></span> · <span class="work">Precipice <span class="work-year">2025</span></span> · <span class="work">The Second Sleep <span class="work-year">2025</span></span> · <span class="work">Act of Oblivion <span class="work-year">2023</span></span> · <span class="work">An Officer and a Spy <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Terry%20Hayes">Terry Hayes</a>
+            <span class="author-works"><span class="work">I Am Pilgrim <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Mick%20Herron">Mick Herron</a>
+            <span class="author-works"><span class="work">Dead Lions <span class="work-year">2026</span></span> · <span class="work">Joe Country <span class="work-year">2026</span></span> · <span class="work">London Rules <span class="work-year">2026</span></span> · <span class="work">Real Tigers <span class="work-year">2026</span></span> · <span class="work">Slough House <span class="work-year">2026</span></span> · <span class="work">Spook Street <span class="work-year">2026</span></span> · <span class="work">Slow Horses <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Jack%20Hight">Jack Hight</a>
+            <span class="author-works"><span class="work">Siege <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Tom%20Hodgkinson">Tom Hodgkinson</a>
+            <span class="author-works"><span class="work">How to Live Like a Stoic <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Antonia%20Hodgson">Antonia Hodgson</a>
+            <span class="author-works"><span class="work">The Raven Scholar <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Thomas%20Hughes">Thomas Hughes</a>
+            <span class="author-works"><span class="work">Tom Brown&#x27;s School Days <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Victor%20Hugo">Victor Hugo</a>
+            <span class="author-works"><span class="work">Les Misérables <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Gregg%20Hurwitz">Gregg Hurwitz</a>
+            <span class="author-works"><span class="work">Antihero <span class="work-year">2026</span></span> · <span class="work">Hellbent <span class="work-year">2025</span></span> · <span class="work">Orphan X <span class="work-year">2025</span></span> · <span class="work">Out of the Dark <span class="work-year">2025</span></span> · <span class="work">The Nowhere Man <span class="work-year">2025</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-I" aria-label="Authors beginning with I">
+      <h2>I</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Conn%20Iggulden">Conn Iggulden</a>
+            <span class="author-works"><span class="work">Field of Swords <span class="work-year">2025</span></span> · <span class="work">Nero <span class="work-year">2025</span></span> · <span class="work">The Blood of Gods <span class="work-year">2025</span></span> · <span class="work">The Death of Kings <span class="work-year">2025</span></span> · <span class="work">The Gates of Rome <span class="work-year">2025</span></span> · <span class="work">The Gods of War <span class="work-year">2025</span></span> · <span class="work">Tyrant <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Walter%20Isaacson">Walter Isaacson</a>
+            <span class="author-works"><span class="work">Steve Jobs <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Kotaro%20Isaka">Kotaro Isaka</a>
+            <span class="author-works"><span class="work">Three Assassins <span class="work-year">2026</span></span> · <span class="work">Bullet Train <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Tomotake%20Ishikawa">Tomotake Ishikawa</a>
+            <span class="author-works"><span class="work">Gray Men <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Jean-Claude%20Izzo">Jean-Claude Izzo</a>
+            <span class="author-works"><span class="work">Total Chaos <span class="work-year">2024</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-J" aria-label="Authors beginning with J">
+      <h2>J</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=P.%20D.%20James">P. D. James</a>
+            <span class="author-works"><span class="work">The Children of Men <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Luke%20Jennings">Luke Jennings</a>
+            <span class="author-works"><span class="work">Codename Villanelle <span class="work-year">2025</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-K" aria-label="Authors beginning with K">
+      <h2>K</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Robert%20Kanigel">Robert Kanigel</a>
+            <span class="author-works"><span class="work">Man Who Knew Infinity <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Yasunari%20Kawabata">Yasunari Kawabata</a>
+            <span class="author-works"><span class="work">The Master of Go <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Patrick%20Radden%20Keefe">Patrick Radden Keefe</a>
+            <span class="author-works"><span class="work">London Falling <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Lars%20Kepler">Lars Kepler</a>
+            <span class="author-works"><span class="work">The Hypnotist <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Naomi%20Klein">Naomi Klein</a>
+            <span class="author-works"><span class="work">Shock Doctrine <span class="work-year">2023</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-L" aria-label="Authors beginning with L">
+      <h2>L</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=John%20le%20Carr%C3%A9">John le Carré</a>
+            <span class="author-works"><span class="work">Tinker, Tailor, Soldier, Spy <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Ursula%20K.%20Le%20Guin">Ursula K. Le Guin</a>
+            <span class="author-works"><span class="work">Farthest Shore <span class="work-year">2024</span></span> · <span class="work">Other Wind <span class="work-year">2024</span></span> · <span class="work">Tales from Earthsea <span class="work-year">2024</span></span> · <span class="work">Tehanu <span class="work-year">2024</span></span> · <span class="work">Tombs of Atuan <span class="work-year">2024</span></span> · <span class="work">Wizard of Earthsea <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Anthony%20Lejeune">Anthony Lejeune</a>
+            <span class="author-works"><span class="work">Gentlemen&#x27;s Clubs of London <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Stanis%C5%82aw%20Lem">Stanisław Lem</a>
+            <span class="author-works"><span class="work">Solaris <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Christopher%20Leonard">Christopher Leonard</a>
+            <span class="author-works"><span class="work">Lords of Easy Money <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Thomas%20Levenson">Thomas Levenson</a>
+            <span class="author-works"><span class="work">Newton and the Counterfeiter <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Michael%20Lewis">Michael Lewis</a>
+            <span class="author-works"><span class="work">Flash Boys <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Simon%20Leys">Simon Leys</a>
+            <span class="author-works"><span class="work">The Death of Napoleon <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Simon%20Lister">Simon Lister</a>
+            <span class="author-works"><span class="work">Fire in Babylon <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Cixin%20Liu">Cixin Liu</a>
+            <span class="author-works"><span class="work">Dark Forest <span class="work-year">2025</span></span> · <span class="work">Death&#x27;s End <span class="work-year">2025</span></span> · <span class="work">Three-Body Problem <span class="work-year">2024</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-M" aria-label="Authors beginning with M">
+      <h2>M</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Bruno%20Ma%C3%A7%C3%A3es">Bruno Maçães</a>
+            <span class="author-works"><span class="work">Belt and Road <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Naguib%20Mahfouz">Naguib Mahfouz</a>
+            <span class="author-works"><span class="work">Khufu&#x27;s Wisdom <span class="work-year">2025</span></span> · <span class="work">Akhenaten <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Sebastian%20Mallaby">Sebastian Mallaby</a>
+            <span class="author-works"><span class="work">The Infinity Machine <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Hilary%20Mantel">Hilary Mantel</a>
+            <span class="author-works"><span class="work">A Place of Greater Safety <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Richard%20Matheson">Richard Matheson</a>
+            <span class="author-works"><span class="work">I Am Legend <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Seich%C5%8D%20Matsumoto">Seichō Matsumoto</a>
+            <span class="author-works"><span class="work">Inspector Imanishi Investigates <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Paolo%20Maurensig">Paolo Maurensig</a>
+            <span class="author-works"><span class="work">The Lüneburg Variation <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Peter%20Mayle">Peter Mayle</a>
+            <span class="author-works"><span class="work">A Year in Provence <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Cormac%20McCarthy">Cormac McCarthy</a>
+            <span class="author-works"><span class="work">No Country for Old Men <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Tom%20McCarthy">Tom McCarthy</a>
+            <span class="author-works"><span class="work">The Rhyl Poster <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Val%20McDermid">Val McDermid</a>
+            <span class="author-works"><span class="work">The Mermaids Singing <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Patrick%20McGee">Patrick McGee</a>
+            <span class="author-works"><span class="work">Apple in China <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Doug%20McGuff">Doug McGuff</a>
+            <span class="author-works"><span class="work">Body by Science <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Edward%20McPherson">Edward McPherson</a>
+            <span class="author-works"><span class="work">Buster Keaton <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Chris%20Miller">Chris Miller</a>
+            <span class="author-works"><span class="work">Chip War <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Madeline%20Miller">Madeline Miller</a>
+            <span class="author-works"><span class="work">The Song of Achilles <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Gary%20Myers">Gary Myers</a>
+            <span class="author-works"><span class="work">Brady vs. Belichick <span class="work-year">2025</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-N" aria-label="Authors beginning with N">
+      <h2>N</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Fuminori%20Nakamura">Fuminori Nakamura</a>
+            <span class="author-works"><span class="work">The Thief <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Jo%20Nesb%C3%B8">Jo Nesbø</a>
+            <span class="author-works"><span class="work">Cockroaches <span class="work-year">2026</span></span> · <span class="work">Devil&#x27;s Star <span class="work-year">2026</span></span> · <span class="work">Killing Moon <span class="work-year">2026</span></span> · <span class="work">Knife <span class="work-year">2026</span></span> · <span class="work">Nemesis <span class="work-year">2026</span></span> · <span class="work">Phantom <span class="work-year">2026</span></span> · <span class="work">Police <span class="work-year">2026</span></span> · <span class="work">Redbreast <span class="work-year">2026</span></span> · <span class="work">The Bat <span class="work-year">2026</span></span> · <span class="work">The Leopard <span class="work-year">2026</span></span> · <span class="work">The Redeemer <span class="work-year">2026</span></span> · <span class="work">The Snowman <span class="work-year">2026</span></span> · <span class="work">Thirst <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=James%20Nestor">James Nestor</a>
+            <span class="author-works"><span class="work">Breath <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=John%20Julius%20Norwich">John Julius Norwich</a>
+            <span class="author-works"><span class="work">Byzantium Decline and Fall <span class="work-year">2023</span></span> · <span class="work">Byzantium Early Centuries <span class="work-year">2023</span></span> · <span class="work">Byzantium The Apogee <span class="work-year">2023</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-O" aria-label="Authors beginning with O">
+      <h2>O</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Akira%20Otani">Akira Otani</a>
+            <span class="author-works"><span class="work">The Night of Baba Yaga <span class="work-year">2026</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-P" aria-label="Authors beginning with P">
+      <h2>P</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Michael%20Parenti">Michael Parenti</a>
+            <span class="author-works"><span class="work">Contrary Notions <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Scott%20Patterson">Scott Patterson</a>
+            <span class="author-works"><span class="work">Dark Pools <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=David%20Peace">David Peace</a>
+            <span class="author-works"><span class="work">Nineteen Seventy Four <span class="work-year">2026</span></span> · <span class="work">Nineteen Seventy Seven <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Scott%20Pelley">Scott Pelley</a>
+            <span class="author-works"><span class="work">Code Name: Pale Horse <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Anne%20Perry">Anne Perry</a>
+            <span class="author-works"><span class="work">Sheen on the Silk <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=David%20Pilling">David Pilling</a>
+            <span class="author-works"><span class="work">Growth Delusion <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Albert%20S%C3%A1nchez%20Pi%C3%B1ol">Albert Sánchez Piñol</a>
+            <span class="author-works"><span class="work">Victus <span class="work-year">2026</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-Q" aria-label="Authors beginning with Q">
+      <h2>Q</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Daniel%20Quinn">Daniel Quinn</a>
+            <span class="author-works"><span class="work">Ishmael <span class="work-year">2026</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-R" aria-label="Authors beginning with R">
+      <h2>R</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Anne%20Rice">Anne Rice</a>
+            <span class="author-works"><span class="work">Cry to Heaven <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=James%20Risen">James Risen</a>
+            <span class="author-works"><span class="work">Pay Any Price <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Keith%20Roberts">Keith Roberts</a>
+            <span class="author-works"><span class="work">Pavane <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Donald%20Robertson">Donald Robertson</a>
+            <span class="author-works"><span class="work">Marcus Aurelius <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Peter%20Robison">Peter Robison</a>
+            <span class="author-works"><span class="work">Flying Blind <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Laura%20Joh%20Rowland">Laura Joh Rowland</a>
+            <span class="author-works"><span class="work">Shinjū <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Arundhati%20Roy">Arundhati Roy</a>
+            <span class="author-works"><span class="work">Azadi <span class="work-year">2026</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-S" aria-label="Authors beginning with S">
+      <h2>S</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Rafael%20Sabatini">Rafael Sabatini</a>
+            <span class="author-works"><span class="work">Sea Hawk <span class="work-year">2026</span></span> · <span class="work">Captain Blood <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Peter%20Sandham">Peter Sandham</a>
+            <span class="author-works"><span class="work">Porphyry and Ash <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=David%20Sax">David Sax</a>
+            <span class="author-works"><span class="work">The Revenge of Analog <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Mark%20Schatzker">Mark Schatzker</a>
+            <span class="author-works"><span class="work">The Dorito Effect <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Elif%20Shafak">Elif Shafak</a>
+            <span class="author-works"><span class="work">Architect&#x27;s Apprentice <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=William%20L.%20Shirer">William L. Shirer</a>
+            <span class="author-works"><span class="work">The Rise and Fall of the Third Reich <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Michael%20Silver">Michael Silver</a>
+            <span class="author-works"><span class="work">The Why Is Everything <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Mike%20Singer">Mike Singer</a>
+            <span class="author-works"><span class="work">Why So Serious? <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Norman%20Solomon">Norman Solomon</a>
+            <span class="author-works"><span class="work">War Made Invisible <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Greg%20Steinmetz">Greg Steinmetz</a>
+            <span class="author-works"><span class="work">American Rascal <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Gary%20Stevenson">Gary Stevenson</a>
+            <span class="author-works"><span class="work">The Trading Game <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Christopher%20Summerfield">Christopher Summerfield</a>
+            <span class="author-works"><span class="work">These Strange New Minds <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Patrick%20S%C3%BCskind">Patrick Süskind</a>
+            <span class="author-works"><span class="work">Perfume <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Michael%20Swanwick">Michael Swanwick</a>
+            <span class="author-works"><span class="work">The Iron Dragon&#x27;s Daughter <span class="work-year">2026</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-T" aria-label="Authors beginning with T">
+      <h2>T</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Andrew%20Taylor">Andrew Taylor</a>
+            <span class="author-works"><span class="work">The Royal Secret <span class="work-year">2025</span></span> · <span class="work">Ashes of London <span class="work-year">2023</span></span> · <span class="work">Fire Court <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Adrian%20Tchaikovsky">Adrian Tchaikovsky</a>
+            <span class="author-works"><span class="work">Children of Time <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Mark%20Tully%20and%20Satish%20Jacob">Mark Tully and Satish Jacob</a>
+            <span class="author-works"><span class="work">Amritsar <span class="work-year">2023</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-U" aria-label="Authors beginning with U">
+      <h2>U</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Yuji%20Ueno">Yuji Ueno</a>
+            <span class="author-works"><span class="work">Ikebana <span class="work-year">2025</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-V" aria-label="Authors beginning with V">
+      <h2>V</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Chris%20van%20Tulleken">Chris van Tulleken</a>
+            <span class="author-works"><span class="work">Ultra-Processed People <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Yanis%20Varoufakis">Yanis Varoufakis</a>
+            <span class="author-works"><span class="work">Technofeudalism <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Gore%20Vidal">Gore Vidal</a>
+            <span class="author-works"><span class="work">Julian <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=David%20Vine">David Vine</a>
+            <span class="author-works"><span class="work">Base Nation <span class="work-year">2024</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-W" aria-label="Authors beginning with W">
+      <h2>W</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Matthew%20Walker">Matthew Walker</a>
+            <span class="author-works"><span class="work">Why We Sleep <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Mika%20Waltari">Mika Waltari</a>
+            <span class="author-works"><span class="work">The Dark Angel <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Dan%20Wang">Dan Wang</a>
+            <span class="author-works"><span class="work">Breakneck <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Chris%20Waters">Chris Waters</a>
+            <span class="author-works"><span class="work">The Men Who Raised the Bar <span class="work-year">2025</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Geoff%20White">Geoff White</a>
+            <span class="author-works"><span class="work">The Lazarus Heist <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=P.%20G.%20Wodehouse">P. G. Wodehouse</a>
+            <span class="author-works"><span class="work">Right Ho, Jeeves <span class="work-year">2026</span></span> · <span class="work">Wodehouse At the Wicket <span class="work-year">2023</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Gene%20Wolfe">Gene Wolfe</a>
+            <span class="author-works"><span class="work">The Shadow of the Torturer <span class="work-year">2026</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Tom%20Wolfe">Tom Wolfe</a>
+            <span class="author-works"><span class="work">A Man in Full <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Sarah%20Wynn-Williams">Sarah Wynn-Williams</a>
+            <span class="author-works"><span class="work">Careless People <span class="work-year">2026</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-Y" aria-label="Authors beginning with Y">
+      <h2>Y</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Rebecca%20Yarros">Rebecca Yarros</a>
+            <span class="author-works"><span class="work">Fourth Wing <span class="work-year">2026</span></span></span>
+          </li>
+      </ul>
+    </section>
+
+    <section class="author-letter" id="letter-Z" aria-label="Authors beginning with Z">
+      <h2>Z</h2>
+      <ul class="author-list">
+          <li class="author">
+            <a class="author-name" href="books.html?author=Carlos%20Ruiz%20Zaf%C3%B3n">Carlos Ruiz Zafón</a>
+            <span class="author-works"><span class="work">Shadow of the Wind <span class="work-year">2024</span></span></span>
+          </li>
+          <li class="author">
+            <a class="author-name" href="books.html?author=Cristian%20Vlad%20Zot">Cristian Vlad Zot</a>
+            <span class="author-works"><span class="work">Ketone Power <span class="work-year">2024</span></span></span>
+          </li>
+      </ul>
+    </section>
+      </div>
     </main>
-
     <footer class="site-footer">
       <a href="books.html">the shelf</a>
       <span class="sep">·</span>
@@ -77,147 +790,7 @@
       <span class="sep">·</span>
       <a href="/">pchaganti</a>
     </footer>
-
-    <script src="books/years.js?v=1"></script>
-    <script src="scripts/biblio.js?v=1"></script>
-    <script>
-      const YEARS = window.SHELF_YEARS;
-      // From scripts/biblio.js. Aliases, not a redeclare: the shared helpers
-      // are globals there, so a const of the same name stops this script.
-      const fold = window.biblioFold || ((text) => text);
-      const surnameOf = window.biblioSurnameOf || ((text) => text);
-      const container = document.getElementById("authors-container");
-      const letterNav = document.getElementById("letterNav");
-      const authorCount = document.getElementById("authorCount");
-
-      async function loadAuthors() {
-        if (!Array.isArray(YEARS) || YEARS.length === 0) {
-          container.innerHTML =
-            '<p class="loading" role="alert">Could not load the authors. Reload the page.</p>';
-          return;
-        }
-        const entries = [];
-        let failed = false;
-
-        // The year fragments are independent, so they are fetched together
-        // rather than one after the next; they are then read in year order so
-        // the shelf a reader sees does not depend on which request returned
-        // first.
-        const fragments = await Promise.all(
-          YEARS.map(async (year) => {
-            try {
-              const response = await fetch(`books/${year}.html`);
-              if (!response.ok) throw new Error(response.status);
-              return { year, html: await response.text() };
-            } catch (error) {
-              console.error(`Error loading ${year}:`, error);
-              failed = true;
-              return { year, html: "" };
-            }
-          })
-        );
-        for (const { year, html } of fragments) {
-          const doc = new DOMParser().parseFromString(html, "text/html");
-          doc.querySelectorAll(".book").forEach((book) => {
-            const author = book.dataset.author || "";
-            if (!author) return;
-            entries.push({
-              year,
-              author,
-              title: book.dataset.title || "",
-            });
-          });
-        }
-
-        const byAuthor = new Map();
-        entries.forEach((entry) => {
-          if (!byAuthor.has(entry.author)) byAuthor.set(entry.author, []);
-          byAuthor.get(entry.author).push(entry);
-        });
-
-        const authors = [...byAuthor.keys()].sort((a, b) => {
-          const sa = fold(surnameOf(a));
-          const sb = fold(surnameOf(b));
-          if (sa !== sb) return sa.localeCompare(sb);
-          return fold(a).localeCompare(fold(b));
-        });
-
-        authorCount.textContent =
-          `${authors.length} author${authors.length === 1 ? "" : "s"} · ` +
-          `${entries.length} book${entries.length === 1 ? "" : "s"}`;
-
-        const sections = new Map();
-
-        authors.forEach((author) => {
-          const letter = (fold(surnameOf(author))[0] || "#").toUpperCase();
-
-          if (!sections.has(letter)) {
-            const section = document.createElement("section");
-            section.className = "author-letter";
-            section.id = `letter-${letter}`;
-            const heading = document.createElement("h2");
-            heading.textContent = letter;
-            const list = document.createElement("ul");
-            list.className = "author-list";
-            section.append(heading, list);
-            sections.set(letter, section);
-          }
-
-          const item = document.createElement("li");
-          item.className = "author";
-
-          // The name, not the titles, carries the link: the shelf can filter
-          // to one writer but it has no per-book page to send anyone to.
-          const name = document.createElement("a");
-          name.className = "author-name";
-          name.href = `books.html?author=${encodeURIComponent(author)}`;
-          name.textContent = author;
-
-          const works = document.createElement("span");
-          works.className = "author-works";
-          byAuthor
-            .get(author)
-            .sort(
-              (a, b) =>
-                YEARS.indexOf(a.year) - YEARS.indexOf(b.year) ||
-                a.title.localeCompare(b.title),
-            )
-            .forEach((work, index) => {
-              if (index) works.appendChild(document.createTextNode(" · "));
-              const title = document.createElement("span");
-              title.className = "work";
-              title.textContent = work.title;
-              const year = document.createElement("span");
-              year.className = "work-year";
-              year.textContent = work.year;
-              title.append(document.createTextNode(" "), year);
-              works.appendChild(title);
-            });
-
-          item.append(name, works);
-          sections.get(letter).querySelector(".author-list").appendChild(item);
-        });
-
-        sections.forEach((section) => container.appendChild(section));
-
-        sections.forEach((section, letter) => {
-          const link = document.createElement("a");
-          link.href = `#letter-${letter}`;
-          link.textContent = letter;
-          letterNav.appendChild(link);
-        });
-
-        container.querySelector(".loading")?.remove();
-        if (failed) {
-          const note = document.createElement("p");
-          note.className = "loading";
-          note.setAttribute("role", "alert");
-          note.textContent = "A year could not be loaded. Reload the page.";
-          container.insertBefore(note, container.firstChild);
-        }
-      }
-
-      loadAuthors();
-    </script>
+    <script src="scripts/biblio.js?v=2"></script>
+    <script src="scripts/authors.js?v=2"></script>
   </body>
 </html>

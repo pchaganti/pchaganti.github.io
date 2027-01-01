@@ -21,6 +21,10 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BOOKS = REPO_ROOT / "books"
 COVERS = REPO_ROOT / "images" / "books"
+# Only the annual fragments carry books; the colocated templates must not
+# inflate the fragment count or change when the library markup changes.
+MAX_COVER_BYTES = 180_000
+WARN_COVER_BYTES = 120_000
 
 BOOK = re.compile(
     r'<div class="book"\s+data-title="(?P<title>[^"]*)"\s+data-author="(?P<author>[^"]*)"\s*>'
@@ -99,24 +103,36 @@ def check_file(fragment: Path) -> tuple[list[str], list[str], int]:
         cover = (fragment.parent / src).resolve()
         if not cover.is_file():
             errors.append(f"{where}: cover missing at {src}")
+        elif cover.stat().st_size > MAX_COVER_BYTES:
+            errors.append(
+                f"{where}: cover is {cover.stat().st_size} bytes at {src}, "
+                f"over the {MAX_COVER_BYTES}-byte budget"
+            )
         elif cover.suffix.lower() != ".webp":
             warnings.append(f"{where}: cover is {cover.suffix}, not .webp")
-        elif (size := webp_size(cover)) is None:
-            warnings.append(f"{where}: cannot read the cover size at {src}")
         else:
-            # Cropping a cover much further from 2:3 than this eats the title
-            # off it: the one that was 0.90 lost its first and last letters.
-            width, height = size
-            loss = (
-                1 - (2 / 3) / (width / height)
-                if width / height > 2 / 3
-                else 1 - (width / height) / (2 / 3)
-            )
-            if loss > 0.15:
+            if cover.stat().st_size > WARN_COVER_BYTES:
                 warnings.append(
-                    f"{where}: cover is {width}x{height}, {loss:.0%} off 2:3, "
-                    "so the shelf crops its edges away"
+                    f"{where}: cover is {cover.stat().st_size} bytes at {src}, "
+                    f"over the {WARN_COVER_BYTES}-byte warning threshold"
                 )
+            size = webp_size(cover)
+            if size is None:
+                warnings.append(f"{where}: cannot read the cover size at {src}")
+            else:
+                # Cropping a cover much further from 2:3 than this eats the title
+                # off it: the one that was 0.90 lost its first and last letters.
+                width, height = size
+                loss = (
+                    1 - (2 / 3) / (width / height)
+                    if width / height > 2 / 3
+                    else 1 - (width / height) / (2 / 3)
+                )
+                if loss > 0.15:
+                    warnings.append(
+                        f"{where}: cover is {width}x{height}, {loss:.0%} off 2:3, "
+                        "so the shelf crops its edges away"
+                    )
 
         expected_alt = f"{title} by {author}"
         if alt != expected_alt:
@@ -137,7 +153,7 @@ def main() -> int:
     parser.add_argument("-v", "--verbose", action="store_true", help="list every warning")
     args = parser.parse_args()
 
-    fragments = sorted(BOOKS.glob("*.html"))
+    fragments = sorted(BOOKS.glob("[0-9][0-9][0-9][0-9].html"))
     if not fragments:
         print(f"no fragments found in {BOOKS}", file=sys.stderr)
         return 2

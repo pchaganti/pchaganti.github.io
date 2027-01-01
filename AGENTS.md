@@ -8,22 +8,27 @@ Static site. GitHub Pages serves `main`. `README.md` is only an introduction for
 |---|---|---|
 | `seijaku.html` | `python3 -m haiku.build` | `misc/haikus.txt`, `haiku/build.py` |
 | `vellum.html`, `vellum-archive.html`, `essays/*.html`, `feed.xml`, `sitemap.xml` | `~/Dev/global-env/bin/python3 -m vellum.build` | `posts/*.md`, `vellum/build.py`, `vellum/template.html` |
+| `books.html`, `authors.html` | `python3 scripts/build_library.py` | `books/[0-9][0-9][0-9][0-9].html`, `books/years.js`, `books/template.html`, `books/authors-template.html`, `scripts/build_library.py` |
 
 Never edit generated HTML. Builds are deterministic: an unchanged corpus gives no diff. If you see a diff, find what moved above it.
 
 `python3 -m haiku.build` needs only the standard library. Vellum needs `markdown-it-py`, which is only in `~/Dev/global-env`. Playwright, `pytest`, and share-card rendering also live there. A fresh checkout needs `pip install -r haiku/requirements.txt -r vellum/requirements.txt` plus `playwright install chromium` for browser checks.
 
-Fonts: Vellum pages use Instrument Serif for display and Newsreader for text. Seijaku loads Spectral Light italic for the poem lines (`haiku/build.py` sets the link; `styles/seijaku.css` sets `.poem-lines`). Keep them in step.
+Fonts: Vellum pages use Instrument Serif for display and Newsreader for text. Seijaku loads Spectral Light italic for the poem lines (`haiku/build.py` sets the preload; `styles/seijaku.css` sets `.poem-lines`). Their matching Latin WOFF2 files, Roboto Mono for the terminal and Orfeo, `styles/fonts.css`, and the SIL licenses live in `fonts/`. Typography must not depend on a runtime third-party font stylesheet.
 
 Vellum and Haiku prompts carry voice rules: no leading `The`/`A`/`An` in essay titles, no em dashes by habit, no "not X but Y". Each prompt sees the newest outputs. A retry states the exact failure. The title guard in `vellum/build.py` keeps the article on real names such as "The Louvre". Keep these rules when you edit a prompt.
 
 ## Hand-written files
 
-`index.html`, `books.html`, `authors.html`, `orfeo.html`, `404.html`, `books/*.html`, `books/years.js`, `styles/*.css`, `scripts/orfeo.js`, `scripts/biblio.js`.
+`index.html`, `orfeo.html`, `404.html`, `books/years.js`, `books/template.html`, `books/authors-template.html`, `styles/*.css`, `scripts/*.js`.
+
+The library pages are generated from `books/template.html` and
+`books/authors-template.html` alongside the annual fragments. The library
+builder uses only the standard library.
 
 `scripts/biblio.js` holds the shared shelf and author helpers. It is wrapped in an IIFE and exposes only `window.biblioFold` and `window.biblioSurnameOf`. Do not redeclare those helpers in page scope, and do not copy them into pages.
 
-Books: add a cover in `images/books/` and one `<div class="book">` at the top of the current year fragment. `books/README.md` has the contract. `scripts/check_book_data.py --strict` enforces it.
+Books: add a cover in `images/books/` and one `<div class="book">` at the top of the current year fragment. Run `python3 scripts/build_library.py` to update the shelf and the alphabetical author index. Both indexes ship their whole library in static HTML; the external scripts only add search and filters. `styles/biblio.css` hides those controls until they initialize. `books/README.md` has the contract. `scripts/check_book_data.py --strict` enforces it, including a 180,000-byte ceiling per cover.
 
 ## Styles
 
@@ -39,7 +44,7 @@ The footer rule is a shared `.site-footer::before` (and `.essay-nav::before`), i
 
 Hit areas are painted, not padded: `.mark`, `.topnav a`, `.site-footer a`, and Orfeo's controls carry a transparent `::after` of `max(100%, 44px)`. Leave them at 44px or above. Leave the two 41px ones alone: the top bar's mark is held by the screen edge and the nav (or the hint, in Orfeo) below it. Orfeo's two toggles sit a pixel off centre each way so their areas abut rather than overlap.
 
-Below 641px the shelf and the author index drop their controls on purpose: no search box, no author filter, no year buttons, no letter rail. The shelf lays out every year in order there instead. `biblio.css` hides the controls and the scripts stop at the same width. The shelf script also listens for that media query to change and reruns its filter, so resizing or rotating across the breakpoint shows all years on a phone and the active year on desktop. While a filter is on, the shelf masthead reads `N of M books`. On touch screens author names carry a faint underline because there is no hover. `tests/test_build.py` checks both sides so they cannot drift.
+Below 641px the shelf and author index retain their slim search fields, but drop the author filter, year buttons, and letter rail. With JavaScript the shelf shows all years unfiltered on a phone and the active year on desktop; its script listens for that media query to change, so rotation retains the search. Both complete collections are already present without JavaScript, and the controls appear only once their handlers are ready. Author links and query-string filters survive reloads and can be shared. While a shelf filter is on, the masthead reads `N of M books`. On touch screens author names carry a faint underline because there is no hover. `tests/test_layout.py` checks both scripted and non-scripted behavior.
 
 ## Checks
 
@@ -54,7 +59,7 @@ Tests build into a scratch directory, so they never touch the checked-in pages.
 
 `tests/test_layout.py` loads every phone page in Chromium and fails if one scrolls sideways: at a phone width, at the 195px a phone lays out at under 200% zoom, on a small phone, and with text enlarged. It skips when Playwright is missing, so run the suite with the global venv when layout changed, and read the failure: it names the page, the condition, and the boxes that crossed the edge. It also loads each page at desktop width and fails if a script throws.
 
-The sweep measures overflow only. It does not check spacing or how a page looks. A duplicate top-level name between `scripts/biblio.js` and a page once left the shelf empty while the suite passed. After a script change, load the page and check the console and the visible count (`195 BOOKS`). A spacing change needs a screenshot at 390px and desktop widths.
+The sweep measures overflow only. It does not check spacing or how a page looks. A duplicate top-level name between `scripts/biblio.js` and a page once left the shelf empty while the suite passed. After a script change, load the page and check the console and the visible count. A spacing change needs a screenshot at 390px and desktop widths.
 
 `.github/workflows/layout.yml` runs that sweep on pushes that touch a page, stylesheet, script, or test, with `REQUIRE_BROWSER=1`. It is the only job there, so a red run names one thing. Two pushes it never sees: a scheduled Vellum or Haiku run commits with `GITHUB_TOKEN`, which triggers no other workflow; and a push with an unchanged tree (history rewrite, amend) matches no path. Sweep locally after a scheduled publish when the template moved.
 

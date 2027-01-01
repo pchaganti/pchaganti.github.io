@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Every book Prabhakar Chaganti has read, year by year, shown by cover." />
+    <meta property="og:title" content="Biblio" />
+    <meta property="og:description" content="Every book Prabhakar Chaganti has read, year by year, shown by cover." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pchaganti.github.io/books.html" />
+    <meta property="og:site_name" content="pchaganti" />
+    <meta property="og:image" content="https://pchaganti.github.io/images/og-biblio.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Biblio — every book Prabhakar Chaganti has read" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf9f5" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121211" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" sizes="192x192" href="/images/favicon.png" />
+    <link rel="preload" href="fonts/newsreader-latin-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles/fonts.css?v=1" />
+    <link rel="stylesheet" href="styles/vellum.css?v=2" />
+    <link rel="stylesheet" href="styles/biblio.css?v=2" />
+    <title>Biblio</title>
+    <link rel="canonical" href="https://pchaganti.github.io/books.html" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="mark" href="books.html">pchaganti<span class="sep">|</span>biblio</a>
+        <nav class="topnav" aria-label="Biblio">
+          <a href="authors.html">authors</a>
+          <a href="vellum.html">vellum</a>
+          <a href="seijaku.html">seijaku</a>
+        </nav>
+      </div>
+    </header>
+    <main class="shelf">
+      <header class="masthead">
+        <h1>Biblio</h1>
+        <p class="mast-meta"><span class="count" id="shelfCount" role="status" aria-live="polite" aria-atomic="true">__BOOK_TOTAL__ books</span></p>
+      </header>
+      <p class="quote">
+        A man ought to read just as inclination leads him; for what he reads as
+        a task will do him little good.
+        <span class="who">Samuel Johnson, 1763</span>
+      </p>
+      <div class="shelf-bar">
+        <label class="sr-only" for="searchBox">Search books by title or author</label>
+        <input type="search" class="search-box" placeholder="Search titles and authors" id="searchBox" autocomplete="off" spellcheck="false" />
+        <div class="author-filter">
+          <select class="author-select" id="authorSelect" aria-label="Filter by author">
+            <option value="">All authors</option>
+          </select>
+          <a class="shelf-index" href="authors.html" aria-label="Every author, A to Z">A–Z</a>
+        </div>
+        <div class="year-nav" id="yearNav" role="group" aria-label="Year"></div>
+      </div>
+      <p class="shelf-note" id="shelfNote" hidden>
+        <span id="noteName"></span>
+        <span class="sep">·</span>
+        <span id="noteCount"></span>
+        <span class="sep">·</span>
+        <a href="authors.html">every author</a>
+      </p>
+      <p id="noResults" role="status" hidden></p>
+      <div id="books-container">
+<!-- __YEAR_SECTIONS__ -->
+      </div>
+    </main>
+    <footer class="site-footer">
+      <a href="vellum.html">vellum</a>
+      <span class="sep">·</span>
+      <a href="seijaku.html">seijaku</a>
+      <span class="sep">·</span>
+      <a href="/">pchaganti</a>
+    </footer>
+    <script src="books/years.js?v=2"></script>
+    <script src="scripts/biblio.js?v=2"></script>
+    <script src="scripts/shelf.js?v=2"></script>
+  </body>
+</html>

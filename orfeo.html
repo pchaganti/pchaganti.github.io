@@ -33,19 +33,12 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" sizes="192x192" href="images/favicon.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300;0,400;1,300;1,400&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="styles/fonts.css?v=1" />
 
-    <link rel="stylesheet" href="styles/vellum.css?v=1" />
-    <link rel="stylesheet" href="styles/orfeo.css?v=1" />
+    <link rel="stylesheet" href="styles/vellum.css?v=2" />
+    <link rel="stylesheet" href="styles/orfeo.css?v=2" />
   </head>
   <body>
-    <canvas id="orfeo-canvas" aria-hidden="true"></canvas>
-
     <header class="orfeo-bar">
       <div class="orfeo-inner">
         <div class="mark-block">
@@ -107,6 +100,30 @@
       </div>
     </header>
 
-    <script src="scripts/orfeo.js?v=1"></script>
+    <main
+      id="scene"
+      tabindex="0"
+      aria-labelledby="scene-title"
+      aria-describedby="scene-instructions"
+      aria-keyshortcuts="Space Enter"
+    >
+      <h2 id="scene-title" class="sr-only">Orfeo, a field of living light</h2>
+      <p id="scene-instructions" class="sr-only">
+        Press or click anywhere on the scene to open a bloom, and hold to grow it.
+        Release to hear its note. Use the Tab key to reach the sound and theme
+        controls. With the scene focused, hold Space or Enter to make a bloom.
+        With reduced motion, the field stays still until you interact with it.
+      </p>
+      <canvas id="orfeo-canvas" aria-hidden="true"></canvas>
+      <div class="orb" aria-hidden="true">
+        <div class="orb-ring"></div>
+        <div class="orb-core">
+          <p class="orb-word">orfeo</p>
+          <p class="orb-sub">a field of living light</p>
+        </div>
+      </div>
+    </main>
+
+    <script src="scripts/orfeo.js?v=2"></script>
   </body>
 </html>

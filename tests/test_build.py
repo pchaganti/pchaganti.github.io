@@ -18,8 +18,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://pchaganti.github.io"
-INPUTS = ("posts", "misc", "vellum", "haiku")
-PAGES = ("vellum.html", "vellum-archive.html", "seijaku.html")
+INPUTS = ("posts", "misc", "vellum", "haiku", "books", "scripts")
+PAGES = ("vellum.html", "vellum-archive.html", "seijaku.html", "books.html", "authors.html")
 ATOM = {"atom": "http://www.w3.org/2005/Atom"}
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 BUILD_OUTPUTS = PAGES + ("feed.xml", "sitemap.xml")
@@ -43,6 +43,12 @@ def build_into(dest: Path) -> None:
         shutil.copytree(cards, dest / "images" / "share")
 
     run_builders(dest)
+    result = subprocess.run(
+        [sys.executable, "scripts/build_library.py"],
+        cwd=dest, capture_output=True, text=True,
+    )
+    if result.returncode:
+        raise AssertionError(f"Library build failed:\n{result.stdout}\n{result.stderr}")
 
 
 def run_builders(dest: Path) -> None:
@@ -179,6 +185,8 @@ class BuildTest(unittest.TestCase):
 
     def test_each_page_type_names_itself(self):
         expected = {
+      "books.html": "Biblio",
+            "authors.html": "Authors",
             "vellum.html": "Vellum",
             "vellum-archive.html": "Archive",
             "seijaku.html": "Seijaku",
@@ -196,6 +204,8 @@ class BuildTest(unittest.TestCase):
     def test_each_page_type_points_at_its_own_card(self):
         site = "https://pchaganti.github.io"
         expected = {
+            "books.html": ("images/og-biblio.png", "/books.html"),
+            "authors.html": ("images/og-authors.png", "/authors.html"),
             "vellum.html": ("images/og-vellum.png", "/vellum.html"),
             "vellum-archive.html": ("images/og-vellum.png", "/vellum-archive.html"),
             "seijaku.html": ("images/og-seijaku.png", "/seijaku.html"),
@@ -280,7 +290,7 @@ def listed_pages() -> list[Path]:
 
 def shipped_pages() -> list[Path]:
     pages = root_pages()
-    pages += sorted((REPO_ROOT / "books").glob("*.html"))
+    pages += sorted((REPO_ROOT / "books").glob("[0-9][0-9][0-9][0-9].html"))
     pages += sorted((REPO_ROOT / "essays").glob("*.html"))
     return [page for page in pages if page.is_file()]
 
@@ -342,7 +352,7 @@ class LinkTest(unittest.TestCase):
 
 
 class ShelfTest(unittest.TestCase):
-    """The shelf and the author index are hand-written, so their rules live here."""
+    """The shelf and author index are generated, so their rules live here."""
 
     def setUp(self):
         self.css = (REPO_ROOT / "styles" / "biblio.css").read_text(encoding="utf-8")
@@ -356,29 +366,65 @@ class ShelfTest(unittest.TestCase):
         self.assertEqual(len(after), 2, "biblio.css should keep its 640px block")
         return after[1]
 
-    def test_a_phone_gets_the_shelf_and_nothing_to_operate(self):
-        """The bar and the letter rail are hidden; the books themselves are not."""
+    def test_a_phone_keeps_search_but_not_the_dense_filters(self):
+        """Searching is possible on a phone, with years and the letter rail hidden."""
         phone = self.phone_block()
-        for selector in (".shelf-bar", ".authors-bar"):
+        for selector in (".year-nav", ".author-filter", ".authors-toolbar .authors-bar"):
             self.assertRegex(
                 phone,
-                r"%s\s*\{[^}]*display:\s*none" % re.escape(selector),
+                r"(?:^|\n)\s*%s[^{}]*\{[^}]*display:\s*none" % re.escape(selector),
                 f"{selector} should be hidden on a phone",
             )
+        self.assertNotRegex(phone, r"\.shelf-bar\s*\{[^}]*display:\s*none")
         self.assertIn(
             'matchMedia("(max-width: 640px)")',
-            self.books,
-            "the script has to stop at the same width the stylesheet does",
+            (REPO_ROOT / "scripts" / "shelf.js").read_text(encoding="utf-8"),
+            "the script uses the stylesheet's phone breakpoint",
         )
 
-    def test_both_pages_read_one_year_list(self):
-        for name, page in (("books.html", self.books), ("authors.html", self.authors)):
-            self.assertIn('src="books/years.js', page, f"{name} should load the list")
-            self.assertIn("window.SHELF_YEARS", page, f"{name} should read the list")
+    def test_library_pages_share_static_content_and_source_urls(self):
+        self.assertEqual(self.books.count('<div class="book"'), 199)
+        self.assertEqual(self.authors.count('class="author"'), 145)
+        self.assertEqual(self.authors.count('href="books.html?author=Jo%20Nesb%C3%B8"'), 1)
+        self.assertNotIn("fetch(", self.books + self.authors)
+        self.assertNotIn("__BOOK_TOTAL__", self.books)
+        self.assertNotIn("__AUTHOR_SECTIONS__", self.authors)
+        script = (REPO_ROOT / "scripts" / "shelf.js").read_text(encoding="utf-8")
+        self.assertIn('params.get("author")', script)
+        self.assertIn("history.replaceState", script)
+
+    def test_local_fonts_have_no_external_dependency(self):
+        stylesheet = (REPO_ROOT / "styles" / "fonts.css").read_text(encoding="utf-8")
+        self.assertNotIn("https://", stylesheet)
+        for name in (
+            "index.html", "books.html", "authors.html", "orfeo.html",
+            "vellum.html", "vellum-archive.html", "seijaku.html",
+        ):
+            page = (REPO_ROOT / name).read_text(encoding="utf-8")
+            self.assertIn("styles/fonts.css", page, name)
+            self.assertNotIn("fonts.googleapis.com", page, name)
+            self.assertNotIn("fonts.gstatic.com", page, name)
+
+    def test_orfeo_has_a_keyboard_reachable_scene(self):
+        page = (REPO_ROOT / "orfeo.html").read_text(encoding="utf-8")
+        self.assertEqual(page.count('<canvas id="orfeo-canvas"'), 1)
+        self.assertRegex(page, r'<main\b[^>]*id="scene"[^>]*tabindex="0"')
+        self.assertIn("aria-describedby=\"scene-instructions\"", page)
+        script = (REPO_ROOT / "scripts" / "orfeo.js").read_text(encoding="utf-8")
+        self.assertIn("ENV.coarse", script)
+        self.assertIn("1000 / 30", script)
+        self.assertIn("ENV.reduced && !world.blooms", script)
+
+    def test_the_library_generator_reads_one_year_list(self):
+        script = (REPO_ROOT / "scripts/build_library.py").read_text(encoding="utf-8")
+        self.assertIn('root / "books/years.js"', script)
+        for name in ("books.html", "authors.html"):
+            page = (REPO_ROOT / name).read_text(encoding="utf-8")
+            self.assertNotIn("fetch(", page)
 
     def test_the_year_list_matches_the_fragments(self):
         listed = re.findall(r'"(\d{4})"', self.years)
-        on_disk = sorted(path.stem for path in (REPO_ROOT / "books").glob("*.html"))
+        on_disk = sorted(path.stem for path in (REPO_ROOT / "books").glob("[0-9][0-9][0-9][0-9].html"))
         self.assertEqual(
             sorted(listed), on_disk, "books/years.js and the fragments disagree"
         )

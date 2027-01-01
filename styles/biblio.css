@@ -1,7 +1,10 @@
 /* Biblio — the reading shelf.
-   styles/vellum.css supplies the tokens, reset, topbar and footer. The shelf
-   itself is the one page here that is a grid of pictures rather than a column
-   of type, so it borrows the masthead and the rules but not the ledger. */
+   styles/vellum.css supplies the tokens, reset, topbar and footer.
+   The server supplies the collection; scripts only add filtering. */
+html:not(.controls-ready) .shelf-bar,
+html:not(.controls-ready) .authors-toolbar {
+  display: none;
+}
 
 .shelf {
   max-width: 56rem;
@@ -96,7 +99,8 @@
 
 /* Search and years share one row: a ruled line on the left, the years set as
    small caps on the right. */
-.shelf-bar {
+.shelf-bar,
+.controls-ready .authors-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -203,8 +207,16 @@
 
 /* One year at a time, headed the way the index is headed: the year in the
    display face, the count set small and quiet on the right. */
-[data-year] + [data-year] {
+section[data-year] + section[data-year] {
   margin-top: 4.5rem;
+}
+
+#books-container,
+#authors-container {
+  /* Keep the footer below the first viewport while collection controls settle.
+     Once the baked content is on screen this adds no further height. */
+  min-height: calc(100vh - 280px);
+  min-height: calc(100svh - 280px);
 }
 
 .year-head {
@@ -293,6 +305,31 @@
 
 /* The letter rail: one line of small caps that jumps down the page. Padding
    gives each letter a thumb-sized target without moving the rule it sits on. */
+/* A slim search line precedes the existing letter rail, which stays put. */
+.authors-toolbar {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin: 1.4rem 0 2.2rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.controls-ready .authors-toolbar {
+  display: flex;
+}
+
+.authors-toolbar .search-box {
+  flex: 1 1 15rem;
+}
+
+.authors-toolbar .authors-bar {
+  flex: 0 1 auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
 .authors-bar {
   display: flex;
   flex-wrap: wrap;
@@ -426,6 +463,10 @@
   letter-spacing: 0.06em;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 @media (max-width: 640px) {
   .shelf {
     padding: 0 20px 72px;
@@ -445,27 +486,36 @@
     width: 100%;
   }
 
-  /* A phone gets the shelf, not the controls: no search box, no author
-     filter, no year buttons. Every year is laid out in order instead, so
-     there is nothing to switch between. */
+  .authors-toolbar .authors-bar {
+    flex-basis: 100%;
+  }
+
+  /* The two slim searches remain useful at all widths. The author select,
+     year buttons and dense alphabet remain intentionally desktop-only. */
+  .year-nav,
+  .author-filter,
+  .authors-toolbar .authors-bar {
+    display: none;
+  }
+
+  .controls-ready .authors-toolbar {
+    display: block;
+  }
+
   .shelf-bar {
-    display: none;
-  }
-
-  /* With the bar gone, the first year heading would sit right under the
-     quote's author line. Keep the pause the bar used to give it. */
-  .quote {
-    margin-bottom: 2.4rem;
-  }
-
-  /* Twenty-five initials at 11px are a keyboard, not a way to browse on a
-     phone, and the letter headings in the list already say where you are. */
-  .authors-bar {
-    display: none;
+    margin: 1.6rem 0 2rem;
   }
 
   .search-box {
+    min-height: 44px;
+    max-width: 21rem;
+    width: 100%;
     padding: 0.7rem 0;
+    scroll-margin-top: 1rem;
+  }
+
+  .quote {
+    margin-bottom: 0;
   }
 
   /* Years stay set tight to their rule, so the thumb target grows invisibly

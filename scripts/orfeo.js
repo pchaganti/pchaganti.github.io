@@ -38,7 +38,9 @@
   /** Motion scale — a gentle but real acknowledgement of the media query. */
   const MOTION = ENV.reduced ? 0.3 : 1;
   /** Device pixel ratio, capped so retina phones do not melt. */
+  /** DPR can step down gently on sustained slow frames. No layout changes. */
   const DPR_CAP = ENV.coarse ? 1.5 : 2;
+  let renderScale = 1;
   /**
    * The canvas the piece was tuned on. Bloom sizes and the spawn rate are
    * measured against it rather than against the window, because a fixed
@@ -115,7 +117,8 @@
     // The sprite cache is theme-specific: paper has no light to add.
     if (!dotSprites.length || previous !== name) buildSprites();
     buildBackdrop();
-    start(); // the backdrop is cached, so the canvas needs a repaint
+    if (ENV.reduced) draw();
+    else start(); // the backdrop is cached, so the canvas needs a repaint
   }
 
   /* ------------------------------------------------------------------ */
@@ -127,7 +130,6 @@
 
   const view = { w: 0, h: 0, dpr: 1 };
   let backdrop = null; // cached background image: gradient, and paper tooth
-  let vignette = null; // cached vignette gradient
   let grainTile = null; // one tile of paper tooth, built once
 
   const SPRITE_SIZE = 160;
@@ -303,7 +305,7 @@
 
   function resize() {
     if (!canvas) return;
-    view.dpr = Math.min(window.devicePixelRatio || 1, DPR_CAP);
+    view.dpr = Math.min(window.devicePixelRatio || 1, DPR_CAP) * renderScale;
     view.w = window.innerWidth;
     view.h = window.innerHeight;
     canvas.width = Math.round(view.w * view.dpr);
@@ -315,7 +317,13 @@
     tuneDensity();
     buildBackdrop();
     seedWorld();
-    start();
+    // Reduced motion is still until a visitor explicitly makes something.
+    if (ENV.reduced) {
+      for (const b of world.blooms) b.alphaNow = 1;
+      draw();
+    } else {
+      start();
+    }
   }
 
   /**
@@ -365,9 +373,7 @@
       x.fillStyle = x.createPattern(makeGrainTile(), "repeat");
       x.fillRect(0, 0, view.w, view.h);
     }
-    backdrop = c;
-
-    const v = g.createRadialGradient(
+    const v = x.createRadialGradient(
       view.w / 2,
       view.h / 2,
       Math.min(view.w, view.h) * 0.18,
@@ -377,7 +383,11 @@
     );
     v.addColorStop(0, "rgba(0,0,0,0)");
     v.addColorStop(1, theme.vignette);
-    vignette = v;
+    x.fillStyle = v;
+    x.fillRect(0, 0, view.w, view.h);
+    // Bake the vignette into the same stationary layer. The CSS .vignette
+    // stays behind the canvas, so this cache and the CSS halo do not double.
+    backdrop = c;
   }
 
   /* ------------------------------------------------------------------ */
@@ -995,7 +1005,11 @@
 
   function initAudio() {
     if (audio.ctx) {
-      if (audio.ctx.state === "suspended") audio.ctx.resume();
+      if (audio.ctx.state === "suspended") {
+        audio.ctx.resume().catch(() => {
+          // A later activation gets another chance; visuals still work.
+        });
+      }
       return true;
     }
     try {
@@ -1024,10 +1038,18 @@
       /* storage blocked: the choice simply does not persist */
     }
     if (on) {
+      disarmAudioWake();
+      audio.failed = false;
       if (initAudio()) {
         audio.on = true;
         audio.ctx.resume().then(() => {
           audio.running = true;
+          syncSoundButton();
+        }).catch(() => {
+          audio.on = false;
+          audio.running = false;
+          armAudioWake();
+          syncSoundButton();
         });
         audio.master.gain.cancelScheduledValues(audio.ctx.currentTime);
         audio.master.gain.setTargetAtTime(
@@ -1342,7 +1364,7 @@
     world.blooms.push(bloom);
     if (world.blooms.length > 40) world.blooms.shift();
     if (!opts.silent) playBloom(size, bloom.x);
-    start();
+    if (!ENV.reduced || opts.interaction) start();
     return bloom;
   }
 
@@ -1376,6 +1398,7 @@
 
   let running = false;
   let rafId = 0;
+  let frameTimer = 0;
   let lastT = 0;
   let time = 0;
 
@@ -1481,6 +1504,21 @@
       const wait = ENV.reduced ? rand(7, 12) : rand(0.6, 1.8);
       world.spawnTimer = wait / density;
       spawnBloom();
+    }
+  }
+
+  let slowFrames = 0;
+  function adaptFrame(cost) {
+    if (ENV.reduced) return;
+    // Two seconds of expensive frames are evidence, a first paint is not.
+    // Lower backing resolution slowly rather than cutting particle count or
+    // changing the field's motion. World state travels through the resize.
+    if (cost > 32) slowFrames++;
+    else slowFrames = Math.max(0, slowFrames - 1);
+    if (slowFrames >= 45 && renderScale > 0.75) {
+      renderScale = Math.max(0.75, renderScale - 0.08);
+      slowFrames = 0;
+      resize();
     }
   }
 
@@ -1631,51 +1669,65 @@
 
     g.globalCompositeOperation = "source-over";
     g.globalAlpha = 1;
-    if (vignette) {
-      g.fillStyle = vignette;
-      g.fillRect(0, 0, view.w, view.h);
+  }
+
+  // A delayed frame, rather than a chain of discarded display callbacks,
+  // caps coarse-pointer work at 30 fps. Keep the outstanding frame id
+  // separate from its timer so hiding the page cancels both.
+  function scheduleFrame() {
+    if (ENV.coarse) {
+      frameTimer = setTimeout(() => {
+        frameTimer = 0;
+        rafId = requestAnimationFrame(loop);
+      }, 1000 / 30);
+    } else {
+      rafId = requestAnimationFrame(loop);
     }
   }
 
   function loop(t) {
     rafId = 0;
-    if (!running) return;
+    if (!running || document.hidden) {
+      running = false;
+      return;
+    }
     const now = t / 1000;
     const dt = lastT ? clamp(now - lastT, 0, 0.05) : 0.016;
     lastT = now;
     time = now;
     update(dt);
+    const renderStart = performance.now();
     draw();
-    // Under reduced motion the piece settles and stops asking for frames
-    // whenever nothing is on screen, then wakes for the next slow bloom.
-    if (ENV.reduced && !world.blooms.length && !world.sparkles.length) {
+    adaptFrame(performance.now() - renderStart);
+    // With reduced motion only intentional blooms animate. The seeded scene
+    // stays in place; no ambient timer wakes an apparently still page.
+    if (ENV.reduced && !world.blooms.some((b) => b.interaction || b.held)) {
       running = false;
-      setTimeout(() => {
-        world.spawnTimer = 0;
-        start();
-      }, 9000);
       return;
     }
-    rafId = requestAnimationFrame(loop);
+    scheduleFrame();
   }
 
   function start() {
     if (running || document.hidden || !g) return;
     running = true;
     lastT = 0;
-    rafId = requestAnimationFrame(loop);
+    scheduleFrame();
   }
 
   function stop() {
     running = false;
     if (rafId) cancelAnimationFrame(rafId);
+    clearTimeout(frameTimer);
     rafId = 0;
+    frameTimer = 0;
   }
 
   /* ------------------------------------------------------------------ */
   /* 6. interaction + interface                                         */
   /* ------------------------------------------------------------------ */
 
+  const scene = document.getElementById("scene");
   const soundToggle = document.querySelector(".sound-toggle");
   const themeToggle = document.querySelector(".theme-toggle");
   const hint = document.querySelector(".hint");
@@ -1706,6 +1758,7 @@
   function syncSoundButton() {
     if (!soundToggle) return;
     const on = audio.on;
+    soundToggle.disabled = audio.failed;
     soundToggle.setAttribute("aria-pressed", on ? "true" : "false");
     soundToggle.setAttribute("aria-label", on ? "Mute sound" : "Unmute sound");
     soundToggle.classList.toggle("is-on", on);
@@ -1725,7 +1778,7 @@
       // browser is most likely to have refused. One word of instruction
       // fits: the speaker icon beside it says the rest.
       const invite = ENV.coarse ? "tap" : "click";
-      soundLabel.textContent = terse
+      soundLabel.textContent = audio.failed ? "audio unavailable" : terse
         ? on
           ? "on"
           : blocked
@@ -1837,26 +1890,17 @@
     }
   }
 
-  /** The first gesture anywhere unlocks audio. The bloom is onPointerDown's. */
-  /** Set when the visitor turns sound off themselves; never overridden. */
+  // The piece is created without initializing Web Audio. The first activation
+  // unlocks sound, and the explicit sound button remains an opt-out control.
+  /** The first gesture anywhere unlocks audio; a saved mute always wins. */
   let userMuted = false;
-try {
-  // A mute has to survive the reload, or autoplay would undo a choice the
-  // visitor made on their last visit.
-  userMuted = window.localStorage.getItem("orfeo:sound") === "off";
-} catch (err) {
-  /* storage blocked: no memory of the choice, which is harmless */
-}
+  try {
+    userMuted = window.localStorage.getItem("orfeo:sound") === "off";
+  } catch (err) {
+    /* Storage may be blocked in private browsing. */
+  }
 
-  /**
-   * Autoplay, honestly: a browser will only start an AudioContext after an
-   * activation it trusts, so on load this is an attempt and not a promise.
-   * Where the browser permits it — a site the visitor has engaged with, or a
-   * permissive autoplay policy — the piece simply starts playing. Where it
-   * does not, every activation-shaped event is offered up until one works,
-   * so the first click, tap or key anywhere in the page begins the sound,
-   * rather than making the visitor find a button for it.
-   */
+  /** The canvas is the only activation area that requests sound. */
   const WAKE_EVENTS = [
     "pointerdown",
     "pointerup",
@@ -1928,10 +1972,13 @@ try {
       disarmAudioWake();
       return;
     }
+    if (event.type === "keydown") {
+      if (document.activeElement !== scene) return;
+      if (event.key !== " " && event.key !== "Enter") return;
+    }
     tryStartAudio();
   }
-
-  /** The invitation fades the first time the visitor does anything. */
+  /** The invitation fades after the first intentional interaction. */
   function hideHintOnce() {
     if (hint) hint.classList.add("fade");
     window.removeEventListener("pointerdown", hideHintOnce);
@@ -1939,10 +1986,13 @@ try {
   }
 
   function onPointerDown(event) {
-    if (!event.target || !event.target.closest) return;
+    if (!event.target || !event.target.closest || !scene?.contains(event.target)) return;
     if (event.target.closest(".controls") || event.target.closest("a")) return;
     const bloom = beginHold(event.clientX, event.clientY);
-    if (bloom) heldBlooms.set(event.pointerId == null ? "pointer" : event.pointerId, bloom);
+    if (bloom) {
+      heldBlooms.set(event.pointerId == null ? "pointer" : event.pointerId, bloom);
+      if (scene) scene.focus({ preventScroll: true });
+    }
   }
 
   function onPointerUp(event) {
@@ -1954,16 +2004,30 @@ try {
   /* Space or Enter holds a bloom at the centre, so the piece is playable
      without a pointer. Keys pressed on the controls are left to them. */
   function onKeyDown(event) {
+    if (event.key === "Escape" && keyBloom) {
+      // Quiet dismissal releases the voice but earns no strike or burst.
+      releaseHold(keyBloom, undefined, true);
+      keyBloom = null;
+      return;
+    }
     if (event.key !== " " && event.key !== "Enter") return;
+    if (!scene || document.activeElement !== scene) return;
     if (event.repeat || keyBloom) return;
     const el = document.activeElement;
-    if (el && el.closest && el.closest(".controls, a")) return;
+    if (
+      el &&
+      el.closest &&
+      el.closest(".controls, a, input, textarea, select, [contenteditable]")
+    ) return;
     event.preventDefault();
     keyBloom = beginHold(view.w / 2, view.h / 2);
   }
 
   function onKeyUp(event) {
-    if ((event.key !== " " && event.key !== "Enter") || !keyBloom) return;
+    if (event.key !== " " && event.key !== "Enter") return;
+    const el = document.activeElement;
+    if (el?.closest?.(".controls, a, input, textarea, select, [contenteditable]")) return;
+    if (!keyBloom) return;
     releaseHold(keyBloom);
     keyBloom = null;
   }
@@ -1998,7 +2062,7 @@ try {
     }
     applyTheme(next);
     syncThemeButton();
-    start();
+    if (!ENV.reduced) start();
   }
 
   function syncThemeButton() {
@@ -2046,7 +2110,7 @@ try {
     initSeason();
     resize();
     initTheme();
-    world.spawnTimer = 0.6;
+    world.spawnTimer = ENV.reduced ? Infinity : 0.6;
 
     if (themeToggle) {
       themeToggle.addEventListener("click", (e) => {
@@ -2062,24 +2126,11 @@ try {
       });
     }
 
-    // Try to start silently; browsers will usually refuse until a gesture.
-    // Either way the visuals run: the piece is playable without sound.
-    if (!userMuted && initAudio() && audio.ctx.state === "running") {
-      audio.on = true;
-      audio.running = true;
-      audio.master.gain.setTargetAtTime(
-        MASTER_LEVEL,
-        audio.ctx.currentTime,
-        1.6
-      );
-    } else {
-      // Blocked for now (or muted on a previous visit): arm the wake
-      // listeners where that is still wanted, so the first thing the visitor
-      // does anywhere on the page can start the sound.
-      audio.on = false;
-      audio.running = false;
-      if (!userMuted) armAudioWake();
-    }
+    // Create audio only after an activation. A visitor who just looks at the
+    // scene never pays to build a silent Web Audio graph.
+    audio.on = false;
+    audio.running = false;
+    if (!userMuted) armAudioWake();
     // The invitation fades on its own for anyone who never takes it up.
     if (hint) setTimeout(() => hint.classList.add("fade"), 14000);
     syncSoundButton();
@@ -2094,7 +2145,7 @@ try {
     window.addEventListener("keyup", onKeyUp);
     // A drag off the window or a lost focus would otherwise leave a bloom
     // growing forever with nothing holding it.
-    window.addEventListener("blur", releaseAll);
+    window.addEventListener("blur", () => releaseAll(true));
     // Desktop drag-resize fires dozens of events a second; rebuilding
     // the world on each one would stutter and reseed the field mid-piece.
     let resizeTimer = 0;
@@ -2117,10 +2168,10 @@ try {
         // otherwise release it.
         holdSilence();
         releaseAll(true);
-        if (audio.ctx && audio.ctx.state === "running") audio.ctx.suspend();
+        if (audio.ctx && audio.ctx.state === "running") audio.ctx.suspend().catch(() => {});
       } else {
         if (audio.on && audio.ctx && audio.ctx.state === "suspended") {
-          audio.ctx.resume();
+          audio.ctx.resume().catch(() => {});
         }
         start();
       }

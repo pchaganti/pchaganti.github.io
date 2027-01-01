@@ -31,13 +31,8 @@ SHARE = IMAGES / "share"
 
 WIDTH, HEIGHT = 1200, 630
 
-SERIF_FONTS = (
-    "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1"
-    "&family=Newsreader:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap"
-)
-MONO_FONTS = (
-    "https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap"
-)
+SERIF_FONTS = (REPO_ROOT / "styles/fonts.css").as_uri()
+MONO_FONTS = SERIF_FONTS
 
 SYSTEM_SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
 
@@ -46,7 +41,6 @@ def _page(css: str, body: str, fonts: str) -> str:
     """Wrap a card's styles and markup in the shared 1200x630 shell."""
     return f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="{fonts}" rel="stylesheet" />
 <style>
   *, *::before, *::after {{ box-sizing: border-box; }}
@@ -204,7 +198,7 @@ def biblio_card() -> str:
     covers = "".join(_shelf_covers())
     books = sum(
         fragment.read_text(encoding="utf-8").count('class="book"')
-        for fragment in (REPO_ROOT / "books").glob("*.html")
+        for fragment in (REPO_ROOT / "books").glob("[0-9][0-9][0-9][0-9].html")
     )
     css = f"""
   body {{
@@ -463,6 +457,9 @@ FONT_SCRIPT = """
 
 
 def _render(page, markup: str, target: Path, families: tuple[str, ...]) -> None:
+    # A file-backed blank page may read the repository's font stylesheet;
+    # Chromium refuses that local resource when set_content starts about:blank.
+    page.goto((REPO_ROOT / "vellum/template.html").as_uri(), wait_until="load")
     page.set_content(markup, wait_until="load")
     page.evaluate("document.fonts.ready")
     page.wait_for_timeout(600)
@@ -471,7 +468,7 @@ def _render(page, markup: str, target: Path, families: tuple[str, ...]) -> None:
     if missing:
         raise SystemExit(
             f"{target.name}: {', '.join(missing)} did not load, so the card "
-            "would be drawn in a fallback face. Check the network and re-run."
+            "would be drawn in a fallback face. Check the local font files."
         )
 
     page.evaluate(FIT_SCRIPT)
